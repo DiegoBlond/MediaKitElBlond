@@ -1,0 +1,31 @@
+# Segurança: nunca commitar artefatos de build com Secrets injetados nem arquivos locais de ambiente
+midia-kit/dist/
+node_modules/
+.env
+.env.*
+*.log
+
+# Manter o repositório público enxuto (apenas o essencial para o Mídia Kit auto-atualizável)
+# Anotações, regras internas, guias e frente de edição ficam apenas locais
+AGENTS.md
+README.md
+.agents/
+docs/
+edicao-video/
+link-na-bio/AGENTS.md
+link-na-bio/especificacao.md
+link-na-bio/assets/README.md
+midia-kit/AGENTS.md
+midia-kit/CONFIGURACAO_SECRETS.md
+midia-kit/especificacao.md
+
+# Mídias pesadas e arquivos temporários de edição de vídeo
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.mp3
+*.wav
+*.m4a
+*.part
+edicao-video/**/tmp/

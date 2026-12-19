@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": null,
+  "profile": {
+    "miniBio": "Opa! ElBlond aqui, meu conteúdo iniciou focado em RPG, mas minha paixão por cardgames, boardgames, e vários outros assuntos me fizeram aumentar meu nicho!\nAgora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opinar sobre, meu objetivo é entreter e agregar! Criando um espaço seguro, inclusivo e divertido!",
+    "baseCity": "São Paulo - SP",
+    "pricingMode": "Sob consulta"
+  },
+  "platforms": {
+    "youtube": {
+      "source": "manual",
+      "status": "pending_config",
+      "lastSuccessAt": null,
+      "subscribers": null,
+      "totalViews": null,
+      "videos": null
+    },
+    "instagram": {
+      "source": "manual",
+      "status": "pending_config",
+      "lastSuccessAt": null,
+      "followers": null,
+      "posts": null,
+      "monthlyReach": null,
+      "avgReelsViews": null
+    },
+    "tiktok": {
+      "source": "manual",
+      "status": "manual_only",
+      "lastSuccessAt": null,
+      "followers": null,
+      "totalLikes": null,
+      "videos": null,
+      "avgViews": null
+    }
+  },
+  "demographics": {
+    "source": "manual",
+    "referenceDate": null,
+    "ageRange": null,
+    "genderSplit": null,
+    "topLocations": null
+  },
+  "formats": [
+    {
+      "titulo": "Reels / TikTok Integrado ou Dedicado",
+      "descricao": "Inserção orgânica ou vídeo dedicado em formato vertical (9:16) com linguagem autêntica de humor, RPG, cardgames ou geek.",
+      "tag": "Curto 9:16"
+    },
+    {
+      "titulo": "Sequência de Stories com Link & Cupom",
+      "descricao": "Apresentação direta de produto, lançamento ou evento com CTA claro e direcionamento para o Link na Bio.",
+      "tag": "Conversão"
+    },
+    {
+      "titulo": "YouTube (Integrado ou Dedicado)",
+      "descricao": "Vídeos completos de cardgames, séries, unboxing, review de setup ou ativações dentro do conteúdo longo.",
+      "tag": "Longo 16:9"
+    },
+    {
+      "titulo": "Cobertura de Eventos & Presença",
+      "descricao": "Cobertura presencial, bastidores, entrevistas rápidas, presença em estande e participação em mesas ao vivo.",
+      "tag": "Eventos"
+    },
+    {
+      "titulo": "Mesas de RPG Patrocinadas",
+      "descricao": "Participação como jogador ou mestre em campanhas e one-shots especiais para lançamentos de sistemas, editoras e marcas.",
+      "tag": "RPG"
+    }
+  ]
+}

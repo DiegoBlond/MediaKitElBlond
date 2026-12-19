@@ -1,0 +1,60 @@
+{
+  "_instrucoes": "Edite apenas com dados reais. Campos com null aparecem como 'Em breve' no Mídia Kit — nunca invente métricas. Valores das redes servem como complemento/fallback caso a API ainda não esteja configurada.",
+  "profile": {
+    "miniBio": "Opa! ElBlond aqui, meu conteúdo iniciou focado em RPG, mas minha paixão por cardgames, boardgames, e vários outros assuntos me fizeram aumentar meu nicho!\nAgora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opinar sobre, meu objetivo é entreter e agregar! Criando um espaço seguro, inclusivo e divertido!",
+    "baseCity": "São Paulo - SP",
+    "pricingMode": "Sob consulta"
+  },
+  "manualReferenceDate": null,
+  "platforms": {
+    "youtube": {
+      "subscribers": null,
+      "totalViews": null,
+      "videos": null
+    },
+    "instagram": {
+      "followers": null,
+      "posts": null,
+      "monthlyReach": null,
+      "avgReelsViews": null
+    },
+    "tiktok": {
+      "followers": null,
+      "totalLikes": null,
+      "videos": null,
+      "avgViews": null
+    }
+  },
+  "demographics": {
+    "ageRange": null,
+    "genderSplit": null,
+    "topLocations": null
+  },
+  "formats": [
+    {
+      "titulo": "Reels / TikTok Integrado ou Dedicado",
+      "descricao": "Inserção orgânica ou vídeo dedicado em formato vertical (9:16) com linguagem autêntica de humor, RPG, cardgames ou geek.",
+      "tag": "Curto 9:16"
+    },
+    {
+      "titulo": "Sequência de Stories com Link & Cupom",
+      "descricao": "Apresentação direta de produto, lançamento ou evento com CTA claro e direcionamento para o Link na Bio.",
+      "tag": "Conversão"
+    },
+    {
+      "titulo": "YouTube (Integrado ou Dedicado)",
+      "descricao": "Vídeos completos de cardgames, séries, unboxing, review de setup ou ativações dentro do conteúdo longo.",
+      "tag": "Longo 16:9"
+    },
+    {
+      "titulo": "Cobertura de Eventos & Presença",
+      "descricao": "Cobertura presencial, bastidores, entrevistas rápidas, presença em estande e participação em mesas ao vivo.",
+      "tag": "Eventos"
+    },
+    {
+      "titulo": "Mesas de RPG Patrocinadas",
+      "descricao": "Participação como jogador ou mestre em campanhas e one-shots especiais para lançamentos de sistemas, editoras e marcas.",
+      "tag": "RPG"
+    }
+  ]
+}

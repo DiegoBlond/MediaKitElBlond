@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mídia Kit Oficial — ElBlond (@elblond_oficial)</title>
+  <meta name="description" content="Mídia Kit oficial do criador de conteúdo ElBlond (@elblond_oficial) — RPG, Cardgames, Séries, Eventos e Humor." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Paleta oficial da marca ElBlond */
+      --brand-purple: #8C52FF;
+      --brand-green: #7ED956;
+      --brand-mint: #6DBFB0;
+      --brand-amber: #E5A93C;
+
+      /* Modo Escuro (Padrão Web) */
+      --bg: #111318;
+      --bg-glow-1: rgba(140, 82, 255, 0.14);
+      --bg-glow-2: rgba(126, 217, 86, 0.08);
+      --bg-glow-3: rgba(109, 191, 176, 0.08);
+      --card: #191C24;
+      --card-hover: #1F232E;
+      --card-subtle: #151821;
+      --border: #2A2E39;
+      --text: #F6F7F9;
+      --text-muted: #A0A7B8;
+
+      /* Tokens de texto com contraste seguro */
+      --purple-text: #B48CFF;
+      --green-text: #7ED956;
+      --mint-text: #6DBFB0;
+      --amber-text: #E5A93C;
+      --badge-bg: rgba(140, 82, 255, 0.14);
+      --green-bg: rgba(126, 217, 86, 0.14);
+      --mint-bg: rgba(109, 191, 176, 0.14);
+      --amber-bg: rgba(229, 169, 60, 0.15);
+      --logo-slot-bg: #FFFFFF;
+
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --transition: 180ms ease;
+    }
+
+    html[data-theme="light"] {
+      --bg: #F4F5F8;
+      --bg-glow-1: rgba(140, 82, 255, 0.07);
+      --bg-glow-2: rgba(109, 191, 176, 0.07);
+      --bg-glow-3: rgba(229, 169, 60, 0.05);
+      --card: #FFFFFF;
+      --card-hover: #F9FAFC;
+      --card-subtle: #F7F8FB;
+      --border: #DCE0EA;
+      --text: #141720;
+      --text-muted: #4E566A;
+
+      /* Contraste reforçado WCAG AA para superfícies claras */
+      --purple-text: #642AD8;
+      --green-text: #276E12;
+      --mint-text: #196B5E;
+      --amber-text: #8F5B05;
+      --badge-bg: rgba(140, 82, 255, 0.10);
+      --green-bg: rgba(39, 110, 18, 0.10);
+      --mint-bg: rgba(25, 107, 94, 0.10);
+      --amber-bg: rgba(143, 91, 5, 0.11);
+      --logo-slot-bg: #F4F5F8;
+    }
+
+    html.reduce-motion *,
+    html.reduce-motion *::before,
+    html.reduce-motion *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Manrope", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(620px circle at 12% 4%, var(--bg-glow-1), transparent 60%),
+        radial-gradient(520px circle at 88% 18%, var(--bg-glow-2), transparent 55%),
+        radial-gradient(580px circle at 50% 95%, var(--bg-glow-3), transparent 60%);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 20px 56px;
+    }
+
+    /* Barra superior (somente Web) */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 24px;
+      padding: 10px 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--brand-green);
+      flex-shrink: 0;
+    }
+
+    .sync-dot.is-pending {
+      background: var(--brand-amber);
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-ghost,
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background var(--transition), border-color var(--transition), transform var(--transition);
+    }
+
+    .btn-ghost {
+      background: var(--card-subtle);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover {
+      background: var(--card-hover);
+      border-color: var(--brand-purple);
+    }
+
+    .btn-primary {
+      background: var(--brand-purple);
+      color: #FFFFFF;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    /* Hero / Capa */
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--brand-purple), var(--brand-mint), var(--brand-green), var(--brand-amber));
+    }
+
+    .avatar-wrap {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--brand-purple), var(--brand-mint), var(--brand-green));
+      flex-shrink: 0;
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--card-subtle);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.75rem;
+      color: var(--purple-text);
+    }
+
+    .avatar-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--purple-text);
+      background: var(--badge-bg);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .hero-handle {
+      color: var(--purple-text);
+      font-weight: 700;
+      font-size: 1rem;
+      margin-top: 2px;
+    }
+
+    .positioning {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--mint-text);
+    }
+
+    .hero-bio {
+      margin-top: 12px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 66ch;
+      white-space: pre-line;
+    }
+
+    .hero-meta {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .social-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--card-subtle);
+      border: 1px solid var(--border);
+      transition: border-color var(--transition);
+    }
+
+    .social-chip:hover {
+      border-color: var(--brand-purple);
+    }
+
+    /* Seções */
+    .section {
+      margin-bottom: 24px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .section-sub {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* Grid de métricas */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      break-inside: avoid;
+    }
+
+    .platform-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .platform-name {
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--purple-text);
+      white-space: nowrap;
+    }
+
+    .badge-green {
+      background: var(--green-bg);
+      color: var(--green-text);
+    }
+
+    .badge-mint {
+      background: var(--mint-bg);
+      color: var(--mint-text);
+    }
+
+    .badge-amber {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+    }
+
+    .metric-primary {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .metric-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .metric-row {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .metric-mini-val {
+      font-size: 0.96rem;
+      font-weight: 800;
+    }
+
+    .metric-mini-lbl {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Demografia */
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .demo-box {
+      background: var(--card-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .demo-box .metric-mini-lbl {
+      margin-bottom: 4px;
+    }
+
+    /* Pilares + RPG */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 14px;
+    }
+
+    .pillar-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .pillar-item {
+      background: var(--card-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .pillar-item strong {
+      display: block;
+      font-size: 0.92rem;
+      margin-bottom: 2px;
+    }
+
+    .pillar-item span {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .channel-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .channel-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--card-subtle);
+      border: 1px solid var(--border);
+    }
+
+    /* Parceiros (ordem exata) */
+    .partners-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .partner-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      break-inside: avoid;
+    }
+
+    .partner-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--radius-sm);
+      background: var(--logo-slot-bg);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: #141720;
+    }
+
+    .partner-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 4px;
+    }
+
+    .partner-info h3 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .partner-info p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Formatos */
+    .formats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .format-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      break-inside: avoid;
+    }
+
+    .format-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .format-card h3 {
+      font-size: 0.94rem;
+      font-weight: 800;
+    }
+
+    .format-card p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* Contato Comercial — Web Form */
+    .contact-card {
+      border: 1px solid transparent;
+      background:
+        linear-gradient(var(--card), var(--card)) padding-box,
+        linear-gradient(135deg, var(--brand-purple), var(--brand-mint), var(--brand-green)) border-box;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .field-hint {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: var(--card-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      outline: none;
+      transition: border-color var(--transition);
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--brand-purple);
+    }
+
+    .field textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .form-footer {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .privacy-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      max-width: 54ch;
+    }
+
+    .form-status {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .form-status.is-visible {
+      display: block;
+    }
+
+    .form-status.is-success {
+      background: var(--green-bg);
+      color: var(--green-text);
+      border: 1px solid currentColor;
+    }
+
+    .form-status.is-warn {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border: 1px solid currentColor;
+    }
+
+    .form-status.is-error {
+      background: rgba(235, 87, 87, 0.14);
+      color: #E35D5D;
+      border: 1px solid currentColor;
+    }
+
+    /* Bloco de contato exclusivo para versão PDF */
+    .pdf-contact-box {
+      display: none;
+    }
+
+    /* Rodapé oficial */
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Responsivo */
+    @media (max-width: 780px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        justify-items: center;
+      }
+      .hero-meta {
+        justify-content: center;
+      }
+      .metrics-grid,
+      .demo-grid,
+      .two-col,
+      .partners-grid,
+      .formats-grid,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Tema claro limpo para PDF e Impressão (?pdf=1 + @media print) */
+    html.pdf-mode {
+      --bg: #FFFFFF;
+      --bg-glow-1: transparent;
+      --bg-glow-2: transparent;
+      --bg-glow-3: transparent;
+      --card: #FFFFFF;
+      --card-hover: #FFFFFF;
+      --card-subtle: #F7F8FB;
+      --border: #DCE0EA;
+      --text: #141720;
+      --text-muted: #4E566A;
+      --purple-text: #642AD8;
+      --green-text: #276E12;
+      --mint-text: #196B5E;
+      --amber-text: #8F5B05;
+      --badge-bg: rgba(140, 82, 255, 0.10);
+      --green-bg: rgba(39, 110, 18, 0.10);
+      --mint-bg: rgba(25, 107, 94, 0.10);
+      --amber-bg: rgba(143, 91, 5, 0.11);
+    }
+
+    @media print {
+      :root,
+      html[data-theme="dark"],
+      html[data-theme="light"] {
+        --bg: #FFFFFF;
+        --bg-glow-1: transparent;
+        --bg-glow-2: transparent;
+        --bg-glow-3: transparent;
+        --card: #FFFFFF;
+        --card-hover: #FFFFFF;
+        --card-subtle: #F7F8FB;
+        --border: #DCE0EA;
+        --text: #141720;
+        --text-muted: #4E566A;
+        --purple-text: #642AD8;
+        --green-text: #276E12;
+        --mint-text: #196B5E;
+        --amber-text: #8F5B05;
+        --badge-bg: rgba(140, 82, 255, 0.10);
+        --green-bg: rgba(39, 110, 18, 0.10);
+        --mint-bg: rgba(25, 107, 94, 0.10);
+        --amber-bg: rgba(143, 91, 5, 0.11);
+      }
+      body {
+        background: #FFFFFF !important;
+        background-image: none !important;
+        color: #141720 !important;
+        font-size: 10.5pt;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .pdf-contact-box {
+        display: block !important;
+      }
+      .hero,
+      .card,
+      .partner-card,
+      .format-card {
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .section {
+        margin-bottom: 16px;
+      }
+    }
+  </style>
+</head>
+<body data-hydrated="false">
+  <div class="container">
+    <!-- Barra Superior (Web) -->
+    <div class="topbar no-print" role="region" aria-label="Controles da página">
+      <div class="sync-pill">
+        <span id="syncDot" class="sync-dot is-pending" aria-hidden="true"></span>
+        <span id="syncText">Carregando métricas atualizadas...</span>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" id="motionToggle" class="btn-ghost" aria-pressed="false">
+          Reduzir animações
+        </button>
+        <button type="button" id="themeToggle" class="btn-ghost" aria-label="Alternar modo claro e escuro">
+          Modo Claro
+        </button>
+        <a href="midiakit.pdf" class="btn-primary" download="midiakit-elblond.pdf">
+          Baixar PDF
+        </a>
+      </div>
+    </div>
+
+    <!-- 1. Capa / Apresentação -->
+    <header class="hero">
+      <div class="avatar-wrap">
+        <div class="avatar-inner" id="avatarSlot">
+          <img
+            src="assets/avatar.jpg"
+            alt="ElBlond (@elblond_oficial)"
+            onerror="this.remove(); document.getElementById('avatarSlot').textContent='EB';"
+          />
+        </div>
+      </div>
+      <div>
+        <span class="eyebrow">Mídia Kit Oficial</span>
+        <h1>ElBlond</h1>
+        <div class="hero-handle">@elblond_oficial</div>
+        <div class="positioning">RPG • CARDGAMES • SÉRIES • EVENTOS • HUMOR</div>
+        <p class="hero-bio" id="heroBio">Opa! ElBlond aqui, meu conteúdo iniciou focado em RPG, mas minha paixão por cardgames, boardgames, e vários outros assuntos me fizeram aumentar meu nicho!
+Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opinar sobre, meu objetivo é entreter e agregar! Criando um espaço seguro, inclusivo e divertido!</p>
+        <div class="hero-meta">
+          <a class="social-chip" href="https://www.instagram.com/elblond_oficial/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a class="social-chip" href="https://www.tiktok.com/@elblond_oficial" target="_blank" rel="noopener noreferrer">TikTok</a>
+          <a class="social-chip" href="https://www.youtube.com/@ElBlond_oficial" target="_blank" rel="noopener noreferrer">YouTube</a>
+          <span class="social-chip" id="cityChip" style="display:none;"></span>
+          <span class="social-chip" id="pdfDateChip" style="display:none;"></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. Métricas & Audiência -->
+    <section class="section" aria-labelledby="sec-metricas">
+      <div class="section-head">
+        <h2 class="section-title" id="sec-metricas">Números &amp; Audiência</h2>
+        <span class="section-sub" id="metricsSubtitle">Atualização automatizada via APIs oficiais + complemento manual</span>
+      </div>
+
+      <div class="metrics-grid">
+        <!-- YouTube -->
+        <article class="card">
+          <div class="platform-header">
+            <span class="platform-name">YouTube</span>
+            <span class="badge" id="ytSourceBadge">Em breve</span>
+          </div>
+          <div class="metric-primary" id="ytSubscribers">Em breve</div>
+          <div class="metric-label">Inscritos</div>
+          <div class="metric-row">
+            <div>
+              <div class="metric-mini-val" id="ytViews">—</div>
+              <div class="metric-mini-lbl">Visualizações totais</div>
+            </div>
+            <div>
+              <div class="metric-mini-val" id="ytVideos">—</div>
+              <div class="metric-mini-lbl">Vídeos publicados</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Instagram -->
+        <article class="card">
+          <div class="platform-header">
+            <span class="platform-name">Instagram</span>
+            <span class="badge badge-mint" id="igSourceBadge">Em breve</span>
+          </div>
+          <div class="metric-primary" id="igFollowers">Em breve</div>
+          <div class="metric-label">Seguidores</div>
+          <div class="metric-row">
+            <div>
+              <div class="metric-mini-val" id="igPosts">—</div>
+              <div class="metric-mini-lbl">Publicações</div>
+            </div>
+            <div>
+              <div class="metric-mini-val" id="igReach">—</div>
+              <div class="metric-mini-lbl">Alcance mensal</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- TikTok -->
+        <article class="card">
+          <div class="platform-header">
+            <span class="platform-name">TikTok</span>
+            <span class="badge badge-amber" id="ttSourceBadge">Manual</span>
+          </div>
+          <div class="metric-primary" id="ttFollowers">Em breve</div>
+          <div class="metric-label">Seguidores</div>
+          <div class="metric-row">
+            <div>
+              <div class="metric-mini-val" id="ttLikes">—</div>
+              <div class="metric-mini-lbl">Curtidas totais</div>
+            </div>
+            <div>
+              <div class="metric-mini-val" id="ttAvgViews">—</div>
+              <div class="metric-mini-lbl">Média por vídeo</div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="demo-grid">
+        <div class="demo-box">
+          <div class="metric-mini-lbl">Faixa etária predominante</div>
+          <div class="metric-mini-val" id="demoAge">Em breve</div>
+        </div>
+        <div class="demo-box">
+          <div class="metric-mini-lbl">Distribuição de gênero</div>
+          <div class="metric-mini-val" id="demoGender">Em breve</div>
+        </div>
+        <div class="demo-box">
+          <div class="metric-mini-lbl">Principais regiões / cidades</div>
+          <div class="metric-mini-val" id="demoLocations">Em breve</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Pilares & Portfólio de RPG -->
+    <section class="section" aria-labelledby="sec-pilares">
+      <div class="section-head">
+        <h2 class="section-title" id="sec-pilares">Pilares de Conteúdo &amp; Portfólio de RPG</h2>
+      </div>
+
+      <div class="two-col">
+        <article class="card">
+          <ul class="pillar-list">
+            <li class="pillar-item">
+              <strong>Instagram</strong>
+              <span>Reels, cobertura de eventos e bastidores</span>
+            </li>
+            <li class="pillar-item">
+              <strong>TikTok</strong>
+              <span>Vídeos curtos, humor e opiniões</span>
+            </li>
+            <li class="pillar-item">
+              <strong>YouTube</strong>
+              <span>Cardgames, séries, RPG e vídeos completos</span>
+            </li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="platform-header">
+            <span class="platform-name">Mesas de RPG &amp; Participações</span>
+            <span class="badge badge-green">19 mesas</span>
+          </div>
+          <p class="section-sub">
+            Histórico ativo como jogador e <strong>Mestre</strong> (ex.: <em>Vampiro: A Máscara 5e</em>) em campanhas e one-shots transmitidos em 5 canais parceiros da cena de RPG brasileira.
+          </p>
+          <div class="channel-tags">
+            <span class="channel-tag">Pra Quem Gosta (5)</span>
+            <span class="channel-tag">Taverna Estúdio (8)</span>
+            <span class="channel-tag">Capirremoto (4)</span>
+            <span class="channel-tag">New Order Editora (1)</span>
+            <span class="channel-tag">Mar de Contos (1)</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Parceiros & Marcas (Ordem Exata Oficial) -->
+    <section class="section" aria-labelledby="sec-parceiros">
+      <div class="section-head">
+        <h2 class="section-title" id="sec-parceiros">Parceiros &amp; Marcas</h2>
+        <span class="section-sub">Marcas conectadas ao universo ElBlond</span>
+      </div>
+      <div class="partners-grid" id="partnersGrid"></div>
+    </section>
+
+    <!-- 5. Formatos de Parceria -->
+    <section class="section" aria-labelledby="sec-formatos">
+      <div class="section-head">
+        <h2 class="section-title" id="sec-formatos">Formatos de Parceria</h2>
+        <span class="badge badge-amber" id="pricingBadge">Sob consulta</span>
+      </div>
+      <div class="formats-grid" id="formatsGrid"></div>
+    </section>
+
+    <!-- 6. Contato Comercial -->
+    <section class="section" aria-labelledby="sec-contato">
+      <article class="card contact-card">
+        <div class="section-head" style="margin-bottom: 6px;">
+          <h2 class="section-title" id="sec-contato">Contato Comercial &amp; Propostas</h2>
+          <span class="badge badge-green">Resposta rápida</span>
+        </div>
+
+        <!-- Versão Web: Formulário Inteligente (não expõe WhatsApp do criador) -->
+        <div class="no-print">
+          <p class="section-sub">
+            Preencha os dados abaixo para falar sobre publis, eventos, mesas patrocinadas ou parcerias. Seu WhatsApp permite que eu te chame diretamente para agilizar a conversa.
+          </p>
+
+          <form id="commercialForm" novalidate>
+            <!-- Honeypot anti-spam -->
+            <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none;" />
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="leadName">Seu nome *</label>
+                <input id="leadName" name="nome" type="text" autocomplete="name" required placeholder="Como posso te chamar?" />
+              </div>
+
+              <div class="field">
+                <label for="leadBrand">Marca / Empresa *</label>
+                <input id="leadBrand" name="empresa" type="text" autocomplete="organization" required placeholder="Nome da marca, loja ou agência" />
+              </div>
+
+              <div class="field">
+                <label for="leadWhatsapp">Seu WhatsApp (com DDD) *</label>
+                <input
+                  id="leadWhatsapp"
+                  name="whatsapp"
+                  type="tel"
+                  inputmode="tel"
+                  autocomplete="tel"
+                  required
+                  placeholder="(11) 99999-9999"
+                />
+                <span class="field-hint">No celular ou navegador, use o preenchimento automático em 1 toque.</span>
+              </div>
+
+              <div class="field">
+                <label for="leadEmail">E-mail (opcional)</label>
+                <input id="leadEmail" name="email" type="email" autocomplete="email" placeholder="contato@suamarca.com.br" />
+              </div>
+
+              <div class="field full">
+                <label for="leadFormat">Tipo de parceria</label>
+                <select id="leadFormat" name="formato">
+                  <option value="Reels / TikTok">Reels / TikTok (Integrado ou Dedicado)</option>
+                  <option value="Stories + Cupom">Sequência de Stories com Link / Cupom</option>
+                  <option value="YouTube">Vídeo no YouTube (Integrado ou Dedicado)</option>
+                  <option value="Evento presencial">Cobertura de Evento / Presença</option>
+                  <option value="Mesa de RPG patrocinada">Mesa de RPG Patrocinada</option>
+                  <option value="Outro / Pacote completo">Outro / Pacote Completo</option>
+                </select>
+              </div>
+
+              <div class="field full">
+                <label for="leadMessage">Resumo da proposta ou ideia *</label>
+                <textarea id="leadMessage" name="mensagem" required placeholder="Conte brevemente sobre o produto/evento, prazo previsto e objetivo da ação..."></textarea>
+              </div>
+            </div>
+
+            <div class="form-footer">
+              <p class="privacy-note">
+                Privacidade: seus dados são usados apenas para retornar este contato comercial.
+              </p>
+              <button type="submit" id="submitBtn" class="btn-primary">
+                Enviar proposta comercial
+              </button>
+            </div>
+
+            <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+
+        <!-- Versão PDF (@media print): sem formulário interativo, sem WhatsApp pessoal -->
+        <div class="pdf-contact-box">
+          <p class="section-sub" style="margin-bottom: 10px;">
+            Para enviar propostas comerciais, solicitar valores ou agendar parcerias e eventos, acesse o formulário oficial no Mídia Kit online:
+          </p>
+          <p id="pdfPublicUrlLine" style="font-weight: 800; color: var(--purple-text); margin-bottom: 6px;"></p>
+          <p id="pdfEmailLine" style="font-weight: 700; display: none;"></p>
+        </div>
+      </article>
+    </section>
+
+    <!-- Rodapé oficial exato -->
+    <footer>© 2026 ElBlond • Respeito, Pessoas e Games</footer>
+  </div>
+
+  <script>
+    // Configurações injetadas SOMENTE no build via GitHub Secrets (nunca gravadas no Git)
+    const BUILD_CONFIG = {
+      formEndpoint: "__COMMERCIAL_FORM_ENDPOINT__",
+      formAccessKey: "__COMMERCIAL_FORM_ACCESS_KEY__",
+      commercialEmailPdf: "__COMMERCIAL_EMAIL_PDF__",
+      publicUrl: "__MEDIAKIT_PUBLIC_URL__"
+    };
+
+    // Parceiros oficiais na ordem exata de docs/identidade_marca.md
+    const PARCEIROS = [
+      {
+        nome: "Rudwood",
+        iniciais: "RW",
+        logo: "assets/logos/rudwood.png",
+        descricao: "Acessórios artesanais em madeira para RPG e jogos de mesa"
+      },
+      {
+        nome: "Mago dos Dados",
+        iniciais: "MD",
+        logo: "assets/logos/mago-dos-dados.png",
+        descricao: "Dados e acessórios para RPG e colecionadores"
+      },
+      {
+        nome: "Sagalume",
+        iniciais: "SG",
+        logo: "assets/logos/sagalume.png",
+        descricao: "Parceria criativa e universo geek"
+      },
+      {
+        nome: "King Cadeiras",
+        iniciais: "KC",
+        logo: "assets/logos/king-cadeiras.png",
+        tag: "PARCEIRO",
+        url: "https://kingcadeirasoficial.com.br/",
+        descricao: "Ergonomia e conforto para o seu setup"
+      }
+    ];
+
+    const isPdfMode = new URLSearchParams(window.location.search).get("pdf") === "1";
+
+    function isPlaceholder(val) {
+      return !val || val.startsWith("__") && val.endsWith("__");
+    }
+
+    function formatNumberBR(num) {
+      if (num === null || num === undefined || Number.isNaN(Number(num))) return "Em breve";
+      const n = Number(num);
+      if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1).replace(".", ",")}M`;
+      if (n >= 10_000) return `${(n / 1_000).toFixed(1).replace(".", ",")}K`;
+      return new Intl.NumberFormat("pt-BR").format(n);
+    }
+
+    function formatMiniNumber(num) {
+      if (num === null || num === undefined || Number.isNaN(Number(num))) return "—";
+      return formatNumberBR(num);
+    }
+
+    function formatDateBR(iso) {
+      if (!iso) return null;
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return null;
+      return new Intl.DateTimeFormat("pt-BR", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric"
+      }).format(d);
+    }
+
+    function applyTheme(theme) {
+      const target = isPdfMode ? "light" : theme;
+      document.documentElement.setAttribute("data-theme", target);
+      if (isPdfMode) document.documentElement.classList.add("pdf-mode");
+      const btn = document.getElementById("themeToggle");
+      if (btn) btn.textContent = target === "dark" ? "Modo Claro" : "Modo Escuro";
+    }
+
+    function initControls() {
+      const savedTheme = localStorage.getItem("elblond_theme");
+      const prefersLight = window.matchMedia?.("(prefers-color-scheme: light)").matches;
+      applyTheme(savedTheme || (prefersLight ? "light" : "dark"));
+
+      document.getElementById("themeToggle")?.addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme");
+        const next = current === "dark" ? "light" : "dark";
+        localStorage.setItem("elblond_theme", next);
+        applyTheme(next);
+      });
+
+      const savedMotion = localStorage.getItem("elblond_reduce_motion");
+      const prefersReduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+      const reduced = savedMotion ? savedMotion === "true" : prefersReduced;
+      document.documentElement.classList.toggle("reduce-motion", reduced);
+
+      const motionBtn = document.getElementById("motionToggle");
+      if (motionBtn) {
+        motionBtn.setAttribute("aria-pressed", String(reduced));
+        motionBtn.addEventListener("click", () => {
+          const next = !document.documentElement.classList.contains("reduce-motion");
+          document.documentElement.classList.toggle("reduce-motion", next);
+          localStorage.setItem("elblond_reduce_motion", String(next));
+          motionBtn.setAttribute("aria-pressed", String(next));
+        });
+      }
+    }
+
+    function renderPartners() {
+      const grid = document.getElementById("partnersGrid");
+      grid.innerHTML = PARCEIROS.map((p) => {
+        const tagHtml = p.tag ? `<span class="badge badge-amber">${p.tag}</span>` : "";
+        return `
+          <article class="partner-card">
+            <div class="partner-logo">
+              <img src="${p.logo}" alt="Logo ${p.nome}" onerror="this.parentElement.textContent='${p.iniciais}';" />
+            </div>
+            <div class="partner-info">
+              <h3>${p.nome} ${tagHtml}</h3>
+              <p>${p.descricao}</p>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function sourceLabel(platformObj) {
+      if (!platformObj) return "Em breve";
+      if (platformObj.source === "api" && platformObj.status === "ok") return "Auto • API";
+      if (platformObj.source === "api") return "API (cache)";
+      if (platformObj.status === "manual_only") return "Manual";
+      return "Em breve";
+    }
+
+    function renderMetrics(data) {
+      const syncDot = document.getElementById("syncDot");
+      const syncText = document.getElementById("syncText");
+      const formattedDate = formatDateBR(data?.updatedAt);
+
+      if (formattedDate) {
+        syncDot.classList.remove("is-pending");
+        syncText.textContent = `Métricas atualizadas em ${formattedDate}`;
+        const pdfChip = document.getElementById("pdfDateChip");
+        pdfChip.textContent = `Atualizado em ${formattedDate}`;
+        pdfChip.style.display = "inline-flex";
+      } else {
+        syncDot.classList.add("is-pending");
+        syncText.textContent = "Aguardando primeira sincronização das APIs";
+      }
+
+      if (data?.profile?.miniBio) {
+        document.getElementById("heroBio").textContent = data.profile.miniBio;
+      }
+      if (data?.profile?.baseCity) {
+        const cityChip = document.getElementById("cityChip");
+        cityChip.textContent = `Base: ${data.profile.baseCity}`;
+        cityChip.style.display = "inline-flex";
+      }
+      if (data?.profile?.pricingMode) {
+        document.getElementById("pricingBadge").textContent = data.profile.pricingMode;
+      }
+
+      const yt = data?.platforms?.youtube;
+      document.getElementById("ytSourceBadge").textContent = sourceLabel(yt);
+      document.getElementById("ytSubscribers").textContent = formatNumberBR(yt?.subscribers);
+      document.getElementById("ytViews").textContent = formatMiniNumber(yt?.totalViews);
+      document.getElementById("ytVideos").textContent = formatMiniNumber(yt?.videos);
+
+      const ig = data?.platforms?.instagram;
+      document.getElementById("igSourceBadge").textContent = sourceLabel(ig);
+      document.getElementById("igFollowers").textContent = formatNumberBR(ig?.followers);
+      document.getElementById("igPosts").textContent = formatMiniNumber(ig?.posts);
+      document.getElementById("igReach").textContent = formatMiniNumber(ig?.monthlyReach);
+
+      const tt = data?.platforms?.tiktok;
+      document.getElementById("ttSourceBadge").textContent = sourceLabel(tt);
+      document.getElementById("ttFollowers").textContent = formatNumberBR(tt?.followers);
+      document.getElementById("ttLikes").textContent = formatMiniNumber(tt?.totalLikes);
+      document.getElementById("ttAvgViews").textContent = formatMiniNumber(tt?.avgViews);
+
+      const demo = data?.demographics;
+      document.getElementById("demoAge").textContent = demo?.ageRange || "Em breve";
+      document.getElementById("demoGender").textContent = demo?.genderSplit || "Em breve";
+      document.getElementById("demoLocations").textContent = demo?.topLocations || "Em breve";
+
+      const formats = Array.isArray(data?.formats) ? data.formats : [];
+      document.getElementById("formatsGrid").innerHTML = formats.map((f) => `
+        <article class="format-card">
+          <div class="format-top">
+            <h3>${f.titulo}</h3>
+            ${f.tag ? `<span class="badge">${f.tag}</span>` : ""}
+          </div>
+          <p>${f.descricao}</p>
+        </article>
+      `).join("");
+
+      // Bloco de contato do PDF
+      const publicUrl = isPlaceholder(BUILD_CONFIG.publicUrl)
+        ? "Acesse o Mídia Kit online pelo Link na Bio (@elblond_oficial)"
+        : BUILD_CONFIG.publicUrl;
+      document.getElementById("pdfPublicUrlLine").textContent = publicUrl;
+
+      if (!isPlaceholder(BUILD_CONFIG.commercialEmailPdf)) {
+        const emailEl = document.getElementById("pdfEmailLine");
+        emailEl.textContent = `E-mail comercial: ${BUILD_CONFIG.commercialEmailPdf}`;
+        emailEl.style.display = "block";
+      }
+    }
+
+    // Máscara suave de WhatsApp brasileiro mantendo compatibilidade com autofill (autocomplete="tel")
+    function formatBrPhone(raw) {
+      let digits = raw.replace(/\D/g, "");
+      if (digits.startsWith("55") && digits.length >= 12) {
+        digits = digits.slice(2);
+      }
+      digits = digits.slice(0, 11);
+      if (digits.length <= 2) return digits;
+      if (digits.length <= 6) return `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
+      if (digits.length <= 10) return `(${digits.slice(0, 2)}) ${digits.slice(2, 6)}-${digits.slice(6)}`;
+      return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
+    }
+
+    function buildLeadWhatsAppLink(rawPhone, name, brand) {
+      let digits = rawPhone.replace(/\D/g, "");
+      if (!digits) return "";
+      if (!digits.startsWith("55") && (digits.length === 10 || digits.length === 11)) {
+        digits = `55${digits}`;
+      }
+      const greeting = encodeURIComponent(
+        `Olá ${name}! Recebi seu contato da ${brand} pelo Mídia Kit do ElBlond (@elblond_oficial). Vamos conversar?`
+      );
+      return `https://wa.me/${digits}?text=${greeting}`;
+    }
+
+    function initCommercialForm() {
+      const form = document.getElementById("commercialForm");
+      const phoneInput = document.getElementById("leadWhatsapp");
+      const statusBox = document.getElementById("formStatus");
+      const submitBtn = document.getElementById("submitBtn");
+
+      phoneInput?.addEventListener("input", () => {
+        phoneInput.value = formatBrPhone(phoneInput.value);
+      });
+
+      function showStatus(type, message) {
+        statusBox.className = `form-status is-visible is-${type}`;
+        statusBox.textContent = message;
+      }
+
+      form?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const nome = document.getElementById("leadName").value.trim();
+        const empresa = document.getElementById("leadBrand").value.trim();
+        const whatsapp = phoneInput.value.trim();
+        const email = document.getElementById("leadEmail").value.trim();
+        const formato = document.getElementById("leadFormat").value;
+        const mensagem = document.getElementById("leadMessage").value.trim();
+        const botcheck = form.querySelector('input[name="botcheck"]')?.checked;
+
+        if (botcheck) return;
+
+        const digits = whatsapp.replace(/\D/g, "");
+        if (!nome || !empresa || digits.length < 10 || !mensagem) {
+          showStatus("error", "Preencha seu nome, marca/empresa, WhatsApp com DDD e um resumo da proposta.");
+          return;
+        }
+
+        const waLink = buildLeadWhatsAppLink(whatsapp, nome, empresa);
+        const resumoAlerta = `${nome} (${empresa}) tentou contato pelo Mídia Kit — chamar no WhatsApp: ${waLink}`;
+
+        const endpoint = BUILD_CONFIG.formEndpoint;
+        if (isPlaceholder(endpoint)) {
+          showStatus(
+            "warn",
+            `Modo prévia local (Secret COMMERCIAL_FORM_ENDPOINT ainda não configurado). Notificação pronta que será enviada ao ElBlond: "${resumoAlerta}"`
+          );
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Enviando...";
+
+        try {
+          const payload = {
+            subject: `[Mídia Kit ElBlond] Novo contato: ${nome} (${empresa})`,
+            from_name: "Mídia Kit ElBlond",
+            nome,
+            empresa,
+            whatsapp_informado: whatsapp,
+            link_whatsapp_para_responder: waLink,
+            alerta_rapido: resumoAlerta,
+            email: email || "Não informado",
+            formato_parceria: formato,
+            mensagem
+          };
+
+          if (!isPlaceholder(BUILD_CONFIG.formAccessKey)) {
+            payload.access_key = BUILD_CONFIG.formAccessKey;
+          }
+
+          const res = await fetch(endpoint, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json"
+            },
+            body: JSON.stringify(payload)
+          });
+
+          if (!res.ok) {
+            throw new Error(`HTTP ${res.status}`);
+          }
+
+          form.reset();
+          showStatus("success", "Proposta enviada com sucesso! O ElBlond recebeu seu WhatsApp e retornará o contato em breve.");
+        } catch {
+          showStatus("error", "Não foi possível enviar agora. Tente novamente em alguns instantes.");
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Enviar proposta comercial";
+        }
+      });
+    }
+
+    async function bootstrap() {
+      initControls();
+      renderPartners();
+      initCommercialForm();
+
+      try {
+        const res = await fetch("data/metrics.json", { cache: "no-store" });
+        if (!res.ok) throw new Error("metrics.json indisponível");
+        const data = await res.json();
+        renderMetrics(data);
+      } catch {
+        renderMetrics({});
+      } finally {
+        document.body.setAttribute("data-hydrated", "true");
+      }
+    }
+
+    bootstrap();
+  </script>
+</body>
+</html>

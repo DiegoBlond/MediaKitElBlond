@@ -1,0 +1,426 @@
+#!/usr/bin/env node
+/**
+ * Atualiza midia-kit/data/metrics.json de forma segura e resiliente.
+ *
+ * Princípios:
+ * - Zero chaves hardcoded: lê exclusivamente de variáveis de ambiente (GitHub Secrets).
+ * - Nunca zera métricas válidas se uma API falhar: preserva o último snapshot válido ou fallback manual.
+ * - Fase 1:
+ *   - YouTube Data API v3 (inscritos, visualizações totais, nº de vídeos)
+ *   - Instagram Graph API (seguidores, publicações, alcance 28d e demografia via instagram_manage_insights)
+ * - Fase 2 (futuro): gancho pronto para TikTok Display API v2.
+ */
+
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const ROOT_DIR = path.resolve(__dirname, "..");
+const MANUAL_PATH = path.join(ROOT_DIR, "data", "manual_metrics.json");
+const METRICS_PATH = path.join(ROOT_DIR, "data", "metrics.json");
+
+const META_API_VERSION = process.env.META_API_VERSION || "v22.0";
+
+function readJsonSafe(filePath, fallback) {
+  try {
+    return JSON.parse(fs.readFileSync(filePath, "utf8"));
+  } catch {
+    return fallback;
+  }
+}
+
+function toPositiveNumberOrNull(value) {
+  if (value === null || value === undefined || value === "") return null;
+  const num = Number(value);
+  return Number.isFinite(num) && num >= 0 ? num : null;
+}
+
+function pickBestValue(apiValue, previousValue, manualValue) {
+  if (toPositiveNumberOrNull(apiValue) !== null) return Number(apiValue);
+  if (toPositiveNumberOrNull(previousValue) !== null) return Number(previousValue);
+  if (toPositiveNumberOrNull(manualValue) !== null) return Number(manualValue);
+  return null;
+}
+
+function pickBestText(apiText, previousText, manualText) {
+  if (typeof apiText === "string" && apiText.trim()) return apiText.trim();
+  if (typeof previousText === "string" && previousText.trim()) return previousText.trim();
+  if (typeof manualText === "string" && manualText.trim()) return manualText.trim();
+  return null;
+}
+
+function writeGithubOutput(name, value) {
+  const outputPath = process.env.GITHUB_OUTPUT;
+  if (!outputPath || !value) return;
+  fs.appendFileSync(outputPath, `${name}=${value}\n`, "utf8");
+}
+
+async function fetchJsonWithTimeout(url, options = {}, timeoutMs = 15000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, { ...options, signal: controller.signal });
+    const text = await res.text();
+    let json = null;
+    try {
+      json = JSON.parse(text);
+    } catch {
+      json = { raw: text };
+    }
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status}: ${JSON.stringify(json).slice(0, 300)}`);
+    }
+    return json;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/**
+ * Fase 1A — YouTube Data API v3 (channels.list?part=statistics)
+ * Requer Secrets: YT_API_KEY, YT_CHANNEL_ID
+ */
+async function updateYouTube(prev, manual) {
+  const apiKey = process.env.YT_API_KEY?.trim();
+  const channelId = process.env.YT_CHANNEL_ID?.trim();
+
+  if (!apiKey || !channelId) {
+    console.log("[YouTube] Secrets YT_API_KEY/YT_CHANNEL_ID não configurados; mantendo fallback.");
+    return {
+      source: prev?.source === "api" ? "api" : "manual",
+      status: prev?.source === "api" ? "cached" : "pending_config",
+      lastSuccessAt: prev?.lastSuccessAt ?? null,
+      subscribers: pickBestValue(null, prev?.subscribers, manual?.subscribers),
+      totalViews: pickBestValue(null, prev?.totalViews, manual?.totalViews),
+      videos: pickBestValue(null, prev?.videos, manual?.videos)
+    };
+  }
+
+  try {
+    const url = new URL("https://youtube.googleapis.com/youtube/v3/channels");
+    url.searchParams.set("part", "statistics");
+    url.searchParams.set("id", channelId);
+    url.searchParams.set("key", apiKey);
+
+    const payload = await fetchJsonWithTimeout(url.toString());
+    const stats = payload?.items?.[0]?.statistics;
+
+    if (!stats) {
+      throw new Error("Canal não encontrado ou sem objeto statistics na resposta.");
+    }
+
+    const subscribers = stats.hiddenSubscriberCount
+      ? null
+      : toPositiveNumberOrNull(stats.subscriberCount);
+    const totalViews = toPositiveNumberOrNull(stats.viewCount);
+    const videos = toPositiveNumberOrNull(stats.videoCount);
+
+    console.log(
+      `[YouTube] OK -> inscritos=${subscribers ?? "oculto"}, views=${totalViews ?? "n/a"}, vídeos=${videos ?? "n/a"}`
+    );
+
+    return {
+      source: "api",
+      status: "ok",
+      lastSuccessAt: new Date().toISOString(),
+      subscribers: pickBestValue(subscribers, prev?.subscribers, manual?.subscribers),
+      totalViews: pickBestValue(totalViews, prev?.totalViews, manual?.totalViews),
+      videos: pickBestValue(videos, prev?.videos, manual?.videos)
+    };
+  } catch (err) {
+    console.warn(`[YouTube] Falha na API (preservando último dado válido): ${err.message}`);
+    return {
+      source: prev?.source === "api" ? "api" : "manual",
+      status: "fallback_after_error",
+      lastSuccessAt: prev?.lastSuccessAt ?? null,
+      subscribers: pickBestValue(null, prev?.subscribers, manual?.subscribers),
+      totalViews: pickBestValue(null, prev?.totalViews, manual?.totalViews),
+      videos: pickBestValue(null, prev?.videos, manual?.videos)
+    };
+  }
+}
+
+/**
+ * Opcional — Renovação automática de long-lived token (60 dias).
+ * Para System User Tokens permanentes (Never), basta manter IG_REFRESH_TOKEN_ENABLED=false.
+ */
+async function tryRefreshInstagramToken(currentToken) {
+  if (process.env.IG_REFRESH_TOKEN_ENABLED !== "true") return currentToken;
+  const appId = process.env.META_APP_ID?.trim();
+  const appSecret = process.env.META_APP_SECRET?.trim();
+  if (!appId || !appSecret) return currentToken;
+
+  try {
+    const url = new URL(`https://graph.facebook.com/${META_API_VERSION}/oauth/access_token`);
+    url.searchParams.set("grant_type", "fb_exchange_token");
+    url.searchParams.set("client_id", appId);
+    url.searchParams.set("client_secret", appSecret);
+    url.searchParams.set("fb_exchange_token", currentToken);
+
+    const data = await fetchJsonWithTimeout(url.toString());
+    if (data?.access_token && data.access_token !== currentToken) {
+      console.log(`::add-mask::${data.access_token}`);
+      writeGithubOutput("refreshed_ig_token", data.access_token);
+      console.log("[Instagram] Token renovado com sucesso.");
+      return data.access_token;
+    }
+  } catch (err) {
+    console.warn(`[Instagram] Renovação de token ignorada/falhou (seguindo com atual): ${err.message}`);
+  }
+  return currentToken;
+}
+
+function extractBreakdownResults(payload) {
+  const results = payload?.data?.[0]?.total_value?.breakdowns?.[0]?.results;
+  if (!Array.isArray(results) || results.length === 0) return [];
+  return results
+    .map((item) => ({
+      label: Array.isArray(item?.dimension_values) ? item.dimension_values.join(" ") : "",
+      value: Number(item?.value || 0)
+    }))
+    .filter((item) => item.label && item.value > 0)
+    .sort((a, b) => b.value - a.value);
+}
+
+function summarizeAge(results) {
+  if (!results.length) return null;
+  const total = results.reduce((sum, r) => sum + r.value, 0);
+  if (!total) return null;
+  const top2 = results.slice(0, 2);
+  const pct = Math.round((top2.reduce((s, r) => s + r.value, 0) / total) * 100);
+  const labels = top2.map((r) => r.label.replace("-", "–")).join(" e ");
+  return `${labels} anos (${pct}%)`;
+}
+
+function summarizeGender(results) {
+  if (!results.length) return null;
+  const total = results.reduce((sum, r) => sum + r.value, 0);
+  if (!total) return null;
+  const names = { M: "Masc.", F: "Fem.", U: "Não inf." };
+  return results
+    .map((r) => {
+      const pct = Math.round((r.value / total) * 100);
+      return { name: names[r.label] || r.label, pct };
+    })
+    .filter((item) => item.pct >= 1)
+    .slice(0, 3)
+    .map((item) => `${item.pct}% ${item.name}`)
+    .join(" • ");
+}
+
+function summarizeCities(results) {
+  if (!results.length) return null;
+  return results
+    .slice(0, 3)
+    .map((r) => r.label.split(",")[0].trim())
+    .join(", ");
+}
+
+async function fetchInstagramInsights(userId, accessToken) {
+  const out = { monthlyReach: null, ageRange: null, genderSplit: null, topLocations: null };
+
+  // 1) Alcance últimos 28 dias
+  try {
+    const until = Math.floor(Date.now() / 1000);
+    const since = until - 28 * 24 * 60 * 60;
+    const reachUrl = new URL(`https://graph.facebook.com/${META_API_VERSION}/${encodeURIComponent(userId)}/insights`);
+    reachUrl.searchParams.set("metric", "reach");
+    reachUrl.searchParams.set("period", "day");
+    reachUrl.searchParams.set("metric_type", "total_value");
+    reachUrl.searchParams.set("since", String(since));
+    reachUrl.searchParams.set("until", String(until));
+    reachUrl.searchParams.set("access_token", accessToken);
+
+    const reachData = await fetchJsonWithTimeout(reachUrl.toString());
+    const totalVal = toPositiveNumberOrNull(reachData?.data?.[0]?.total_value?.value);
+    if (totalVal !== null) {
+      out.monthlyReach = totalVal;
+    }
+  } catch (err) {
+    console.warn(`[Instagram Insights] Alcance indisponível (seguindo): ${err.message}`);
+  }
+
+  // 2) Demografia de seguidores (age, gender, city — requer >= 100 seguidores)
+  const breakdowns = [
+    ["age", "ageRange", summarizeAge],
+    ["gender", "genderSplit", summarizeGender],
+    ["city", "topLocations", summarizeCities]
+  ];
+
+  for (const [breakdown, targetKey, formatter] of breakdowns) {
+    try {
+      const demoUrl = new URL(`https://graph.facebook.com/${META_API_VERSION}/${encodeURIComponent(userId)}/insights`);
+      demoUrl.searchParams.set("metric", "follower_demographics");
+      demoUrl.searchParams.set("period", "lifetime");
+      demoUrl.searchParams.set("metric_type", "total_value");
+      demoUrl.searchParams.set("breakdown", breakdown);
+      demoUrl.searchParams.set("access_token", accessToken);
+
+      const demoData = await fetchJsonWithTimeout(demoUrl.toString());
+      const parsed = extractBreakdownResults(demoData);
+      const formatted = formatter(parsed);
+      if (formatted) out[targetKey] = formatted;
+    } catch (err) {
+      console.warn(`[Instagram Insights] Demografia (${breakdown}) indisponível: ${err.message}`);
+    }
+  }
+
+  return out;
+}
+
+/**
+ * Fase 1B — Instagram Graph API (conta Creator/Business via Business Portfolio / System User)
+ * Requer Secrets: IG_USER_ID, IG_ACCESS_TOKEN
+ */
+async function updateInstagram(prevIg, manualIg, prevDemo, manualDemo) {
+  const userId = process.env.IG_USER_ID?.trim();
+  let accessToken = process.env.IG_ACCESS_TOKEN?.trim();
+
+  if (!userId || !accessToken) {
+    console.log("[Instagram] Secrets IG_USER_ID/IG_ACCESS_TOKEN não configurados; mantendo fallback.");
+    return {
+      instagram: {
+        source: prevIg?.source === "api" ? "api" : "manual",
+        status: prevIg?.source === "api" ? "cached" : "pending_config",
+        lastSuccessAt: prevIg?.lastSuccessAt ?? null,
+        followers: pickBestValue(null, prevIg?.followers, manualIg?.followers),
+        posts: pickBestValue(null, prevIg?.posts, manualIg?.posts),
+        monthlyReach: pickBestValue(null, prevIg?.monthlyReach, manualIg?.monthlyReach),
+        avgReelsViews: pickBestValue(null, prevIg?.avgReelsViews, manualIg?.avgReelsViews)
+      },
+      demographics: {
+        source: prevDemo?.source === "api" ? "api" : "manual",
+        referenceDate: prevDemo?.referenceDate ?? null,
+        ageRange: pickBestText(null, prevDemo?.ageRange, manualDemo?.ageRange),
+        genderSplit: pickBestText(null, prevDemo?.genderSplit, manualDemo?.genderSplit),
+        topLocations: pickBestText(null, prevDemo?.topLocations, manualDemo?.topLocations)
+      }
+    };
+  }
+
+  accessToken = await tryRefreshInstagramToken(accessToken);
+
+  try {
+    const url = new URL(`https://graph.facebook.com/${META_API_VERSION}/${encodeURIComponent(userId)}`);
+    url.searchParams.set("fields", "followers_count,media_count,username");
+    url.searchParams.set("access_token", accessToken);
+
+    const data = await fetchJsonWithTimeout(url.toString());
+    const followers = toPositiveNumberOrNull(data?.followers_count);
+    const posts = toPositiveNumberOrNull(data?.media_count);
+    const insights = await fetchInstagramInsights(userId, accessToken);
+    const nowIso = new Date().toISOString();
+
+    console.log(
+      `[Instagram] OK -> seguidores=${followers ?? "n/a"}, posts=${posts ?? "n/a"}, alcance28d=${insights.monthlyReach ?? "n/a"}`
+    );
+
+    const hasApiDemo = Boolean(insights.ageRange || insights.genderSplit || insights.topLocations);
+
+    return {
+      instagram: {
+        source: "api",
+        status: "ok",
+        lastSuccessAt: nowIso,
+        followers: pickBestValue(followers, prevIg?.followers, manualIg?.followers),
+        posts: pickBestValue(posts, prevIg?.posts, manualIg?.posts),
+        monthlyReach: pickBestValue(insights.monthlyReach, prevIg?.monthlyReach, manualIg?.monthlyReach),
+        avgReelsViews: pickBestValue(null, prevIg?.avgReelsViews, manualIg?.avgReelsViews)
+      },
+      demographics: {
+        source: hasApiDemo ? "api" : (prevDemo?.source === "api" ? "api" : "manual"),
+        referenceDate: hasApiDemo ? nowIso : (prevDemo?.referenceDate ?? null),
+        ageRange: pickBestText(insights.ageRange, prevDemo?.ageRange, manualDemo?.ageRange),
+        genderSplit: pickBestText(insights.genderSplit, prevDemo?.genderSplit, manualDemo?.genderSplit),
+        topLocations: pickBestText(insights.topLocations, prevDemo?.topLocations, manualDemo?.topLocations)
+      }
+    };
+  } catch (err) {
+    console.warn(`[Instagram] Falha na API (preservando último dado válido): ${err.message}`);
+    return {
+      instagram: {
+        source: prevIg?.source === "api" ? "api" : "manual",
+        status: "fallback_after_error",
+        lastSuccessAt: prevIg?.lastSuccessAt ?? null,
+        followers: pickBestValue(null, prevIg?.followers, manualIg?.followers),
+        posts: pickBestValue(null, prevIg?.posts, manualIg?.posts),
+        monthlyReach: pickBestValue(null, prevIg?.monthlyReach, manualIg?.monthlyReach),
+        avgReelsViews: pickBestValue(null, prevIg?.avgReelsViews, manualIg?.avgReelsViews)
+      },
+      demographics: {
+        source: prevDemo?.source === "api" ? "api" : "manual",
+        referenceDate: prevDemo?.referenceDate ?? null,
+        ageRange: pickBestText(null, prevDemo?.ageRange, manualDemo?.ageRange),
+        genderSplit: pickBestText(null, prevDemo?.genderSplit, manualDemo?.genderSplit),
+        topLocations: pickBestText(null, prevDemo?.topLocations, manualDemo?.topLocations)
+      }
+    };
+  }
+}
+
+/**
+ * Fase 2 — TikTok (manual por padrão na Fase 1; preparado para TikTok Display API v2)
+ */
+async function updateTikTok(prev, manual) {
+  console.log("[TikTok] Modo manual ativo (Fase 1); usando data/manual_metrics.json.");
+  return {
+    source: "manual",
+    status: "manual_only",
+    lastSuccessAt: manual?.followers !== null ? (manual?.referenceDate ?? prev?.lastSuccessAt ?? null) : null,
+    followers: toPositiveNumberOrNull(manual?.followers) ?? toPositiveNumberOrNull(prev?.followers),
+    totalLikes: toPositiveNumberOrNull(manual?.totalLikes) ?? toPositiveNumberOrNull(prev?.totalLikes),
+    videos: toPositiveNumberOrNull(manual?.videos) ?? toPositiveNumberOrNull(prev?.videos),
+    avgViews: toPositiveNumberOrNull(manual?.avgViews) ?? toPositiveNumberOrNull(prev?.avgViews)
+  };
+}
+
+async function main() {
+  const manual = readJsonSafe(MANUAL_PATH, {});
+  const previous = readJsonSafe(METRICS_PATH, {});
+
+  const [youtube, igResult, tiktok] = await Promise.all([
+    updateYouTube(previous?.platforms?.youtube, manual?.platforms?.youtube),
+    updateInstagram(
+      previous?.platforms?.instagram,
+      manual?.platforms?.instagram,
+      previous?.demographics,
+      manual?.demographics
+    ),
+    updateTikTok(previous?.platforms?.tiktok, manual?.platforms?.tiktok)
+  ]);
+
+  const { instagram, demographics } = igResult;
+  const anyApiSucceeded = youtube.status === "ok" || instagram.status === "ok";
+  const nowIso = new Date().toISOString();
+
+  const nextMetrics = {
+    schemaVersion: 1,
+    updatedAt: anyApiSucceeded ? nowIso : (previous?.updatedAt ?? manual?.manualReferenceDate ?? null),
+    profile: {
+      miniBio: manual?.profile?.miniBio ?? null,
+      baseCity: manual?.profile?.baseCity ?? null,
+      pricingMode: manual?.profile?.pricingMode ?? "Sob consulta"
+    },
+    platforms: {
+      youtube,
+      instagram,
+      tiktok
+    },
+    demographics: {
+      ...demographics,
+      referenceDate: demographics.referenceDate ?? manual?.manualReferenceDate ?? null
+    },
+    formats: Array.isArray(manual?.formats) ? manual.formats : []
+  };
+
+  fs.mkdirSync(path.dirname(METRICS_PATH), { recursive: true });
+  fs.writeFileSync(METRICS_PATH, `${JSON.stringify(nextMetrics, null, 2)}\n`, "utf8");
+  console.log(`[OK] Snapshot salvo em ${path.relative(ROOT_DIR, METRICS_PATH)}`);
+}
+
+main().catch((err) => {
+  console.error("[ERRO FATAL] update_metrics.mjs:", err);
+  process.exit(1);
+});

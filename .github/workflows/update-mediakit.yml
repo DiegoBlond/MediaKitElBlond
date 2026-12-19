@@ -1,0 +1,105 @@
+name: Atualizar Mídia Kit (Métricas + Web + PDF)
+
+on:
+  schedule:
+    # Roda todo dia às 09:00 UTC (06:00 horário de Brasília)
+    - cron: "0 9 * * *"
+  workflow_dispatch:
+    inputs:
+      refresh_ig_token:
+        description: "Tentar renovar token de longa duração do Instagram (60 dias)?"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths:
+      - "midia-kit/index.html"
+      - "midia-kit/data/manual_metrics.json"
+      - "midia-kit/scripts/**"
+      - "link-na-bio/assets/**"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "mediakit-pages"
+  cancel-in-progress: false
+
+jobs:
+  update-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Atualizar métricas via APIs oficiais (YouTube + Instagram + fallback manual)
+        id: update_metrics
+        env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+          YT_CHANNEL_ID: ${{ secrets.YT_CHANNEL_ID }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          META_APP_ID: ${{ secrets.META_APP_ID }}
+          META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
+          # Com System User Token (Expiration: Never) não precisa renovar; só roda se disparado manualmente
+          IG_REFRESH_TOKEN_ENABLED: ${{ inputs.refresh_ig_token == true && 'true' || 'false' }}
+        run: node midia-kit/scripts/update_metrics.mjs
+
+      - name: Salvar novo token do Instagram nos Secrets (se renovado)
+        if: steps.update_metrics.outputs.refreshed_ig_token != '' && env.GH_TOKEN != ''
+        env:
+          GH_TOKEN: ${{ secrets.GH_SECRETS_PAT }}
+          NEW_IG_TOKEN: ${{ steps.update_metrics.outputs.refreshed_ig_token }}
+        run: |
+          printf '%s' "$NEW_IG_TOKEN" | gh secret set IG_ACCESS_TOKEN --repo "${{ github.repository }}"
+
+      - name: Gerar build estático (injetando Secrets de contato somente no artefato)
+        env:
+          COMMERCIAL_FORM_ENDPOINT: ${{ secrets.COMMERCIAL_FORM_ENDPOINT }}
+          COMMERCIAL_FORM_ACCESS_KEY: ${{ secrets.COMMERCIAL_FORM_ACCESS_KEY }}
+          COMMERCIAL_EMAIL_PDF: ${{ secrets.COMMERCIAL_EMAIL_PDF }}
+          MEDIAKIT_PUBLIC_URL: ${{ secrets.MEDIAKIT_PUBLIC_URL }}
+        run: node midia-kit/scripts/build_site.mjs
+
+      - name: Instalar Playwright (Chromium) para gerar midiakit.pdf em tema claro
+        run: |
+          npm install --no-save playwright
+          npx playwright install chromium
+
+      - name: Gerar midiakit.pdf e sincronizar com link-na-bio/midiakit.pdf
+        run: node midia-kit/scripts/generate_pdf.mjs
+
+      - name: Commitar apenas métricas públicas atualizadas e midiakit.pdf (nunca segredos nem dist/)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add midia-kit/data/metrics.json link-na-bio/midiakit.pdf
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(midia-kit): atualizar métricas e midiakit.pdf"
+            git push
+          else
+            echo "Nenhuma alteração em metrics.json ou midiakit.pdf."
+          fi
+
+      - name: Preparar artefato para GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: midia-kit/dist
+
+  deploy:
+    needs: update-and-build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar no GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
