@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": null,
+  "updatedAt": "2026-12-20T03:01:44.731Z",
   "profile": {
     "miniBio": "Opa! ElBlond aqui, meu conteúdo iniciou focado em RPG, mas minha paixão por cardgames, boardgames, e vários outros assuntos me fizeram aumentar meu nicho!\nAgora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opinar sobre, meu objetivo é entreter e agregar! Criando um espaço seguro, inclusivo e divertido!",
     "baseCity": "São Paulo - SP",
@@ -8,20 +8,20 @@
   },
   "platforms": {
     "youtube": {
-      "source": "manual",
-      "status": "pending_config",
-      "lastSuccessAt": null,
-      "subscribers": null,
-      "totalViews": null,
-      "videos": null
+      "source": "api",
+      "status": "ok",
+      "lastSuccessAt": "2026-12-20T03:01:41.396Z",
+      "subscribers": 136,
+      "totalViews": 31893,
+      "videos": 134
     },
     "instagram": {
-      "source": "manual",
-      "status": "pending_config",
-      "lastSuccessAt": null,
-      "followers": null,
-      "posts": null,
-      "monthlyReach": null,
+      "source": "api",
+      "status": "ok",
+      "lastSuccessAt": "2026-12-20T03:01:44.731Z",
+      "followers": 3526,
+      "posts": 823,
+      "monthlyReach": 13699,
       "avgReelsViews": null
     },
     "tiktok": {
@@ -35,11 +35,11 @@
     }
   },
   "demographics": {
-    "source": "manual",
-    "referenceDate": null,
-    "ageRange": null,
-    "genderSplit": null,
-    "topLocations": null
+    "source": "api",
+    "referenceDate": "2026-12-20T03:01:44.731Z",
+    "ageRange": "25–34 e 18–24 anos (76%)",
+    "genderSplit": "75% Masc. • 15% Não inf. • 10% Fem.",
+    "topLocations": "São Paulo, Rio de Janeiro, Fortaleza"
   },
   "formats": [
     {
