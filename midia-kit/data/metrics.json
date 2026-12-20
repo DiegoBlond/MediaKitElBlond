@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-20T03:55:10.214Z",
+  "updatedAt": "2026-12-20T04:44:00.146Z",
   "profile": {
-    "miniBio": "Opa! ElBlond aqui, meu conteúdo iniciou focado em RPG, mas minha paixão por cardgames, boardgames, e vários outros assuntos me fizeram aumentar meu nicho!\nAgora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opinar sobre, meu objetivo é entreter e agregar! Criando um espaço seguro, inclusivo e divertido!",
+    "miniBio": "Opa, ElBlond aqui!\nMeu conteúdo iniciou focado em RPG, mas minha paixão por cardgames, boardgames, e vários outros assuntos me fizeram aumentar meu nicho!\nAgora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opinar sobre, meu objetivo é entreter e agregar! Criando um espaço seguro, inclusivo e divertido!",
     "baseCity": "São Paulo - SP",
     "pricingMode": "Sob consulta"
   },
@@ -10,7 +10,7 @@
     "youtube": {
       "source": "api",
       "status": "ok",
-      "lastSuccessAt": "2026-12-20T03:55:07.884Z",
+      "lastSuccessAt": "2026-12-20T04:43:57.573Z",
       "subscribers": 136,
       "totalViews": 31893,
       "videos": 134
@@ -18,10 +18,10 @@
     "instagram": {
       "source": "api",
       "status": "ok",
-      "lastSuccessAt": "2026-12-20T03:55:10.214Z",
+      "lastSuccessAt": "2026-12-20T04:44:00.145Z",
       "followers": 3526,
       "posts": 823,
-      "monthlyReach": 13699,
+      "monthlyReach": 13707,
       "avgReelsViews": null
     },
     "tiktok": {
@@ -36,7 +36,7 @@
   },
   "demographics": {
     "source": "api",
-    "referenceDate": "2026-12-20T03:55:10.214Z",
+    "referenceDate": "2026-12-20T04:44:00.145Z",
     "ageRange": "25–34 e 18–24 anos (76%)",
     "genderSplit": "75% Masc. • 15% Não inf. • 10% Fem.",
     "topLocations": "São Paulo, Rio de Janeiro, Fortaleza",
@@ -101,6 +101,50 @@
         "pct": 4
       }
     ]
+  },
+  "rpgVideoDates": {
+    "ZFNWLsJij4c": "2023-02-16T13:45:06Z",
+    "yPW6yH5Mr4Y": "2022-03-24T13:40:38Z",
+    "kyCnlkWil5k": "2022-09-06T03:11:18Z",
+    "VTZbbesMp0A": "2026-12-08T22:00:26Z",
+    "DibdKSn5X4I": "2023-03-14T13:30:56Z",
+    "DgBnkRo_vg4": "2022-09-29T14:24:14Z",
+    "RxOWdt8dLi4": "2022-07-14T13:31:27Z",
+    "_ovQtOOOxw4": "2022-05-19T03:35:01Z",
+    "B-pqQ6WEWzs": "2026-05-06T23:00:06Z",
+    "N9En3kJWm5k": "2026-02-12T23:00:06Z",
+    "6KbZKXXdIhw": "2024-10-08T23:00:06Z",
+    "HoNuBkD4GxI": "2024-07-09T23:00:07Z",
+    "zoQM8bbTh2U": "2024-05-01T23:00:06Z",
+    "vpRYFvggGfI": "2025-01-08T04:22:04Z",
+    "j-gR3wgX6UI": "2023-11-23T23:00:09Z",
+    "kBBSd7xvlsM": "2025-06-12T17:46:35Z",
+    "kKtZocw2NLE": "2023-07-29T18:00:10Z",
+    "pufZyEub-ec": "2026-07-07T00:00:06Z",
+    "7HYwu6K7nyg": "2025-04-24T15:00:13Z",
+    "VSvJsgxGXBc": "2026-12-17T03:43:48Z"
+  },
+  "ytVideoTitles": {
+    "ZFNWLsJij4c": "Sessão Zero - Vampiro: A Máscara - Taverna Online",
+    "yPW6yH5Mr4Y": "REFLEXOS - PT.01.1 - Monsterhearts 2e  - Taverna Online",
+    "kyCnlkWil5k": "+18 - Reflexos: BRKW! Pt.01 - Monsterhearts - Taverna Online",
+    "VTZbbesMp0A": "carlos volta para casa | Cortes da campanha Reflexos | Monsterhearts 2",
+    "DibdKSn5X4I": "Sessão Zero - Glitter Hearts - Taverna Online",
+    "DgBnkRo_vg4": "Sessão zero - Caçada Noturna - Savage Worlds - Taverna Online",
+    "RxOWdt8dLi4": "SESSÃO ZERO - Kids on Bikes - Taverna Online",
+    "_ovQtOOOxw4": "TPK - O Legado - Parte 01 - Taverna Online",
+    "B-pqQ6WEWzs": "Pecadores Ep01 - Wiseguys RPG de máfia! | Pra Quem Gosta #rpg #mafia #jogos",
+    "N9En3kJWm5k": "Canudos Overdrive #1 - SPRAWLRUNNERS RPG | Pra Quem Gosta",
+    "6KbZKXXdIhw": "Mais do que Restos nos Esgotos Ep 1 - Deadlands Noir #rpg | Pra Quem Gosta",
+    "HoNuBkD4GxI": "Maldição do Trono Carmesim #1 - SWPF RPG | Pra Quem Gosta",
+    "zoQM8bbTh2U": "O Canto do Canario #01   Wiseguys RPG | Pra Quem Gosta",
+    "vpRYFvggGfI": "Tratado de Almas - PARTE FINAL | Pathfinder 2e: Guerras Resplandecentes | T01 Ep36 ÚLTIMO CAPÍTULO",
+    "j-gR3wgX6UI": "Os Ovos de Ouro || Malditos Goblins || Oneshot",
+    "kBBSd7xvlsM": "O Grande Roubo dos Brinquedos  || oneshot  ||  Pathfinder 2ª Edição",
+    "kKtZocw2NLE": "O Mundu de Efi || One-Shot DnD 5° edição||",
+    "pufZyEub-ec": "O Pior Inimigo no Apocalipse Zumbi não é o Vírus | Mar de Mortos RPG | O inverno está chegando!!",
+    "7HYwu6K7nyg": "MURMÚRIOS UMBRAIS | Lobisomem: O Apocalipse | Season Finale",
+    "VSvJsgxGXBc": "Como Jogar Invocathlon (Modo Solo) — Regras Completas"
   },
   "formats": [
     {
