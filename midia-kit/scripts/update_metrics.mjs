@@ -23,6 +23,15 @@ const METRICS_PATH = path.join(ROOT_DIR, "data", "metrics.json");
 
 const META_API_VERSION = process.env.META_API_VERSION || "v22.0";
 
+// IDs públicos das 19 mesas de RPG + vídeo em destaque no YouTube para ordenação automática por data real
+const TRACKED_YT_VIDEO_IDS = [
+  "ZFNWLsJij4c", "yPW6yH5Mr4Y", "kyCnlkWil5k", "VTZbbesMp0A",
+  "DibdKSn5X4I", "DgBnkRo_vg4", "RxOWdt8dLi4", "_ovQtOOOxw4",
+  "B-pqQ6WEWzs", "N9En3kJWm5k", "6KbZKXXdIhw", "HoNuBkD4GxI",
+  "zoQM8bbTh2U", "vpRYFvggGfI", "j-gR3wgX6UI", "kBBSd7xvlsM",
+  "kKtZocw2NLE", "pufZyEub-ec", "7HYwu6K7nyg", "VSvJsgxGXBc"
+];
+
 function readJsonSafe(filePath, fallback) {
   try {
     return JSON.parse(fs.readFileSync(filePath, "utf8"));
@@ -449,11 +458,47 @@ async function updateTikTok(prev, manual) {
   };
 }
 
+/**
+ * Busca em 1 única chamada (1 unidade de cota) as datas reais de publicação das 19 mesas de RPG + vídeo destaque.
+ */
+async function updateRpgVideoMeta(prevDates, prevTitles) {
+  const apiKey = process.env.YT_API_KEY?.trim();
+  const baseDates = prevDates && typeof prevDates === "object" ? { ...prevDates } : {};
+  const baseTitles = prevTitles && typeof prevTitles === "object" ? { ...prevTitles } : {};
+
+  if (!apiKey) {
+    return { rpgVideoDates: baseDates, ytVideoTitles: baseTitles };
+  }
+
+  try {
+    const url = new URL("https://youtube.googleapis.com/youtube/v3/videos");
+    url.searchParams.set("part", "snippet");
+    url.searchParams.set("id", TRACKED_YT_VIDEO_IDS.join(","));
+    url.searchParams.set("key", apiKey);
+
+    const payload = await fetchJsonWithTimeout(url.toString());
+    const items = Array.isArray(payload?.items) ? payload.items : [];
+    for (const item of items) {
+      if (item?.id && item?.snippet?.publishedAt) {
+        baseDates[item.id] = item.snippet.publishedAt;
+      }
+      if (item?.id && item?.snippet?.title) {
+        baseTitles[item.id] = item.snippet.title;
+      }
+    }
+    console.log(`[YouTube] Datas/títulos atualizados para ${items.length} vídeos do portfólio.`);
+  } catch (err) {
+    console.warn(`[YouTube] Não foi possível atualizar datas das mesas (preservando cache): ${err.message}`);
+  }
+
+  return { rpgVideoDates: baseDates, ytVideoTitles: baseTitles };
+}
+
 async function main() {
   const manual = readJsonSafe(MANUAL_PATH, {});
   const previous = readJsonSafe(METRICS_PATH, {});
 
-  const [youtube, igResult, tiktok] = await Promise.all([
+  const [youtube, igResult, tiktok, ytMeta] = await Promise.all([
     updateYouTube(previous?.platforms?.youtube, manual?.platforms?.youtube),
     updateInstagram(
       previous?.platforms?.instagram,
@@ -461,7 +506,8 @@ async function main() {
       previous?.demographics,
       manual?.demographics
     ),
-    updateTikTok(previous?.platforms?.tiktok, manual?.platforms?.tiktok)
+    updateTikTok(previous?.platforms?.tiktok, manual?.platforms?.tiktok),
+    updateRpgVideoMeta(previous?.rpgVideoDates, previous?.ytVideoTitles)
   ]);
 
   const { instagram, demographics } = igResult;
@@ -485,6 +531,8 @@ async function main() {
       ...demographics,
       referenceDate: demographics.referenceDate ?? manual?.manualReferenceDate ?? null
     },
+    rpgVideoDates: ytMeta.rpgVideoDates,
+    ytVideoTitles: ytMeta.ytVideoTitles,
     formats: Array.isArray(manual?.formats) ? manual.formats : []
   };
 

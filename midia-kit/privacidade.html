@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidade — Mídia Kit ElBlond (@elblond_oficial)</title>
+  <meta name="description" content="Política de privacidade do Mídia Kit oficial de ElBlond (@elblond_oficial)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --brand-purple: #8C52FF;
+      --brand-green: #7ED956;
+      --brand-mint: #6DBFB0;
+      --bg: #111318;
+      --card: #191C24;
+      --card-subtle: #151821;
+      --border: #2A2E39;
+      --text: #F6F7F9;
+      --text-muted: #A0A7B8;
+      --purple-text: #B48CFF;
+      --badge-bg: rgba(140, 82, 255, 0.14);
+    }
+    html[data-theme="light"] {
+      --bg: #F4F5F8;
+      --card: #FFFFFF;
+      --card-subtle: #F7F8FB;
+      --border: #DCE0EA;
+      --text: #141720;
+      --text-muted: #4E566A;
+      --purple-text: #642AD8;
+      --badge-bg: rgba(140, 82, 255, 0.10);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Manrope", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--purple-text); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 780px; margin: 0 auto; padding: 28px 20px 56px; }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      margin-bottom: 24px;
+    }
+    .btn-back {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.84rem; font-weight: 700; color: var(--text);
+      padding: 8px 12px; border-radius: 10px;
+      background: var(--card); border: 1px solid var(--border);
+    }
+    .btn-back:hover { text-decoration: none; border-color: var(--brand-purple); }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 28px;
+    }
+    .eyebrow {
+      display: inline-block; font-size: 0.74rem; font-weight: 800;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--purple-text); background: var(--badge-bg);
+      padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
+    }
+    h1 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; margin-bottom: 6px; }
+    .updated { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 22px; }
+    h2 { font-size: 1.05rem; font-weight: 800; margin: 22px 0 8px; }
+    p, li { font-size: 0.94rem; color: var(--text-muted); }
+    p + p { margin-top: 10px; }
+    ul { padding-left: 20px; margin-top: 6px; display: grid; gap: 6px; }
+    footer {
+      margin-top: 28px; text-align: center; font-size: 0.82rem;
+      color: var(--text-muted); padding-top: 16px; border-top: 1px solid var(--border);
+    }
+    .footer-links { margin-top: 6px; display: flex; justify-content: center; gap: 14px; font-size: 0.78rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="nav">
+      <a href="index.html" class="btn-back">← Voltar ao Mídia Kit</a>
+      <button type="button" id="themeToggle" class="btn-back" style="cursor:pointer;">Modo Claro</button>
+    </nav>
+
+    <main class="card">
+      <span class="eyebrow">Privacidade</span>
+      <h1>Política de Privacidade</h1>
+      <p class="updated">Última atualização: 20 de dezembro de 2026</p>
+
+      <p>
+        Este site é o Mídia Kit oficial do criador de conteúdo <strong>ElBlond (@elblond_oficial)</strong>.
+        Valorizamos a transparência e coletamos apenas o estritamente necessário para viabilizar contatos comerciais.
+      </p>
+
+      <h2>1. Cookies e armazenamento local</h2>
+      <p>
+        Este site <strong>não utiliza cookies de rastreamento, pixels de anúncios ou ferramentas de analytics de terceiros</strong>.
+        Utilizamos apenas o armazenamento local do navegador (<code>localStorage</code>) para lembrar sua preferência visual de
+        <em>Modo Claro/Escuro</em> e <em>Reduzir animações</em>.
+      </p>
+
+      <h2>2. Dados enviados pelo formulário comercial</h2>
+      <p>
+        Quando você preenche voluntariamente o formulário de <strong>Contato Comercial &amp; Propostas</strong>, os dados informados
+        (nome, empresa opcional, WhatsApp, e-mail opcional, tipo de parceria e resumo da proposta) são encaminhados via
+        <strong>Web3Forms</strong> diretamente para a caixa de entrada comercial do ElBlond.
+      </p>
+      <ul>
+        <li>Os dados são utilizados <strong>exclusivamente</strong> para responder à sua solicitação de parceria, orçamento ou evento.</li>
+        <li>Nenhuma informação enviada é vendida, alugada ou compartilhada com terceiros para fins promocionais.</li>
+        <li>O site não mantém banco de dados próprio com informações de visitantes.</li>
+      </ul>
+
+      <h2>3. Integração automática com APIs oficiais</h2>
+      <p>
+        Uma vez por dia, um processo automatizado (via GitHub Actions) consulta as APIs oficiais do
+        <strong>YouTube (YouTube Data API v3)</strong>, <strong>Instagram (Instagram Graph API)</strong> e, futuramente,
+        <strong>TikTok (TikTok Display API)</strong> em modo <strong>estritamente somente leitura</strong>,
+        acessando apenas estatísticas agregadas da própria conta <code>@elblond_oficial</code> (seguidores, visualizações,
+        alcance dos últimos 28 dias, demografia agregada e datas de publicação) para manter este Mídia Kit atualizado.
+        Nenhum dado pessoal de visitantes do site é acessado ou coletado por essas integrações.
+      </p>
+
+      <h2>4. Vídeos incorporados e links externos</h2>
+      <p>
+        Na seção de <strong>Vídeos em Destaque</strong>, os players incorporados (YouTube, Instagram ou TikTok) só são carregados
+        quando você clica explicitamente para reproduzir. Ao reproduzir um vídeo incorporado ou clicar em links externos
+        (redes sociais, mesas de RPG ou sites de parceiros), aplicam-se as políticas de privacidade das respectivas plataformas.
+      </p>
+
+      <h2>5. Seus direitos (LGPD)</h2>
+      <p>
+        Em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018), você pode solicitar a confirmação,
+        correção ou exclusão de qualquer mensagem enviada anteriormente pelo formulário utilizando o próprio canal de
+        contato na <a href="index.html#sec-contato">página principal do Mídia Kit</a>.
+      </p>
+    </main>
+
+    <footer>
+      <div>© 2026 ElBlond • Respeito, Pessoas e Games</div>
+      <div class="footer-links">
+        <a href="index.html">Mídia Kit</a>
+        <a href="termos.html">Termos de Uso</a>
+        <a href="privacidade.html">Política de Privacidade</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const btn = document.getElementById("themeToggle");
+    function applyTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      btn.textContent = t === "dark" ? "Modo Claro" : "Modo Escuro";
+    }
+    const saved = localStorage.getItem("elblond_theme") || (window.matchMedia?.("(prefers-color-scheme: light)").matches ? "light" : "dark");
+    applyTheme(saved);
+    btn.addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      localStorage.setItem("elblond_theme", next);
+      applyTheme(next);
+    });
+  </script>
+</body>
+</html>

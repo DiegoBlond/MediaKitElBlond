@@ -52,6 +52,11 @@ function main() {
 
   fs.writeFileSync(path.join(DIST_DIR, "index.html"), builtHtml, "utf8");
 
+  // Copia páginas legais (Termos de Uso e Política de Privacidade)
+  for (const legalPage of ["termos.html", "privacidade.html"]) {
+    copyIfExists(path.join(ROOT_DIR, legalPage), path.join(DIST_DIR, legalPage));
+  }
+
   // Copia o snapshot de métricas (somente o metrics.json público, sem arquivos internos)
   copyIfExists(
     path.join(ROOT_DIR, "data", "metrics.json"),

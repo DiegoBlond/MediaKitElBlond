@@ -256,29 +256,19 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
       margin-bottom: 4px;
     }
 
     .hero-logo {
-      height: 52px;
+      height: 68px;
       width: auto;
       display: block;
       object-fit: contain;
     }
 
-    .hero-logo-light {
-      display: none;
-    }
-
-    html[data-theme="light"] .hero-logo-dark,
-    html.pdf-mode .hero-logo-dark {
-      display: none;
-    }
-
-    html[data-theme="light"] .hero-logo-light,
-    html.pdf-mode .hero-logo-light {
-      display: block;
+    .hero-brand-row .eyebrow {
+      margin-bottom: 0;
     }
 
     .sr-only {
@@ -632,7 +622,7 @@
     /* Pilares + Portfólio RPG */
     .pillars-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
       margin-bottom: 14px;
     }
@@ -641,34 +631,50 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 14px 16px;
+      padding: 16px 18px;
       break-inside: avoid;
     }
 
     .pillar-card strong {
       display: flex;
       align-items: center;
-      gap: 7px;
-      font-size: 0.94rem;
-      margin-bottom: 4px;
+      gap: 8px;
+      font-size: 0.96rem;
+      margin-bottom: 6px;
     }
 
     .pillar-card strong svg {
-      width: 16px;
-      height: 16px;
+      width: 17px;
+      height: 17px;
       flex-shrink: 0;
     }
 
     .pillar-card span {
-      font-size: 0.83rem;
+      font-size: 0.85rem;
       color: var(--text-muted);
     }
 
-    .rpg-filters {
+    .rpg-filter-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 14px 0 12px;
+    }
+
+    .rpg-filter-group {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 6px;
-      margin: 14px 0 12px;
+    }
+
+    .rpg-group-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      min-width: 66px;
     }
 
     .rpg-filter-btn {
@@ -693,6 +699,127 @@
       background: var(--badge-bg);
       border-color: var(--brand-purple);
       color: var(--purple-text);
+    }
+
+    /* Vídeos em Destaque (lazy-load) */
+    .videos-rail {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .video-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      break-inside: avoid;
+    }
+
+    .video-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 12;
+      background:
+        radial-gradient(circle at 25% 20%, rgba(140, 82, 255, 0.22), transparent 60%),
+        radial-gradient(circle at 80% 80%, rgba(109, 191, 176, 0.18), transparent 60%),
+        var(--card-subtle);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      overflow: hidden;
+    }
+
+    .video-stage img.video-thumb {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.78;
+    }
+
+    .video-stage iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #000;
+    }
+
+    .video-play-btn {
+      position: relative;
+      z-index: 2;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      background: rgba(140, 82, 255, 0.92);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform var(--transition), filter var(--transition);
+    }
+
+    .video-play-btn:hover {
+      transform: scale(1.06);
+      filter: brightness(1.1);
+    }
+
+    .video-play-btn svg {
+      width: 22px;
+      height: 22px;
+      margin-left: 2px;
+    }
+
+    .video-platform-pill {
+      position: relative;
+      z-index: 2;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(17, 19, 24, 0.78);
+      color: #F6F7F9;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .video-foot {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .video-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .video-ext-link {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--purple-text);
+    }
+
+    .video-ext-link:hover {
+      text-decoration: underline;
+    }
+
+    .videos-pdf-list {
+      display: none;
     }
 
     .rpg-grid {
@@ -767,18 +894,23 @@
     .partner-card {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 14px;
+      padding: 16px;
       break-inside: avoid;
+      transition: border-color var(--transition);
+    }
+
+    .partner-card:hover {
+      border-color: var(--brand-purple);
     }
 
     .partner-logo {
-      width: 52px;
-      height: 52px;
-      border-radius: var(--radius-sm);
+      width: 74px;
+      height: 74px;
+      border-radius: var(--radius-md);
       background: var(--logo-slot-bg);
       border: 1px solid var(--border);
       display: flex;
@@ -787,7 +919,7 @@
       overflow: hidden;
       flex-shrink: 0;
       font-weight: 800;
-      font-size: 0.88rem;
+      font-size: 0.95rem;
       color: #141720;
     }
 
@@ -795,14 +927,20 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
-      padding: 4px;
+      padding: 6px;
+    }
+
+    .partner-info {
+      min-width: 0;
+      flex: 1;
     }
 
     .partner-info h3 {
-      font-size: 0.95rem;
+      font-size: 0.98rem;
       font-weight: 800;
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 6px;
     }
 
@@ -810,6 +948,47 @@
       font-size: 0.82rem;
       color: var(--text-muted);
       margin-top: 2px;
+    }
+
+    .partner-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .partner-link {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--card-subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+      transition: border-color var(--transition), color var(--transition);
+    }
+
+    .partner-link:hover {
+      border-color: var(--brand-purple);
+      color: var(--purple-text);
+    }
+
+    .coupon-btn {
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--green-bg);
+      color: var(--green-text);
+      border: 1px solid currentColor;
+      cursor: pointer;
+      transition: filter var(--transition);
+    }
+
+    .coupon-btn:hover {
+      filter: brightness(1.1);
     }
 
     /* Formatos */
@@ -987,6 +1166,23 @@
       display: none;
     }
 
+    .field-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .char-counter {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .char-counter.is-near {
+      color: var(--amber-text);
+    }
+
     /* Rodapé oficial */
     footer {
       margin-top: 28px;
@@ -995,6 +1191,19 @@
       color: var(--text-muted);
       padding-top: 16px;
       border-top: 1px solid var(--border);
+    }
+
+    .footer-links {
+      margin-top: 6px;
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      font-size: 0.76rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--purple-text);
+      text-decoration: underline;
     }
 
     /* Responsivo */
@@ -1080,8 +1289,21 @@
       .pdf-contact-box {
         display: block !important;
       }
-      .rpg-web-ui {
+      .rpg-web-ui,
+      .videos-web-ui {
         display: none !important;
+      }
+      .videos-pdf-list {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px 14px;
+        margin-top: 6px;
+      }
+      .pdf-cta-link {
+        display: inline-block;
+        font-weight: 800;
+        color: var(--purple-text);
+        text-decoration: underline;
       }
       .rpg-pdf-list {
         display: grid !important;
@@ -1150,15 +1372,15 @@
         </div>
       </div>
       <div>
-        <span class="eyebrow">Mídia Kit Oficial</span>
         <div class="hero-brand-row">
-          <img src="assets/logo.png" alt="ElBlond" class="hero-logo hero-logo-dark" />
-          <img src="assets/logo_mono.png" alt="ElBlond" class="hero-logo hero-logo-light" />
+          <img src="assets/logo.png" alt="ElBlond" class="hero-logo" />
+          <span class="eyebrow">Mídia Kit Oficial</span>
           <h1 class="sr-only">ElBlond</h1>
         </div>
         <div class="hero-handle">@elblond_oficial</div>
         <div class="positioning">RPG • CARDGAMES • SÉRIES • EVENTOS • HUMOR</div>
-        <p class="hero-bio" id="heroBio">Opa! ElBlond aqui, meu conteúdo iniciou focado em RPG, mas minha paixão por cardgames, boardgames, e vários outros assuntos me fizeram aumentar meu nicho!
+        <p class="hero-bio" id="heroBio">Opa, ElBlond aqui!
+Meu conteúdo iniciou focado em RPG, mas minha paixão por cardgames, boardgames, e vários outros assuntos me fizeram aumentar meu nicho!
 Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opinar sobre, meu objetivo é entreter e agregar! Criando um espaço seguro, inclusivo e divertido!</p>
         <div class="hero-meta">
           <a class="social-chip" href="https://www.instagram.com/elblond_oficial/" target="_blank" rel="noopener noreferrer">
@@ -1301,23 +1523,17 @@ Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opin
         <article class="pillar-card">
           <strong>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--mint-text);" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-            Instagram
-          </strong>
-          <span>Reels, cobertura de eventos e bastidores</span>
-        </article>
-        <article class="pillar-card">
-          <strong>
             <svg viewBox="0 0 24 24" fill="currentColor" style="color: var(--green-text);" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
-            TikTok
+            Instagram &amp; TikTok
           </strong>
-          <span>Vídeos curtos, humor e opiniões</span>
+          <span>Vídeos curtos (9:16) de humor, opiniões, RPG, cardgames e cobertura de eventos — além de Stories, fotos e bastidores no Instagram.</span>
         </article>
         <article class="pillar-card">
           <strong>
             <svg viewBox="0 0 24 24" fill="currentColor" style="color: var(--purple-text);" aria-hidden="true"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.55A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.55 9.38.55 9.38.55s7.5 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg>
             YouTube
           </strong>
-          <span>Cardgames, séries, RPG e vídeos completos</span>
+          <span>Vídeos completos de cardgames, tutoriais e partidas de jogos, séries, RPG e conteúdos longos.</span>
         </article>
       </div>
 
@@ -1327,11 +1543,11 @@ Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opin
           <span class="badge badge-green" id="rpgCountBadge">19 mesas</span>
         </div>
         <p class="section-sub">
-          Histórico ativo como jogador e <strong>Mestre</strong> (ex.: <em>Vampiro: A Máscara 5e</em>) em campanhas e one-shots transmitidos em 5 canais parceiros da cena de RPG brasileira. Clique em qualquer mesa para abrir a playlist ou episódio no YouTube.
+          Histórico ativo como jogador e <strong>Narrador</strong> (ex.: <em>Vampiro: A Máscara 5e</em>) em campanhas e one-shots transmitidos em 5 canais parceiros da cena de RPG brasileira. Clique em qualquer mesa para abrir a playlist ou episódio no YouTube.
         </p>
 
         <div class="rpg-web-ui">
-          <div class="rpg-filters" id="rpgFilters" role="tablist" aria-label="Filtrar mesas por canal"></div>
+          <div class="rpg-filter-groups" id="rpgFilters" role="tablist" aria-label="Filtrar mesas de RPG"></div>
           <div class="rpg-grid" id="rpgGrid"></div>
           <div class="rpg-more-wrap" id="rpgMoreWrap" style="display:none;">
             <button type="button" id="rpgToggleBtn" class="btn-ghost"></button>
@@ -1340,6 +1556,18 @@ Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opin
 
         <div class="rpg-pdf-list" id="rpgPdfList"></div>
       </article>
+    </section>
+
+    <!-- 3B. Vídeos em Destaque -->
+    <section class="section" aria-labelledby="sec-videos">
+      <div class="section-head">
+        <h2 class="section-title" id="sec-videos">Vídeos em Destaque</h2>
+        <span class="section-sub">Carregamento leve: os players só carregam quando você aperta o play</span>
+      </div>
+      <div class="videos-web-ui">
+        <div class="videos-rail" id="videosRail"></div>
+      </div>
+      <div class="videos-pdf-list" id="videosPdfList"></div>
     </section>
 
     <!-- 4. Parceiros & Marcas (Ordem Exata Oficial) -->
@@ -1386,9 +1614,8 @@ Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opin
               </div>
 
               <div class="field" id="fieldBrand">
-                <label for="leadBrand">Marca / Empresa *</label>
-                <input id="leadBrand" name="empresa" type="text" autocomplete="organization" required placeholder="Nome da marca, loja ou agência" />
-                <span class="field-error" id="errBrand">Informe sua marca, loja ou empresa.</span>
+                <label for="leadBrand">Marca / Empresa (opcional)</label>
+                <input id="leadBrand" name="empresa" type="text" autocomplete="organization" placeholder="Nome da marca, loja ou agência" />
               </div>
 
               <div class="field" id="fieldWhatsapp">
@@ -1425,8 +1652,11 @@ Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opin
               </div>
 
               <div class="field full" id="fieldMessage">
-                <label for="leadMessage">Resumo da proposta ou ideia *</label>
-                <textarea id="leadMessage" name="mensagem" required placeholder="Conte brevemente sobre o produto/evento, prazo previsto e objetivo da ação..."></textarea>
+                <div class="field-label-row">
+                  <label for="leadMessage">Resumo da proposta ou ideia *</label>
+                  <span class="char-counter" id="msgCharCounter">0 / 1000</span>
+                </div>
+                <textarea id="leadMessage" name="mensagem" maxlength="1000" required placeholder="Conte brevemente sobre o produto/evento, prazo previsto e objetivo da ação..."></textarea>
                 <span class="field-error" id="errMessage">Escreva um breve resumo da proposta ou ideia.</span>
               </div>
             </div>
@@ -1449,14 +1679,22 @@ Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opin
           <p class="section-sub" style="margin-bottom: 10px;">
             Para enviar propostas comerciais, solicitar valores ou agendar parcerias e eventos, acesse o formulário oficial no Mídia Kit online:
           </p>
-          <p id="pdfPublicUrlLine" style="font-weight: 800; color: var(--purple-text); margin-bottom: 6px;"></p>
+          <p style="margin-bottom: 6px;">
+            <a id="pdfPublicUrlLink" class="pdf-cta-link" href="https://diegoblond.github.io/MediaKitElBlond/#sec-contato">https://diegoblond.github.io/MediaKitElBlond/#sec-contato</a>
+          </p>
           <p id="pdfEmailLine" style="font-weight: 700; display: none;"></p>
         </div>
       </article>
     </section>
 
     <!-- Rodapé oficial exato -->
-    <footer>© 2026 ElBlond • Respeito, Pessoas e Games</footer>
+    <footer>
+      <div>© 2026 ElBlond • Respeito, Pessoas e Games</div>
+      <div class="footer-links no-print">
+        <a href="termos.html">Termos de Uso</a>
+        <a href="privacidade.html">Política de Privacidade</a>
+      </div>
+    </footer>
   </div>
 
   <script>
@@ -1474,26 +1712,77 @@ Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opin
         nome: "Rudwood",
         iniciais: "RW",
         logo: "assets/logos/rudwood.png",
+        siteUrl: "https://www.rudwood.com/",
+        instagramUrl: "https://www.instagram.com/rudwoods/",
+        instagramHandle: "@rudwoods",
+        cupom: "ElBlond10",
         descricao: "Acessórios artesanais em madeira para RPG e jogos de mesa"
       },
       {
         nome: "Mago dos Dados",
         iniciais: "MD",
         logo: "assets/logos/mago-dos-dados.png",
+        siteUrl: "https://www.magodosdadosrpg.com.br/",
+        instagramUrl: "https://www.instagram.com/mago_dos_dados/",
+        instagramHandle: "@mago_dos_dados",
+        cupom: "ElBlondMago",
         descricao: "Dados e acessórios para RPG e colecionadores"
       },
       {
         nome: "Sagalume",
         iniciais: "SG",
         logo: "assets/logos/sagalume.png",
+        siteUrl: "https://www.sagalume.com.br/",
+        instagramUrl: "https://www.instagram.com/sagalume/",
+        instagramHandle: "@sagalume",
+        cupom: "ElBlond10",
         descricao: "Parceria criativa e universo geek"
       },
       {
         nome: "King Cadeiras",
         iniciais: "KC",
         logo: "assets/logos/king-cadeiras.png",
-        url: "https://kingcadeirasoficial.com.br/",
+        siteUrl: "https://www.kingcadeirasoficial.com.br/",
+        instagramUrl: "https://www.instagram.com/kingcadeiras/",
+        instagramHandle: "@kingcadeiras",
+        cupom: "ElBlond5",
         descricao: "Ergonomia e conforto para o seu setup"
+      }
+    ];
+
+    // Vídeos em destaque (lazy-load: iframe só carrega ao clicar no Play)
+    const FEATURED_VIDEOS = [
+      {
+        plataforma: "Instagram",
+        titulo: "Destaque no Instagram #1",
+        url: "https://www.instagram.com/p/DhAoDnKtwTD/",
+        embedUrl: "https://www.instagram.com/p/DhAoDnKtwTD/embed/"
+      },
+      {
+        plataforma: "Instagram",
+        titulo: "Destaque no Instagram #2",
+        url: "https://www.instagram.com/p/DgucCcoREaG/",
+        embedUrl: "https://www.instagram.com/p/DgucCcoREaG/embed/"
+      },
+      {
+        plataforma: "YouTube",
+        ytId: "VSvJsgxGXBc",
+        titulo: "Destaque no YouTube",
+        url: "https://youtu.be/VSvJsgxGXBc",
+        thumbUrl: "https://i.ytimg.com/vi/VSvJsgxGXBc/hqdefault.jpg",
+        embedUrl: "https://www.youtube-nocookie.com/embed/VSvJsgxGXBc?autoplay=1"
+      },
+      {
+        plataforma: "TikTok",
+        titulo: "Destaque no TikTok",
+        url: "https://www.tiktok.com/@elblond_oficial/video/7707231585724321032",
+        embedUrl: "https://www.tiktok.com/embed/v2/7707231585724321032"
+      },
+      {
+        plataforma: "Instagram",
+        titulo: "Destaque no Instagram #3",
+        url: "https://www.instagram.com/p/DaxQXtRpDcQ/",
+        embedUrl: "https://www.instagram.com/p/DaxQXtRpDcQ/embed/"
       }
     ];
 
@@ -1505,7 +1794,7 @@ Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opin
         sistema: "Vampiro: A Máscara 5e",
         canal: "Taverna Estúdio",
         tipo: "Campanha",
-        papel: "Mestre",
+        papel: "Narrador",
         url: "https://www.youtube.com/watch?v=ZFNWLsJij4c&list=PLyY8RER9FF2QzIGa-3fp3a1KOE6089waR"
       },
       {
@@ -1709,22 +1998,50 @@ Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opin
 
     function renderPartners() {
       const grid = document.getElementById("partnersGrid");
-      grid.innerHTML = PARCEIROS.map((p) => {
-        const inner = `
-          <div class="partner-logo">
+      grid.innerHTML = PARCEIROS.map((p) => `
+        <article class="partner-card">
+          <a class="partner-logo" href="${p.siteUrl}" target="_blank" rel="noopener noreferrer" aria-label="Site ${p.nome}">
             <img src="${p.logo}" alt="Logo ${p.nome}" onerror="this.parentElement.textContent='${p.iniciais}';" />
-          </div>
+          </a>
           <div class="partner-info">
-            <h3>${p.nome}</h3>
+            <h3><a href="${p.siteUrl}" target="_blank" rel="noopener noreferrer">${p.nome}</a></h3>
             <p>${p.descricao}</p>
+            <div class="partner-actions">
+              <a class="partner-link" href="${p.instagramUrl}" target="_blank" rel="noopener noreferrer">${p.instagramHandle} ↗</a>
+              <a class="partner-link" href="${p.siteUrl}" target="_blank" rel="noopener noreferrer">Site ↗</a>
+              ${p.cupom ? `<button type="button" class="coupon-btn" data-coupon="${p.cupom}" title="Clique para copiar o cupom">CUPOM: ${p.cupom}</button>` : ""}
+            </div>
           </div>
-        `;
-        if (p.url) {
-          return `<a class="partner-card" href="${p.url}" target="_blank" rel="noopener noreferrer">${inner}</a>`;
+        </article>
+      `).join("");
+
+      grid.addEventListener("click", async (e) => {
+        const btn = e.target.closest(".coupon-btn");
+        if (!btn) return;
+        const code = btn.dataset.coupon;
+        try {
+          await navigator.clipboard.writeText(code);
+          const original = btn.textContent;
+          btn.textContent = `Copiado: ${code}`;
+          setTimeout(() => { btn.textContent = original; }, 1800);
+        } catch {
+          // fallback silencioso se clipboard não estiver disponível
         }
-        return `<article class="partner-card">${inner}</article>`;
-      }).join("");
+      });
     }
+
+    function extractYoutubeId(url) {
+      try {
+        const u = new URL(url);
+        if (u.hostname.includes("youtu.be")) return u.pathname.slice(1);
+        return u.searchParams.get("v") || "";
+      } catch {
+        return "";
+      }
+    }
+
+    let rpgVideoDatesMap = {};
+    let renderRpgFn = null;
 
     function initRpgPortfolio() {
       const filtersEl = document.getElementById("rpgFilters");
@@ -1738,28 +2055,44 @@ Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opin
       countBadge.textContent = `${MESAS_RPG.length} mesas`;
 
       const channels = [...new Set(MESAS_RPG.map((m) => m.canal))];
+      const campaignsCount = MESAS_RPG.filter((m) => m.tipo === "Campanha").length;
       const oneShotsCount = MESAS_RPG.filter((m) => m.tipo === "One-shot").length;
-      const filterDefs = [
+
+      const formatFilters = [
         { key: "ALL", label: `Todas (${MESAS_RPG.length})` },
-        { key: "ONESHOT", label: `One-shots (${oneShotsCount})` },
-        ...channels.map((ch) => ({
-          key: `CH:${ch}`,
-          label: `${ch} (${MESAS_RPG.filter((m) => m.canal === ch).length})`
-        }))
+        { key: "CAMPANHA", label: `Campanhas (${campaignsCount})` },
+        { key: "ONESHOT", label: `One-shots (${oneShotsCount})` }
       ];
+
+      const channelFilters = channels.map((ch) => ({
+        key: `CH:${ch}`,
+        label: `${ch} (${MESAS_RPG.filter((m) => m.canal === ch).length})`
+      }));
 
       let activeFilter = "ALL";
       let expandedAll = false;
 
-      function getFiltered() {
-        if (activeFilter === "ALL") return MESAS_RPG;
-        if (activeFilter === "ONESHOT") return MESAS_RPG.filter((m) => m.tipo === "One-shot");
-        const ch = activeFilter.slice(3);
-        return MESAS_RPG.filter((m) => m.canal === ch);
+      function sortByDateDesc(list) {
+        return [...list].sort((a, b) => {
+          const da = rpgVideoDatesMap[extractYoutubeId(a.url)] || "";
+          const db = rpgVideoDatesMap[extractYoutubeId(b.url)] || "";
+          if (da && db) return db.localeCompare(da);
+          if (db) return 1;
+          if (da) return -1;
+          return 0;
+        });
       }
 
-      function renderRpg() {
-        filtersEl.innerHTML = filterDefs.map((f) => `
+      function getFiltered() {
+        if (activeFilter === "ALL") return sortByDateDesc(MESAS_RPG);
+        if (activeFilter === "CAMPANHA") return sortByDateDesc(MESAS_RPG.filter((m) => m.tipo === "Campanha"));
+        if (activeFilter === "ONESHOT") return sortByDateDesc(MESAS_RPG.filter((m) => m.tipo === "One-shot"));
+        const ch = activeFilter.slice(3);
+        return sortByDateDesc(MESAS_RPG.filter((m) => m.canal === ch));
+      }
+
+      function renderButtons(list) {
+        return list.map((f) => `
           <button
             type="button"
             class="rpg-filter-btn ${f.key === activeFilter ? "is-active" : ""}"
@@ -1768,6 +2101,19 @@ Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opin
             data-filter="${f.key}"
           >${f.label}</button>
         `).join("");
+      }
+
+      function renderRpg() {
+        filtersEl.innerHTML = `
+          <div class="rpg-filter-group">
+            <span class="rpg-group-label">Formato</span>
+            ${renderButtons(formatFilters)}
+          </div>
+          <div class="rpg-filter-group">
+            <span class="rpg-group-label">Canal</span>
+            ${renderButtons(channelFilters)}
+          </div>
+        `;
 
         const items = getFiltered();
         const limit = activeFilter === "ALL" && !expandedAll ? 6 : items.length;
@@ -1780,11 +2126,13 @@ Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opin
           const papelBadge = m.papel
             ? `<span class="badge badge-amber">${m.papel}</span>`
             : "";
+          const rawDate = rpgVideoDatesMap[extractYoutubeId(m.url)];
+          const yearTag = rawDate ? ` • ${new Date(rawDate).getFullYear()}` : "";
           return `
             <a class="rpg-item" href="${m.url}" target="_blank" rel="noopener noreferrer">
               <div class="rpg-item-main">
                 <div class="rpg-item-title">${m.titulo} ${papelBadge} ${tipoBadge}</div>
-                <div class="rpg-item-meta">${m.sistema} • ${m.canal}</div>
+                <div class="rpg-item-meta">${m.sistema} • ${m.canal}${yearTag}</div>
               </div>
               <span class="rpg-item-arrow" aria-hidden="true">↗</span>
             </a>
@@ -1799,7 +2147,19 @@ Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opin
         } else {
           moreWrap.style.display = "none";
         }
+
+        // Lista compacta clicável para versão PDF (ordenada por data mais recente)
+        if (pdfListEl) {
+          pdfListEl.innerHTML = sortByDateDesc(MESAS_RPG).map((m) => `
+            <div class="rpg-pdf-item">
+              <a href="${m.url}">${m.titulo}</a>${m.papel ? ` <strong>(${m.papel})</strong>` : ""}
+              <span>— ${m.sistema} • ${m.canal}</span>
+            </div>
+          `).join("");
+        }
       }
+
+      renderRpgFn = renderRpg;
 
       filtersEl.addEventListener("click", (e) => {
         const btn = e.target.closest(".rpg-filter-btn");
@@ -1814,17 +2174,54 @@ Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opin
         renderRpg();
       });
 
-      // Lista compacta clicável para versão PDF
-      if (pdfListEl) {
-        pdfListEl.innerHTML = MESAS_RPG.map((m) => `
-          <div class="rpg-pdf-item">
-            <a href="${m.url}">${m.titulo}</a>${m.papel ? ` <strong>(${m.papel})</strong>` : ""}
-            <span>— ${m.sistema} • ${m.canal}</span>
-          </div>
-        `).join("");
-      }
-
       renderRpg();
+    }
+
+    function renderFeaturedVideos(ytTitles = {}) {
+      const rail = document.getElementById("videosRail");
+      const pdfList = document.getElementById("videosPdfList");
+      if (!rail) return;
+
+      rail.innerHTML = FEATURED_VIDEOS.map((v, idx) => {
+        const title = (v.ytId && ytTitles?.[v.ytId]) || v.titulo;
+        return `
+          <article class="video-card">
+            <div class="video-stage" data-video-idx="${idx}">
+              ${v.thumbUrl ? `<img class="video-thumb" src="${v.thumbUrl}" alt="${title}" loading="lazy" />` : ""}
+              <span class="video-platform-pill">${v.plataforma}</span>
+              <button type="button" class="video-play-btn" data-play-idx="${idx}" aria-label="Reproduzir ${title}">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg>
+              </button>
+            </div>
+            <div class="video-foot">
+              <div class="video-title">${title}</div>
+              <a class="video-ext-link" href="${v.url}" target="_blank" rel="noopener noreferrer">Abrir no ${v.plataforma} ↗</a>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      rail.onclick = (e) => {
+        const btn = e.target.closest(".video-play-btn");
+        if (!btn) return;
+        const idx = Number(btn.dataset.playIdx);
+        const v = FEATURED_VIDEOS[idx];
+        const stage = rail.querySelector(`.video-stage[data-video-idx="${idx}"]`);
+        if (!v || !stage) return;
+        stage.innerHTML = `<iframe src="${v.embedUrl}" title="${v.titulo}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+      };
+
+      if (pdfList) {
+        pdfList.innerHTML = FEATURED_VIDEOS.map((v) => {
+          const title = (v.ytId && ytTitles?.[v.ytId]) || v.titulo;
+          return `
+            <div class="rpg-pdf-item">
+              <a href="${v.url}">${title}</a>
+              <span>— ${v.plataforma}</span>
+            </div>
+          `;
+        }).join("");
+      }
     }
 
     function renderBarChart(containerId, items, fallbackText, isCity = false) {
@@ -1944,6 +2341,12 @@ Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opin
       renderGenderDonut("demoGenderChart", demo?.genderBreakdown, demo?.genderSplit);
       renderBarChart("demoCityChart", demo?.cityBreakdown, demo?.topLocations, true);
 
+      if (data?.rpgVideoDates && typeof data.rpgVideoDates === "object") {
+        rpgVideoDatesMap = data.rpgVideoDates;
+        if (typeof renderRpgFn === "function") renderRpgFn();
+      }
+      renderFeaturedVideos(data?.ytVideoTitles || {});
+
       const formats = Array.isArray(data?.formats) ? data.formats : [];
       document.getElementById("formatsGrid").innerHTML = formats.map((f) => `
         <article class="format-card">
@@ -1955,11 +2358,19 @@ Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opin
         </article>
       `).join("");
 
-      // Bloco de contato do PDF
-      const publicUrl = isPlaceholder(BUILD_CONFIG.publicUrl)
-        ? "Acesse o Mídia Kit online pelo Link na Bio (@elblond_oficial)"
+      // Bloco de contato do PDF (sempre link clicável real)
+      const defaultPublicUrl = "https://diegoblond.github.io/MediaKitElBlond/";
+      const basePublicUrl = isPlaceholder(BUILD_CONFIG.publicUrl)
+        ? defaultPublicUrl
         : BUILD_CONFIG.publicUrl;
-      document.getElementById("pdfPublicUrlLine").textContent = publicUrl;
+      const contactHref = basePublicUrl.includes("#")
+        ? basePublicUrl
+        : `${basePublicUrl.replace(/\/$/, "")}/#sec-contato`;
+      const pdfLinkEl = document.getElementById("pdfPublicUrlLink");
+      if (pdfLinkEl) {
+        pdfLinkEl.href = contactHref;
+        pdfLinkEl.textContent = contactHref;
+      }
 
       if (!isPlaceholder(BUILD_CONFIG.commercialEmailPdf)) {
         const emailEl = document.getElementById("pdfEmailLine");
@@ -1987,8 +2398,9 @@ Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opin
       if (!digits.startsWith("55") && (digits.length === 10 || digits.length === 11)) {
         digits = `55${digits}`;
       }
+      const brandPart = brand ? ` da ${brand}` : "";
       const greeting = encodeURIComponent(
-        `Olá ${name}! Recebi seu contato da ${brand} pelo Mídia Kit do ElBlond (@elblond_oficial). Vamos conversar?`
+        `Olá ${name}! Recebi seu contato${brandPart} pelo Mídia Kit do ElBlond (@elblond_oficial). Vamos conversar?`
       );
       return `https://wa.me/${digits}?text=${greeting}`;
     }
@@ -2000,16 +2412,23 @@ Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opin
       const phoneInput = document.getElementById("leadWhatsapp");
       const emailInput = document.getElementById("leadEmail");
       const msgInput = document.getElementById("leadMessage");
+      const msgCounter = document.getElementById("msgCharCounter");
       const statusBox = document.getElementById("formStatus");
       const submitBtn = document.getElementById("submitBtn");
 
       const fieldMap = [
         { input: nameInput, wrap: document.getElementById("fieldName") },
-        { input: brandInput, wrap: document.getElementById("fieldBrand") },
         { input: phoneInput, wrap: document.getElementById("fieldWhatsapp") },
         { input: emailInput, wrap: document.getElementById("fieldEmail") },
         { input: msgInput, wrap: document.getElementById("fieldMessage") }
       ];
+
+      function updateMsgCounter() {
+        if (!msgCounter || !msgInput) return;
+        const len = msgInput.value.length;
+        msgCounter.textContent = `${len} / 1000`;
+        msgCounter.classList.toggle("is-near", len >= 850);
+      }
 
       function setFieldError(wrap, input, hasError) {
         if (!wrap || !input) return;
@@ -2026,11 +2445,16 @@ Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opin
           if (input === phoneInput) {
             phoneInput.value = formatBrPhone(phoneInput.value);
           }
+          if (input === msgInput) {
+            updateMsgCounter();
+          }
           if (wrap?.classList.contains("has-error")) {
             setFieldError(wrap, input, false);
           }
         });
       });
+
+      updateMsgCounter();
 
       function showStatus(type, message) {
         statusBox.className = `form-status is-visible is-${type}`;
@@ -2056,10 +2480,9 @@ Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opin
 
         const checks = [
           { ok: Boolean(nome), wrap: document.getElementById("fieldName"), input: nameInput },
-          { ok: Boolean(empresa), wrap: document.getElementById("fieldBrand"), input: brandInput },
           { ok: digits.length >= 10 && digits.length <= 11, wrap: document.getElementById("fieldWhatsapp"), input: phoneInput },
           { ok: emailValid, wrap: document.getElementById("fieldEmail"), input: emailInput },
-          { ok: Boolean(mensagem), wrap: document.getElementById("fieldMessage"), input: msgInput }
+          { ok: Boolean(mensagem) && mensagem.length <= 1000, wrap: document.getElementById("fieldMessage"), input: msgInput }
         ];
 
         let firstInvalid = null;
@@ -2078,7 +2501,8 @@ Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opin
         }
 
         const waLink = buildLeadWhatsAppLink(whatsapp, nome, empresa);
-        const resumoAlerta = `${nome} (${empresa}) tentou contato pelo Mídia Kit — chamar no WhatsApp: ${waLink}`;
+        const senderLabel = empresa ? `${nome} (${empresa})` : nome;
+        const resumoAlerta = `${senderLabel} tentou contato pelo Mídia Kit — chamar no WhatsApp: ${waLink}`;
 
         const endpoint = BUILD_CONFIG.formEndpoint;
         if (isPlaceholder(endpoint)) {
@@ -2094,10 +2518,10 @@ Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opin
 
         try {
           const payload = {
-            subject: `[Mídia Kit ElBlond] Novo contato: ${nome} (${empresa})`,
+            subject: `[Mídia Kit ElBlond] Novo contato: ${senderLabel}`,
             from_name: "Mídia Kit ElBlond",
             nome,
-            empresa,
+            empresa: empresa || "Não informada",
             whatsapp_informado: whatsapp,
             link_whatsapp_para_responder: waLink,
             alerta_rapido: resumoAlerta,
@@ -2125,6 +2549,7 @@ Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opin
 
           form.reset();
           clearAllErrors();
+          updateMsgCounter();
           showStatus("success", "Proposta enviada com sucesso! O ElBlond recebeu seu WhatsApp e retornará o contato em breve.");
         } catch {
           showStatus("error", "Não foi possível enviar agora. Tente novamente em alguns instantes.");
@@ -2139,6 +2564,7 @@ Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opin
       initControls();
       renderPartners();
       initRpgPortfolio();
+      renderFeaturedVideos();
       initCommercialForm();
 
       try {

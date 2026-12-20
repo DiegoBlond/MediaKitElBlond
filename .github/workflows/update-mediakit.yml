@@ -14,6 +14,8 @@ on:
     branches: [main]
     paths:
       - "midia-kit/index.html"
+      - "midia-kit/termos.html"
+      - "midia-kit/privacidade.html"
       - "midia-kit/data/manual_metrics.json"
       - "midia-kit/scripts/**"
       - "link-na-bio/assets/**"
