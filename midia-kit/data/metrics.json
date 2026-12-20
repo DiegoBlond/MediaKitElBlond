@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-20T04:44:00.146Z",
+  "updatedAt": "2026-12-20T13:54:30.842Z",
   "profile": {
     "miniBio": "Opa, ElBlond aqui!\nMeu conteúdo iniciou focado em RPG, mas minha paixão por cardgames, boardgames, e vários outros assuntos me fizeram aumentar meu nicho!\nAgora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opinar sobre, meu objetivo é entreter e agregar! Criando um espaço seguro, inclusivo e divertido!",
     "baseCity": "São Paulo - SP",
@@ -10,18 +10,18 @@
     "youtube": {
       "source": "api",
       "status": "ok",
-      "lastSuccessAt": "2026-12-20T04:43:57.573Z",
-      "subscribers": 136,
-      "totalViews": 31893,
+      "lastSuccessAt": "2026-12-20T13:54:27.465Z",
+      "subscribers": 137,
+      "totalViews": 32061,
       "videos": 134
     },
     "instagram": {
       "source": "api",
       "status": "ok",
-      "lastSuccessAt": "2026-12-20T04:44:00.145Z",
-      "followers": 3526,
+      "lastSuccessAt": "2026-12-20T13:54:29.271Z",
+      "followers": 3524,
       "posts": 823,
-      "monthlyReach": 13707,
+      "monthlyReach": 13541,
       "avgReelsViews": null
     },
     "tiktok": {
@@ -36,7 +36,7 @@
   },
   "demographics": {
     "source": "api",
-    "referenceDate": "2026-12-20T04:44:00.145Z",
+    "referenceDate": "2026-12-20T13:54:29.271Z",
     "ageRange": "25–34 e 18–24 anos (76%)",
     "genderSplit": "75% Masc. • 15% Não inf. • 10% Fem.",
     "topLocations": "São Paulo, Rio de Janeiro, Fortaleza",
@@ -145,6 +145,20 @@
     "pufZyEub-ec": "O Pior Inimigo no Apocalipse Zumbi não é o Vírus | Mar de Mortos RPG | O inverno está chegando!!",
     "7HYwu6K7nyg": "MURMÚRIOS UMBRAIS | Lobisomem: O Apocalipse | Season Finale",
     "VSvJsgxGXBc": "Como Jogar Invocathlon (Modo Solo) — Regras Completas"
+  },
+  "featuredVideosMeta": {
+    "DhAoDnKtwTD": {
+      "title": "#elblond #rpg #rpgbrasil",
+      "thumbUrl": "https://scontent-ord5-2.cdninstagram.com/v/t51.82787-15/958107606_1789374955464999_2163386286565987221_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=DWX_fJgDUwIQ7kNvwGfEvw1&_nc_oc=AdrG3eMK14DvxVWBVlrU70VDybjazP2VI1bVl8EtcHZ06g5V1E80-oGDNKYaGomVyzk&_nc_zt=23&_nc_ht=scontent-ord5-2.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=6udD4v3PqIPPl12W5pLkWQ&_nc_tpa=Q5bMBQJ7MiedaVkyHLZn8CnkeXlFnPmoLGIhjJcfQ8kN6HbLGJK7k9KjP90kNSCpuTYTeG1PzKYzUKSmFw&_nc_ct=FQQlBhUKLDwVChUMAAAA&oh=00_AQUqeVwIwtgpbSqGscu6twvsy26gG7LHPfY-RUEw1eIB7A&oe=6B2DB675"
+    },
+    "DgucCcoREaG": {
+      "title": "Tem coisa que precisa melhorar, mas qual minha opniao sobre o evento?",
+      "thumbUrl": "https://scontent-ord5-2.cdninstagram.com/v/t51.82787-15/952266799_18077350085787673_7516329894823627962_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=kqV8lwudqMcQ7kNvwHwI2JU&_nc_oc=Adob7ytkIROXf6e7j2_iHF-xbg4jbXOnXleojS4YQoZKcOdCHlPaR5MQmDMiG26jr0k&_nc_zt=23&_nc_ht=scontent-ord5-2.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=6udD4v3PqIPPl12W5pLkWQ&_nc_tpa=Q5bMBQLEprYf1dgQvt8V89q-y76iJyFKCK63hUEMAp8IwIZiK6QstfTZKxaKtvfxMTWGF-m_FvvmC5IHYA&_nc_ct=FQQlBhUKLDwVChUMAAAA&oh=00_AQUSqKiEYqlduIk-JQNoTkLprzF_EIGotXV3LTg23sO0Rw&oe=6B2D9F46"
+    },
+    "DaxQXtRpDcQ": {
+      "title": "#elblond #rpg #rpgbr #rpgbrasil",
+      "thumbUrl": "https://scontent-ord5-2.cdninstagram.com/v/t51.71878-15/746452170_1733733077660424_2350496021211183081_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=KGP-5-CThecQ7kNvwFQVNpp&_nc_oc=AdrsutG5Sb6y4h3yCDDCTmhIuiBIpfw8LguGrs9Nx6_005MxH6A--prZwVZMTM4zU_g&_nc_zt=23&_nc_ht=scontent-ord5-2.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=6udD4v3PqIPPl12W5pLkWQ&_nc_tpa=Q5bMBQJuHKeZhGJDhpjApje-wp1wuK-C2pjr8H4cFbOC03Qau_tuKiesJQd0zAxHd-ZkmPEQ33lq81k5eA&_nc_ct=FQQlBhUKLDwVChUEAAAA&oh=00_AQX9ook61XMQInDStbNHnCnGfd_MRe6tuco_uBY4jhAYSw&oe=6B2DA17E"
+    }
   },
   "formats": [
     {
