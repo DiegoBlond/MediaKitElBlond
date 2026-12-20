@@ -659,6 +659,29 @@
       flex-direction: column;
       gap: 8px;
       margin: 14px 0 12px;
+      padding: 11px 13px;
+      border-radius: var(--radius-md);
+      background: var(--card-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .rpg-filter-heading {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .rpg-filter-heading svg {
+      width: 13px;
+      height: 13px;
+      color: var(--mint-text);
+      flex-shrink: 0;
     }
 
     .rpg-filter-group {
@@ -673,8 +696,8 @@
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: var(--text-muted);
-      min-width: 66px;
+      color: var(--mint-text);
+      min-width: 72px;
     }
 
     .rpg-filter-btn {
@@ -1475,12 +1498,12 @@ Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opin
           <div class="metric-label">Seguidores</div>
           <div class="metric-row">
             <div>
-              <div class="metric-mini-val" id="igPosts">—</div>
-              <div class="metric-mini-lbl">Publicações</div>
-            </div>
-            <div>
               <div class="metric-mini-val" id="igReach">—</div>
               <div class="metric-mini-lbl">Alcance (últimos 28 dias)</div>
+            </div>
+            <div>
+              <div class="metric-mini-val" id="igPosts">—</div>
+              <div class="metric-mini-lbl">Publicações</div>
             </div>
           </div>
         </article>
@@ -1501,8 +1524,8 @@ Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opin
               <div class="metric-mini-lbl">Curtidas totais</div>
             </div>
             <div>
-              <div class="metric-mini-val" id="ttAvgViews">—</div>
-              <div class="metric-mini-lbl">Média por vídeo</div>
+              <div class="metric-mini-val" id="ttVideos">—</div>
+              <div class="metric-mini-lbl">Vídeos publicados</div>
             </div>
           </div>
         </article>
@@ -2138,13 +2161,15 @@ Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opin
       }
 
       function renderRpg() {
+        const filterIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>`;
         filtersEl.innerHTML = `
+          <div class="rpg-filter-heading">${filterIcon}<span>Filtrar mesas por</span></div>
           <div class="rpg-filter-group">
-            <span class="rpg-group-label">Formato</span>
+            <span class="rpg-group-label">Formato:</span>
             ${renderButtons(formatFilters)}
           </div>
           <div class="rpg-filter-group">
-            <span class="rpg-group-label">Canal</span>
+            <span class="rpg-group-label">Canal:</span>
             ${renderButtons(channelFilters)}
           </div>
         `;
@@ -2371,7 +2396,7 @@ Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opin
       const tt = data?.platforms?.tiktok;
       document.getElementById("ttFollowers").textContent = formatNumberBR(tt?.followers);
       document.getElementById("ttLikes").textContent = formatMiniNumber(tt?.totalLikes);
-      document.getElementById("ttAvgViews").textContent = formatMiniNumber(tt?.avgViews);
+      document.getElementById("ttVideos").textContent = formatMiniNumber(tt?.videos);
 
       const demo = data?.demographics;
       renderBarChart("demoAgeChart", demo?.ageBreakdown, demo?.ageRange, false);
