@@ -20,6 +20,7 @@
       --text: #F6F7F9;
       --text-muted: #A0A7B8;
       --purple-text: #B48CFF;
+      --green-text: #7ED956;
       --badge-bg: rgba(140, 82, 255, 0.14);
     }
     html[data-theme="light"] {
@@ -30,6 +31,7 @@
       --text: #141720;
       --text-muted: #4E566A;
       --purple-text: #642AD8;
+      --green-text: #276E12;
       --badge-bg: rgba(140, 82, 255, 0.10);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -74,7 +76,9 @@
       margin-top: 28px; text-align: center; font-size: 0.82rem;
       color: var(--text-muted); padding-top: 16px; border-top: 1px solid var(--border);
     }
-    .footer-links { margin-top: 6px; display: flex; justify-content: center; gap: 14px; font-size: 0.78rem; }
+    .footer-links { margin-top: 8px; display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; font-size: 0.78rem; }
+    .footer-links a { color: var(--purple-text); font-weight: 700; }
+    .footer-links .is-current { color: var(--green-text); font-weight: 800; cursor: default; text-decoration: none; }
   </style>
 </head>
 <body>
@@ -96,9 +100,10 @@
 
       <h2>1. Finalidade do site</h2>
       <p>
-        Este site tem caráter exclusivamente informativo e comercial, apresentando o posicionamento, portfólio,
-        parceiros, métricas de audiência e formatos de colaboração do perfil <code>@elblond_oficial</code>
-        para marcas, editoras, agências e organizadores de eventos.
+        Este site tem caráter informativo, comercial e colaborativo, apresentando o posicionamento, portfólio,
+        parceiros, métricas de audiência e formatos de atuação do perfil <code>@elblond_oficial</code>
+        para marcas, editoras, agências, organizadores de eventos e criadores interessados em
+        <strong>parcerias comerciais ou collabs</strong> (incluindo mesas de RPG e projetos criativos, remunerados ou não).
       </p>
 
       <h2>2. Métricas e dados apresentados</h2>
@@ -138,11 +143,11 @@
 
     <footer>
       <div>© 2026 ElBlond • Respeito, Pessoas e Games</div>
-      <div class="footer-links">
+      <nav class="footer-links" aria-label="Navegação institucional">
         <a href="index.html">Mídia Kit</a>
-        <a href="termos.html">Termos de Uso</a>
+        <span class="is-current" aria-current="page">Termos de Uso</span>
         <a href="privacidade.html">Política de Privacidade</a>
-      </div>
+      </nav>
     </footer>
   </div>
 

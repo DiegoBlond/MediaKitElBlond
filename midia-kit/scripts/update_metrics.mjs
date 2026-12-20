@@ -32,6 +32,9 @@ const TRACKED_YT_VIDEO_IDS = [
   "kKtZocw2NLE", "pufZyEub-ec", "7HYwu6K7nyg", "VSvJsgxGXBc"
 ];
 
+const FEATURED_IG_SHORTCODES = ["DhAoDnKtwTD", "DgucCcoREaG", "DaxQXtRpDcQ"];
+const FEATURED_TIKTOK_URL = "https://www.tiktok.com/@elblond_oficial/video/7707231585724321032";
+
 function readJsonSafe(filePath, fallback) {
   try {
     return JSON.parse(fs.readFileSync(filePath, "utf8"));
@@ -494,11 +497,78 @@ async function updateRpgVideoMeta(prevDates, prevTitles) {
   return { rpgVideoDates: baseDates, ytVideoTitles: baseTitles };
 }
 
+function cleanVideoCaption(raw, fallback) {
+  if (typeof raw !== "string" || !raw.trim()) return fallback;
+  const firstLine = raw.split(/\r?\n/).map((l) => l.trim()).find(Boolean) || "";
+  const noTags = firstLine.replace(/#\S+/g, "").replace(/\s+/g, " ").trim();
+  const base = noTags || firstLine;
+  return base.length > 72 ? `${base.slice(0, 69).trim()}...` : base;
+}
+
+/**
+ * Busca capas e títulos reais dos 3 destaques do Instagram (via IG_ACCESS_TOKEN) e do destaque do TikTok (via oEmbed público).
+ */
+async function updateFeaturedVideosMeta(prevMeta) {
+  const result = prevMeta && typeof prevMeta === "object" ? { ...prevMeta } : {};
+
+  // 1) Instagram: percorre mídia da conta até encontrar os shortcodes em destaque (máx. 5 páginas)
+  const igUserId = process.env.IG_USER_ID?.trim();
+  const igToken = process.env.IG_ACCESS_TOKEN?.trim();
+  if (igUserId && igToken) {
+    try {
+      const wanted = new Set(FEATURED_IG_SHORTCODES);
+      let nextUrl = `https://graph.facebook.com/${META_API_VERSION}/${encodeURIComponent(igUserId)}/media?fields=id,permalink,caption,media_type,media_url,thumbnail_url&limit=100&access_token=${encodeURIComponent(igToken)}`;
+      let pages = 0;
+
+      while (nextUrl && wanted.size > 0 && pages < 6) {
+        pages += 1;
+        const payload = await fetchJsonWithTimeout(nextUrl);
+        const items = Array.isArray(payload?.data) ? payload.data : [];
+        for (const item of items) {
+          const permalink = String(item?.permalink || "");
+          for (const code of [...wanted]) {
+            if (permalink.includes(`/${code}/`)) {
+              const thumbUrl = item.thumbnail_url || item.media_url || null;
+              const title = cleanVideoCaption(item.caption, "Destaque no Instagram");
+              result[code] = {
+                title,
+                thumbUrl: thumbUrl || result[code]?.thumbUrl || null
+              };
+              wanted.delete(code);
+            }
+          }
+        }
+        nextUrl = payload?.paging?.next || null;
+      }
+      console.log(`[Instagram] Capas/títulos encontrados para ${FEATURED_IG_SHORTCODES.length - wanted.size}/${FEATURED_IG_SHORTCODES.length} destaques.`);
+    } catch (err) {
+      console.warn(`[Instagram] Não foi possível buscar capas dos destaques (preservando cache): ${err.message}`);
+    }
+  }
+
+  // 2) TikTok: oEmbed oficial público (sem chave)
+  try {
+    const oembedUrl = `https://www.tiktok.com/oembed?url=${encodeURIComponent(FEATURED_TIKTOK_URL)}`;
+    const data = await fetchJsonWithTimeout(oembedUrl);
+    if (data?.thumbnail_url || data?.title) {
+      result["tiktok_featured"] = {
+        title: cleanVideoCaption(data.title, "Destaque no TikTok"),
+        thumbUrl: data.thumbnail_url || result["tiktok_featured"]?.thumbUrl || null
+      };
+      console.log("[TikTok] Capa/título do vídeo em destaque atualizados via oEmbed.");
+    }
+  } catch (err) {
+    console.warn(`[TikTok] oEmbed indisponível (preservando cache): ${err.message}`);
+  }
+
+  return result;
+}
+
 async function main() {
   const manual = readJsonSafe(MANUAL_PATH, {});
   const previous = readJsonSafe(METRICS_PATH, {});
 
-  const [youtube, igResult, tiktok, ytMeta] = await Promise.all([
+  const [youtube, igResult, tiktok, ytMeta, featuredVideosMeta] = await Promise.all([
     updateYouTube(previous?.platforms?.youtube, manual?.platforms?.youtube),
     updateInstagram(
       previous?.platforms?.instagram,
@@ -507,7 +577,8 @@ async function main() {
       manual?.demographics
     ),
     updateTikTok(previous?.platforms?.tiktok, manual?.platforms?.tiktok),
-    updateRpgVideoMeta(previous?.rpgVideoDates, previous?.ytVideoTitles)
+    updateRpgVideoMeta(previous?.rpgVideoDates, previous?.ytVideoTitles),
+    updateFeaturedVideosMeta(previous?.featuredVideosMeta)
   ]);
 
   const { instagram, demographics } = igResult;
@@ -533,6 +604,7 @@ async function main() {
     },
     rpgVideoDates: ytMeta.rpgVideoDates,
     ytVideoTitles: ytMeta.ytVideoTitles,
+    featuredVideosMeta,
     formats: Array.isArray(manual?.formats) ? manual.formats : []
   };
 

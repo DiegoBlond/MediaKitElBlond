@@ -704,8 +704,14 @@
     /* Vídeos em Destaque (lazy-load) */
     .videos-rail {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 900px) {
+      .videos-rail {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
     .video-card {
@@ -975,6 +981,9 @@
     }
 
     .coupon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       font-family: inherit;
       font-size: 0.74rem;
       font-weight: 800;
@@ -985,6 +994,12 @@
       border: 1px solid currentColor;
       cursor: pointer;
       transition: filter var(--transition);
+    }
+
+    .coupon-btn svg {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
     }
 
     .coupon-btn:hover {
@@ -1194,16 +1209,27 @@
     }
 
     .footer-links {
-      margin-top: 6px;
+      margin-top: 8px;
       display: flex;
       justify-content: center;
-      gap: 14px;
-      font-size: 0.76rem;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.78rem;
+    }
+
+    .footer-links a {
+      color: var(--purple-text);
+      font-weight: 700;
     }
 
     .footer-links a:hover {
-      color: var(--purple-text);
       text-decoration: underline;
+    }
+
+    .footer-links .is-current {
+      color: var(--green-text);
+      font-weight: 800;
+      cursor: default;
     }
 
     /* Responsivo */
@@ -1574,7 +1600,6 @@ Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opin
     <section class="section" aria-labelledby="sec-parceiros">
       <div class="section-head">
         <h2 class="section-title" id="sec-parceiros">Parceiros &amp; Marcas</h2>
-        <span class="section-sub">Marcas conectadas ao universo ElBlond</span>
       </div>
       <div class="partners-grid" id="partnersGrid"></div>
     </section>
@@ -1663,10 +1688,10 @@ Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opin
 
             <div class="form-footer">
               <p class="privacy-note">
-                Privacidade: seus dados são usados apenas para retornar este contato comercial.
+                Privacidade: seus dados são usados apenas para retornar este contato. Leia a <a href="privacidade.html" style="color:var(--purple-text);font-weight:700;text-decoration:underline;">Política de Privacidade</a>.
               </p>
               <button type="submit" id="submitBtn" class="btn-primary">
-                Enviar proposta comercial
+                Enviar proposta
               </button>
             </div>
 
@@ -1690,10 +1715,11 @@ Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opin
     <!-- Rodapé oficial exato -->
     <footer>
       <div>© 2026 ElBlond • Respeito, Pessoas e Games</div>
-      <div class="footer-links no-print">
+      <nav class="footer-links no-print" aria-label="Navegação institucional">
+        <span class="is-current" aria-current="page">Mídia Kit</span>
         <a href="termos.html">Termos de Uso</a>
         <a href="privacidade.html">Política de Privacidade</a>
-      </div>
+      </nav>
     </footer>
   </div>
 
@@ -1754,12 +1780,14 @@ Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opin
     const FEATURED_VIDEOS = [
       {
         plataforma: "Instagram",
+        metaKey: "DhAoDnKtwTD",
         titulo: "Destaque no Instagram #1",
         url: "https://www.instagram.com/p/DhAoDnKtwTD/",
         embedUrl: "https://www.instagram.com/p/DhAoDnKtwTD/embed/"
       },
       {
         plataforma: "Instagram",
+        metaKey: "DgucCcoREaG",
         titulo: "Destaque no Instagram #2",
         url: "https://www.instagram.com/p/DgucCcoREaG/",
         embedUrl: "https://www.instagram.com/p/DgucCcoREaG/embed/"
@@ -1774,12 +1802,14 @@ Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opin
       },
       {
         plataforma: "TikTok",
+        metaKey: "tiktok_featured",
         titulo: "Destaque no TikTok",
         url: "https://www.tiktok.com/@elblond_oficial/video/7707231585724321032",
         embedUrl: "https://www.tiktok.com/embed/v2/7707231585724321032"
       },
       {
         plataforma: "Instagram",
+        metaKey: "DaxQXtRpDcQ",
         titulo: "Destaque no Instagram #3",
         url: "https://www.instagram.com/p/DaxQXtRpDcQ/",
         embedUrl: "https://www.instagram.com/p/DaxQXtRpDcQ/embed/"
@@ -1996,6 +2026,9 @@ Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opin
       }
     }
 
+    const COPY_ICON_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>`;
+    const CHECK_ICON_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+
     function renderPartners() {
       const grid = document.getElementById("partnersGrid");
       grid.innerHTML = PARCEIROS.map((p) => `
@@ -2009,7 +2042,7 @@ Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opin
             <div class="partner-actions">
               <a class="partner-link" href="${p.instagramUrl}" target="_blank" rel="noopener noreferrer">${p.instagramHandle} ↗</a>
               <a class="partner-link" href="${p.siteUrl}" target="_blank" rel="noopener noreferrer">Site ↗</a>
-              ${p.cupom ? `<button type="button" class="coupon-btn" data-coupon="${p.cupom}" title="Clique para copiar o cupom">CUPOM: ${p.cupom}</button>` : ""}
+              ${p.cupom ? `<button type="button" class="coupon-btn" data-coupon="${p.cupom}" title="Clique para copiar o cupom">${COPY_ICON_SVG}<span>CUPOM: ${p.cupom}</span></button>` : ""}
             </div>
           </div>
         </article>
@@ -2021,9 +2054,10 @@ Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opin
         const code = btn.dataset.coupon;
         try {
           await navigator.clipboard.writeText(code);
-          const original = btn.textContent;
-          btn.textContent = `Copiado: ${code}`;
-          setTimeout(() => { btn.textContent = original; }, 1800);
+          btn.innerHTML = `${CHECK_ICON_SVG}<span>Copiado: ${code}</span>`;
+          setTimeout(() => {
+            btn.innerHTML = `${COPY_ICON_SVG}<span>CUPOM: ${code}</span>`;
+          }, 1800);
         } catch {
           // fallback silencioso se clipboard não estiver disponível
         }
@@ -2177,17 +2211,19 @@ Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opin
       renderRpg();
     }
 
-    function renderFeaturedVideos(ytTitles = {}) {
+    function renderFeaturedVideos(ytTitles = {}, featuredMeta = {}) {
       const rail = document.getElementById("videosRail");
       const pdfList = document.getElementById("videosPdfList");
       if (!rail) return;
 
       rail.innerHTML = FEATURED_VIDEOS.map((v, idx) => {
-        const title = (v.ytId && ytTitles?.[v.ytId]) || v.titulo;
+        const meta = v.metaKey ? featuredMeta?.[v.metaKey] : null;
+        const title = (v.ytId && ytTitles?.[v.ytId]) || meta?.title || v.titulo;
+        const thumb = meta?.thumbUrl || v.thumbUrl || "";
         return `
           <article class="video-card">
             <div class="video-stage" data-video-idx="${idx}">
-              ${v.thumbUrl ? `<img class="video-thumb" src="${v.thumbUrl}" alt="${title}" loading="lazy" />` : ""}
+              ${thumb ? `<img class="video-thumb" src="${thumb}" alt="${title}" loading="lazy" onerror="this.remove();" />` : ""}
               <span class="video-platform-pill">${v.plataforma}</span>
               <button type="button" class="video-play-btn" data-play-idx="${idx}" aria-label="Reproduzir ${title}">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg>
@@ -2213,7 +2249,8 @@ Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opin
 
       if (pdfList) {
         pdfList.innerHTML = FEATURED_VIDEOS.map((v) => {
-          const title = (v.ytId && ytTitles?.[v.ytId]) || v.titulo;
+          const meta = v.metaKey ? featuredMeta?.[v.metaKey] : null;
+          const title = (v.ytId && ytTitles?.[v.ytId]) || meta?.title || v.titulo;
           return `
             <div class="rpg-pdf-item">
               <a href="${v.url}">${title}</a>
@@ -2345,7 +2382,7 @@ Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opin
         rpgVideoDatesMap = data.rpgVideoDates;
         if (typeof renderRpgFn === "function") renderRpgFn();
       }
-      renderFeaturedVideos(data?.ytVideoTitles || {});
+      renderFeaturedVideos(data?.ytVideoTitles || {}, data?.featuredVideosMeta || {});
 
       const formats = Array.isArray(data?.formats) ? data.formats : [];
       document.getElementById("formatsGrid").innerHTML = formats.map((f) => `
@@ -2555,7 +2592,7 @@ Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opin
           showStatus("error", "Não foi possível enviar agora. Tente novamente em alguns instantes.");
         } finally {
           submitBtn.disabled = false;
-          submitBtn.textContent = "Enviar proposta comercial";
+          submitBtn.textContent = "Enviar proposta";
         }
       });
     }
