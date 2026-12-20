@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-20T03:01:44.731Z",
+  "updatedAt": "2026-12-20T03:55:10.214Z",
   "profile": {
     "miniBio": "Opa! ElBlond aqui, meu conteúdo iniciou focado em RPG, mas minha paixão por cardgames, boardgames, e vários outros assuntos me fizeram aumentar meu nicho!\nAgora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opinar sobre, meu objetivo é entreter e agregar! Criando um espaço seguro, inclusivo e divertido!",
     "baseCity": "São Paulo - SP",
@@ -9,16 +9,16 @@
   "platforms": {
     "youtube": {
       "source": "api",
-      "status": "cached",
-      "lastSuccessAt": "2026-12-20T03:01:41.396Z",
+      "status": "ok",
+      "lastSuccessAt": "2026-12-20T03:55:07.884Z",
       "subscribers": 136,
       "totalViews": 31893,
       "videos": 134
     },
     "instagram": {
       "source": "api",
-      "status": "cached",
-      "lastSuccessAt": "2026-12-20T03:01:44.731Z",
+      "status": "ok",
+      "lastSuccessAt": "2026-12-20T03:55:10.214Z",
       "followers": 3526,
       "posts": 823,
       "monthlyReach": 13699,
@@ -36,13 +36,71 @@
   },
   "demographics": {
     "source": "api",
-    "referenceDate": "2026-12-20T03:01:44.731Z",
+    "referenceDate": "2026-12-20T03:55:10.214Z",
     "ageRange": "25–34 e 18–24 anos (76%)",
     "genderSplit": "75% Masc. • 15% Não inf. • 10% Fem.",
     "topLocations": "São Paulo, Rio de Janeiro, Fortaleza",
-    "ageBreakdown": [],
-    "genderBreakdown": [],
-    "cityBreakdown": []
+    "ageBreakdown": [
+      {
+        "label": "25–34",
+        "pct": 49
+      },
+      {
+        "label": "18–24",
+        "pct": 27
+      },
+      {
+        "label": "35–44",
+        "pct": 18
+      },
+      {
+        "label": "45–54",
+        "pct": 4
+      },
+      {
+        "label": "13–17",
+        "pct": 1
+      }
+    ],
+    "genderBreakdown": [
+      {
+        "label": "Masculino",
+        "short": "Masc.",
+        "pct": 75
+      },
+      {
+        "label": "Não informado",
+        "short": "Não inf.",
+        "pct": 15
+      },
+      {
+        "label": "Feminino",
+        "short": "Fem.",
+        "pct": 10
+      }
+    ],
+    "cityBreakdown": [
+      {
+        "label": "São Paulo",
+        "pct": 26
+      },
+      {
+        "label": "Rio de Janeiro",
+        "pct": 10
+      },
+      {
+        "label": "Fortaleza",
+        "pct": 4
+      },
+      {
+        "label": "Curitiba",
+        "pct": 4
+      },
+      {
+        "label": "Belo Horizonte",
+        "pct": 4
+      }
+    ]
   },
   "formats": [
     {
