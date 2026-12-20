@@ -51,6 +51,13 @@ function pickBestText(apiText, previousText, manualText) {
   return null;
 }
 
+function pickBestArray(apiArr, previousArr, manualArr) {
+  if (Array.isArray(apiArr) && apiArr.length > 0) return apiArr;
+  if (Array.isArray(previousArr) && previousArr.length > 0) return previousArr;
+  if (Array.isArray(manualArr) && manualArr.length > 0) return manualArr;
+  return [];
+}
+
 function writeGithubOutput(name, value) {
   const outputPath = process.env.GITHUB_OUTPUT;
   if (!outputPath || !value) return;
@@ -218,8 +225,63 @@ function summarizeCities(results) {
     .join(", ");
 }
 
+function buildAgeBreakdown(results) {
+  if (!results.length) return [];
+  const total = results.reduce((sum, r) => sum + r.value, 0);
+  if (!total) return [];
+  return results
+    .map((r) => ({
+      label: r.label.replace("-", "–"),
+      pct: Math.round((r.value / total) * 100)
+    }))
+    .filter((item) => item.pct >= 1)
+    .slice(0, 5);
+}
+
+function buildGenderBreakdown(results) {
+  if (!results.length) return [];
+  const total = results.reduce((sum, r) => sum + r.value, 0);
+  if (!total) return [];
+  const labels = {
+    M: { label: "Masculino", short: "Masc." },
+    F: { label: "Feminino", short: "Fem." },
+    U: { label: "Não informado", short: "Não inf." }
+  };
+  return results
+    .map((r) => {
+      const info = labels[r.label] || { label: r.label, short: r.label };
+      return {
+        label: info.label,
+        short: info.short,
+        pct: Math.round((r.value / total) * 100)
+      };
+    })
+    .filter((item) => item.pct >= 1)
+    .slice(0, 3);
+}
+
+function buildCityBreakdown(results) {
+  if (!results.length) return [];
+  const total = results.reduce((sum, r) => sum + r.value, 0);
+  if (!total) return [];
+  return results
+    .slice(0, 5)
+    .map((r) => ({
+      label: r.label.split(",")[0].trim(),
+      pct: Math.max(1, Math.round((r.value / total) * 100))
+    }));
+}
+
 async function fetchInstagramInsights(userId, accessToken) {
-  const out = { monthlyReach: null, ageRange: null, genderSplit: null, topLocations: null };
+  const out = {
+    monthlyReach: null,
+    ageRange: null,
+    genderSplit: null,
+    topLocations: null,
+    ageBreakdown: [],
+    genderBreakdown: [],
+    cityBreakdown: []
+  };
 
   // 1) Alcance últimos 28 dias
   try {
@@ -244,12 +306,12 @@ async function fetchInstagramInsights(userId, accessToken) {
 
   // 2) Demografia de seguidores (age, gender, city — requer >= 100 seguidores)
   const breakdowns = [
-    ["age", "ageRange", summarizeAge],
-    ["gender", "genderSplit", summarizeGender],
-    ["city", "topLocations", summarizeCities]
+    ["age", "ageRange", "ageBreakdown", summarizeAge, buildAgeBreakdown],
+    ["gender", "genderSplit", "genderBreakdown", summarizeGender, buildGenderBreakdown],
+    ["city", "topLocations", "cityBreakdown", summarizeCities, buildCityBreakdown]
   ];
 
-  for (const [breakdown, targetKey, formatter] of breakdowns) {
+  for (const [breakdown, targetKey, listKey, formatter, listBuilder] of breakdowns) {
     try {
       const demoUrl = new URL(`https://graph.facebook.com/${META_API_VERSION}/${encodeURIComponent(userId)}/insights`);
       demoUrl.searchParams.set("metric", "follower_demographics");
@@ -261,7 +323,9 @@ async function fetchInstagramInsights(userId, accessToken) {
       const demoData = await fetchJsonWithTimeout(demoUrl.toString());
       const parsed = extractBreakdownResults(demoData);
       const formatted = formatter(parsed);
+      const list = listBuilder(parsed);
       if (formatted) out[targetKey] = formatted;
+      if (list.length) out[listKey] = list;
     } catch (err) {
       console.warn(`[Instagram Insights] Demografia (${breakdown}) indisponível: ${err.message}`);
     }
@@ -295,7 +359,10 @@ async function updateInstagram(prevIg, manualIg, prevDemo, manualDemo) {
         referenceDate: prevDemo?.referenceDate ?? null,
         ageRange: pickBestText(null, prevDemo?.ageRange, manualDemo?.ageRange),
         genderSplit: pickBestText(null, prevDemo?.genderSplit, manualDemo?.genderSplit),
-        topLocations: pickBestText(null, prevDemo?.topLocations, manualDemo?.topLocations)
+        topLocations: pickBestText(null, prevDemo?.topLocations, manualDemo?.topLocations),
+        ageBreakdown: pickBestArray(null, prevDemo?.ageBreakdown, manualDemo?.ageBreakdown),
+        genderBreakdown: pickBestArray(null, prevDemo?.genderBreakdown, manualDemo?.genderBreakdown),
+        cityBreakdown: pickBestArray(null, prevDemo?.cityBreakdown, manualDemo?.cityBreakdown)
       }
     };
   }
@@ -334,7 +401,10 @@ async function updateInstagram(prevIg, manualIg, prevDemo, manualDemo) {
         referenceDate: hasApiDemo ? nowIso : (prevDemo?.referenceDate ?? null),
         ageRange: pickBestText(insights.ageRange, prevDemo?.ageRange, manualDemo?.ageRange),
         genderSplit: pickBestText(insights.genderSplit, prevDemo?.genderSplit, manualDemo?.genderSplit),
-        topLocations: pickBestText(insights.topLocations, prevDemo?.topLocations, manualDemo?.topLocations)
+        topLocations: pickBestText(insights.topLocations, prevDemo?.topLocations, manualDemo?.topLocations),
+        ageBreakdown: pickBestArray(insights.ageBreakdown, prevDemo?.ageBreakdown, manualDemo?.ageBreakdown),
+        genderBreakdown: pickBestArray(insights.genderBreakdown, prevDemo?.genderBreakdown, manualDemo?.genderBreakdown),
+        cityBreakdown: pickBestArray(insights.cityBreakdown, prevDemo?.cityBreakdown, manualDemo?.cityBreakdown)
       }
     };
   } catch (err) {
@@ -354,7 +424,10 @@ async function updateInstagram(prevIg, manualIg, prevDemo, manualDemo) {
         referenceDate: prevDemo?.referenceDate ?? null,
         ageRange: pickBestText(null, prevDemo?.ageRange, manualDemo?.ageRange),
         genderSplit: pickBestText(null, prevDemo?.genderSplit, manualDemo?.genderSplit),
-        topLocations: pickBestText(null, prevDemo?.topLocations, manualDemo?.topLocations)
+        topLocations: pickBestText(null, prevDemo?.topLocations, manualDemo?.topLocations),
+        ageBreakdown: pickBestArray(null, prevDemo?.ageBreakdown, manualDemo?.ageBreakdown),
+        genderBreakdown: pickBestArray(null, prevDemo?.genderBreakdown, manualDemo?.genderBreakdown),
+        cityBreakdown: pickBestArray(null, prevDemo?.cityBreakdown, manualDemo?.cityBreakdown)
       }
     };
   }

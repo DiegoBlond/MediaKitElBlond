@@ -9,7 +9,7 @@
   "platforms": {
     "youtube": {
       "source": "api",
-      "status": "ok",
+      "status": "cached",
       "lastSuccessAt": "2026-12-20T03:01:41.396Z",
       "subscribers": 136,
       "totalViews": 31893,
@@ -17,7 +17,7 @@
     },
     "instagram": {
       "source": "api",
-      "status": "ok",
+      "status": "cached",
       "lastSuccessAt": "2026-12-20T03:01:44.731Z",
       "followers": 3526,
       "posts": 823,
@@ -39,32 +39,35 @@
     "referenceDate": "2026-12-20T03:01:44.731Z",
     "ageRange": "25–34 e 18–24 anos (76%)",
     "genderSplit": "75% Masc. • 15% Não inf. • 10% Fem.",
-    "topLocations": "São Paulo, Rio de Janeiro, Fortaleza"
+    "topLocations": "São Paulo, Rio de Janeiro, Fortaleza",
+    "ageBreakdown": [],
+    "genderBreakdown": [],
+    "cityBreakdown": []
   },
   "formats": [
     {
       "titulo": "Reels / TikTok Integrado ou Dedicado",
-      "descricao": "Inserção orgânica ou vídeo dedicado em formato vertical (9:16) com linguagem autêntica de humor, RPG, cardgames ou geek.",
+      "descricao": "Inserção orgânica ou vídeo dedicado em formato vertical (9:16) com linguagem autêntica de humor e/ou informativa. Apenas opiniões sinceras, garantindo credibilidade com o público.",
       "tag": "Curto 9:16"
     },
     {
       "titulo": "Sequência de Stories com Link & Cupom",
-      "descricao": "Apresentação direta de produto, lançamento ou evento com CTA claro e direcionamento para o Link na Bio.",
+      "descricao": "Apresentação direta de produto, lançamento ou evento com CTA claro e direcionamento para o Link na Bio, podendo ser criado um destaque no perfil.",
       "tag": "Conversão"
     },
     {
       "titulo": "YouTube (Integrado ou Dedicado)",
-      "descricao": "Vídeos completos de cardgames, séries, unboxing, review de setup ou ativações dentro do conteúdo longo.",
+      "descricao": "Vídeos completos de cardgames, tutoriais e partidas de jogos, séries, unboxing, review de setup ou ativações dentro do conteúdo longo.",
       "tag": "Longo 16:9"
     },
     {
       "titulo": "Cobertura de Eventos & Presença",
-      "descricao": "Cobertura presencial, bastidores, entrevistas rápidas, presença em estande e participação em mesas ao vivo.",
+      "descricao": "Cobertura presencial, bastidores, entrevistas rápidas, presença em estande, participação em mesas ao vivo e vídeo pós-evento com impressões.",
       "tag": "Eventos"
     },
     {
       "titulo": "Mesas de RPG Patrocinadas",
-      "descricao": "Participação como jogador ou mestre em campanhas e one-shots especiais para lançamentos de sistemas, editoras e marcas.",
+      "descricao": "Participação como jogador ou narrador em campanhas e/ou one-shots — excelente opção para lançamentos de sistemas ou collabs.",
       "tag": "RPG"
     }
   ]
