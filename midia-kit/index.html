@@ -624,7 +624,6 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
-      margin-bottom: 14px;
     }
 
     .pillar-card {
@@ -1456,7 +1455,51 @@ Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opin
       </div>
     </header>
 
-    <!-- 2. Métricas & Audiência -->
+    <!-- 2. Mesas de RPG & Participações -->
+    <section class="section" aria-labelledby="sec-mesas">
+      <div class="section-head">
+        <h2 class="section-title" id="sec-mesas">Mesas de RPG &amp; Participações</h2>
+        <span class="badge badge-green" id="rpgCountBadge">19 mesas</span>
+      </div>
+
+      <article class="card">
+        <p class="section-sub">
+          Histórico ativo como jogador e <strong>Narrador</strong> (ex.: <em>Vampiro: A Máscara 5e</em>) em campanhas e one-shots transmitidos em 5 canais parceiros da cena de RPG brasileira. Clique em qualquer mesa para abrir a playlist ou episódio no YouTube.
+        </p>
+
+        <div class="rpg-web-ui">
+          <div class="rpg-filter-groups" id="rpgFilters" role="tablist" aria-label="Filtrar mesas de RPG"></div>
+          <div class="rpg-grid" id="rpgGrid"></div>
+          <div class="rpg-more-wrap" id="rpgMoreWrap" style="display:none;">
+            <button type="button" id="rpgToggleBtn" class="btn-ghost"></button>
+          </div>
+        </div>
+
+        <div class="rpg-pdf-list" id="rpgPdfList"></div>
+      </article>
+    </section>
+
+    <!-- 3. Parceiros & Marcas (Ordem Exata Oficial) -->
+    <section class="section" aria-labelledby="sec-parceiros">
+      <div class="section-head">
+        <h2 class="section-title" id="sec-parceiros">Parceiros &amp; Marcas</h2>
+      </div>
+      <div class="partners-grid" id="partnersGrid"></div>
+    </section>
+
+    <!-- 4. Vídeos em Destaque -->
+    <section class="section" aria-labelledby="sec-videos">
+      <div class="section-head">
+        <h2 class="section-title" id="sec-videos">Vídeos em Destaque</h2>
+        <span class="section-sub">Carregamento leve: os players só carregam quando você aperta o play</span>
+      </div>
+      <div class="videos-web-ui">
+        <div class="videos-rail" id="videosRail"></div>
+      </div>
+      <div class="videos-pdf-list" id="videosPdfList"></div>
+    </section>
+
+    <!-- 5. Números & Audiência -->
     <section class="section" aria-labelledby="sec-metricas">
       <div class="section-head">
         <h2 class="section-title" id="sec-metricas">Números &amp; Audiência</h2>
@@ -1562,10 +1605,10 @@ Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opin
       </div>
     </section>
 
-    <!-- 3. Pilares & Portfólio de RPG -->
+    <!-- 6. Pilares de Conteúdo -->
     <section class="section" aria-labelledby="sec-pilares">
       <div class="section-head">
-        <h2 class="section-title" id="sec-pilares">Pilares de Conteúdo &amp; Portfólio de RPG</h2>
+        <h2 class="section-title" id="sec-pilares">Pilares de Conteúdo</h2>
       </div>
 
       <div class="pillars-grid">
@@ -1585,49 +1628,9 @@ Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opin
           <span>Vídeos completos de cardgames, tutoriais e partidas de jogos, séries, RPG e conteúdos longos.</span>
         </article>
       </div>
-
-      <article class="card">
-        <div class="platform-header">
-          <span class="platform-name">Mesas de RPG &amp; Participações</span>
-          <span class="badge badge-green" id="rpgCountBadge">19 mesas</span>
-        </div>
-        <p class="section-sub">
-          Histórico ativo como jogador e <strong>Narrador</strong> (ex.: <em>Vampiro: A Máscara 5e</em>) em campanhas e one-shots transmitidos em 5 canais parceiros da cena de RPG brasileira. Clique em qualquer mesa para abrir a playlist ou episódio no YouTube.
-        </p>
-
-        <div class="rpg-web-ui">
-          <div class="rpg-filter-groups" id="rpgFilters" role="tablist" aria-label="Filtrar mesas de RPG"></div>
-          <div class="rpg-grid" id="rpgGrid"></div>
-          <div class="rpg-more-wrap" id="rpgMoreWrap" style="display:none;">
-            <button type="button" id="rpgToggleBtn" class="btn-ghost"></button>
-          </div>
-        </div>
-
-        <div class="rpg-pdf-list" id="rpgPdfList"></div>
-      </article>
     </section>
 
-    <!-- 3B. Vídeos em Destaque -->
-    <section class="section" aria-labelledby="sec-videos">
-      <div class="section-head">
-        <h2 class="section-title" id="sec-videos">Vídeos em Destaque</h2>
-        <span class="section-sub">Carregamento leve: os players só carregam quando você aperta o play</span>
-      </div>
-      <div class="videos-web-ui">
-        <div class="videos-rail" id="videosRail"></div>
-      </div>
-      <div class="videos-pdf-list" id="videosPdfList"></div>
-    </section>
-
-    <!-- 4. Parceiros & Marcas (Ordem Exata Oficial) -->
-    <section class="section" aria-labelledby="sec-parceiros">
-      <div class="section-head">
-        <h2 class="section-title" id="sec-parceiros">Parceiros &amp; Marcas</h2>
-      </div>
-      <div class="partners-grid" id="partnersGrid"></div>
-    </section>
-
-    <!-- 5. Formatos de Parceria -->
+    <!-- 7. Formatos de Parceria -->
     <section class="section" aria-labelledby="sec-formatos">
       <div class="section-head">
         <h2 class="section-title" id="sec-formatos">Formatos de Parceria</h2>
@@ -1636,7 +1639,7 @@ Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opin
       <div class="formats-grid" id="formatsGrid"></div>
     </section>
 
-    <!-- 6. Contato Comercial -->
+    <!-- 8. Contato Comercial -->
     <section class="section" aria-labelledby="sec-contato">
       <article class="card contact-card">
         <div class="section-head" style="margin-bottom: 6px;">

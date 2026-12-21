@@ -57,6 +57,13 @@ function main() {
     copyIfExists(path.join(ROOT_DIR, legalPage), path.join(DIST_DIR, legalPage));
   }
 
+  // Copia arquivos de verificação de domínio/URL (ex.: TikTok URL prefix signature)
+  for (const entry of fs.readdirSync(ROOT_DIR)) {
+    if (/^tiktok.*\.txt$/i.test(entry)) {
+      copyIfExists(path.join(ROOT_DIR, entry), path.join(DIST_DIR, entry));
+    }
+  }
+
   // Copia o snapshot de métricas (somente o metrics.json público, sem arquivos internos)
   copyIfExists(
     path.join(ROOT_DIR, "data", "metrics.json"),

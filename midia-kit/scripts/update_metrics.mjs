@@ -8,7 +8,8 @@
  * - Fase 1:
  *   - YouTube Data API v3 (inscritos, visualizações totais, nº de vídeos)
  *   - Instagram Graph API (seguidores, publicações, alcance 28d e demografia via instagram_manage_insights)
- * - Fase 2 (futuro): gancho pronto para TikTok Display API v2.
+ * - Fase 2:
+ *   - TikTok Display API v2 (seguidores, curtidas totais, nº de vídeos via user.info.stats + rotação segura de refresh token)
  */
 
 import fs from "node:fs";
@@ -446,19 +447,114 @@ async function updateInstagram(prevIg, manualIg, prevDemo, manualDemo) {
 }
 
 /**
- * Fase 2 — TikTok (manual por padrão na Fase 1; preparado para TikTok Display API v2)
+ * Fase 2 — TikTok Display API v2 (OAuth2 refresh_token + user.info.stats)
+ * Requer Secrets: TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET, TIKTOK_REFRESH_TOKEN
+ * Rotação segura: quando a API retorna um novo refresh_token, grava em GITHUB_OUTPUT
+ * (refreshed_tiktok_token) para o workflow atualizar o Secret via GH_SECRETS_PAT.
  */
 async function updateTikTok(prev, manual) {
-  console.log("[TikTok] Modo manual ativo (Fase 1); usando data/manual_metrics.json.");
-  return {
-    source: "manual",
-    status: "manual_only",
-    lastSuccessAt: manual?.followers !== null ? (manual?.referenceDate ?? prev?.lastSuccessAt ?? null) : null,
-    followers: toPositiveNumberOrNull(manual?.followers) ?? toPositiveNumberOrNull(prev?.followers),
-    totalLikes: toPositiveNumberOrNull(manual?.totalLikes) ?? toPositiveNumberOrNull(prev?.totalLikes),
-    videos: toPositiveNumberOrNull(manual?.videos) ?? toPositiveNumberOrNull(prev?.videos),
-    avgViews: toPositiveNumberOrNull(manual?.avgViews) ?? toPositiveNumberOrNull(prev?.avgViews)
-  };
+  const clientKey = process.env.TIKTOK_CLIENT_KEY?.trim();
+  const clientSecret = process.env.TIKTOK_CLIENT_SECRET?.trim();
+  const refreshToken = process.env.TIKTOK_REFRESH_TOKEN?.trim();
+
+  if (!clientKey || !clientSecret || !refreshToken) {
+    console.log("[TikTok] Secrets TIKTOK_CLIENT_KEY/TIKTOK_CLIENT_SECRET/TIKTOK_REFRESH_TOKEN não configurados; mantendo fallback manual.");
+    return {
+      source: prev?.source === "api" ? "api" : "manual",
+      status: prev?.source === "api" ? "cached" : "manual_only",
+      lastSuccessAt: prev?.source === "api"
+        ? (prev?.lastSuccessAt ?? null)
+        : (manual?.followers !== null && manual?.followers !== undefined ? (manual?.referenceDate ?? prev?.lastSuccessAt ?? null) : null),
+      followers: pickBestValue(null, prev?.followers, manual?.followers),
+      totalLikes: pickBestValue(null, prev?.totalLikes, manual?.totalLikes),
+      videos: pickBestValue(null, prev?.videos, manual?.videos),
+      avgViews: pickBestValue(null, prev?.avgViews, manual?.avgViews)
+    };
+  }
+
+  try {
+    // 1) Troca refresh_token por access_token (e captura rotação de refresh_token)
+    const tokenBody = new URLSearchParams({
+      client_key: clientKey,
+      client_secret: clientSecret,
+      grant_type: "refresh_token",
+      refresh_token: refreshToken
+    });
+
+    const tokenData = await fetchJsonWithTimeout("https://open.tiktokapis.com/v2/oauth/token/", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded",
+        "Cache-Control": "no-cache"
+      },
+      body: tokenBody.toString()
+    });
+
+    if (tokenData?.error || !tokenData?.access_token) {
+      throw new Error(
+        `OAuth token falhou: ${tokenData?.error_description || tokenData?.error || "access_token ausente"}`
+      );
+    }
+
+    const accessToken = String(tokenData.access_token).trim();
+    console.log(`::add-mask::${accessToken}`);
+
+    if (tokenData?.refresh_token && String(tokenData.refresh_token).trim() !== refreshToken) {
+      const nextRefresh = String(tokenData.refresh_token).trim();
+      console.log(`::add-mask::${nextRefresh}`);
+      writeGithubOutput("refreshed_tiktok_token", nextRefresh);
+      console.log("[TikTok] Novo refresh_token emitido pela API; enviado para atualização do Secret.");
+    }
+
+    // 2) Consulta estatísticas públicas do perfil (escopo: user.info.stats)
+    const infoUrl = new URL("https://open.tiktokapis.com/v2/user/info/");
+    infoUrl.searchParams.set("fields", "follower_count,likes_count,video_count");
+
+    const userData = await fetchJsonWithTimeout(infoUrl.toString(), {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${accessToken}`
+      }
+    });
+
+    if (userData?.error?.code && userData.error.code !== "ok") {
+      throw new Error(`user.info falhou (${userData.error.code}): ${userData.error.message || "erro desconhecido"}`);
+    }
+
+    const user = userData?.data?.user;
+    if (!user) {
+      throw new Error("Objeto data.user ausente na resposta da TikTok Display API v2.");
+    }
+
+    const followers = toPositiveNumberOrNull(user.follower_count);
+    const totalLikes = toPositiveNumberOrNull(user.likes_count);
+    const videos = toPositiveNumberOrNull(user.video_count);
+
+    console.log(
+      `[TikTok] OK -> seguidores=${followers ?? "n/a"}, curtidas=${totalLikes ?? "n/a"}, vídeos=${videos ?? "n/a"}`
+    );
+
+    return {
+      source: "api",
+      status: "ok",
+      lastSuccessAt: new Date().toISOString(),
+      followers: pickBestValue(followers, prev?.followers, manual?.followers),
+      totalLikes: pickBestValue(totalLikes, prev?.totalLikes, manual?.totalLikes),
+      videos: pickBestValue(videos, prev?.videos, manual?.videos),
+      avgViews: pickBestValue(null, prev?.avgViews, manual?.avgViews)
+    };
+  } catch (err) {
+    console.warn(`[TikTok] Falha na API (preservando último dado válido): ${err.message}`);
+    return {
+      source: prev?.source === "api" ? "api" : "manual",
+      status: "fallback_after_error",
+      lastSuccessAt: prev?.lastSuccessAt ?? null,
+      followers: pickBestValue(null, prev?.followers, manual?.followers),
+      totalLikes: pickBestValue(null, prev?.totalLikes, manual?.totalLikes),
+      videos: pickBestValue(null, prev?.videos, manual?.videos),
+      avgViews: pickBestValue(null, prev?.avgViews, manual?.avgViews)
+    };
+  }
 }
 
 /**
@@ -582,7 +678,7 @@ async function main() {
   ]);
 
   const { instagram, demographics } = igResult;
-  const anyApiSucceeded = youtube.status === "ok" || instagram.status === "ok";
+  const anyApiSucceeded = youtube.status === "ok" || instagram.status === "ok" || tiktok.status === "ok";
   const nowIso = new Date().toISOString();
 
   const nextMetrics = {

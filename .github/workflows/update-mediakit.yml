@@ -16,6 +16,7 @@ on:
       - "midia-kit/index.html"
       - "midia-kit/termos.html"
       - "midia-kit/privacidade.html"
+      - "midia-kit/tiktok*.txt"
       - "midia-kit/data/manual_metrics.json"
       - "midia-kit/scripts/**"
       - "link-na-bio/assets/**"
@@ -41,7 +42,7 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Atualizar métricas via APIs oficiais (YouTube + Instagram + fallback manual)
+      - name: Atualizar métricas via APIs oficiais (YouTube + Instagram + TikTok + fallback manual)
         id: update_metrics
         env:
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
@@ -52,6 +53,10 @@ jobs:
           META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
           # Com System User Token (Expiration: Never) não precisa renovar; só roda se disparado manualmente
           IG_REFRESH_TOKEN_ENABLED: ${{ inputs.refresh_ig_token == true && 'true' || 'false' }}
+          # Fase 2 — TikTok Display API v2 (opcional até aprovação do app no TikTok for Developers)
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
         run: node midia-kit/scripts/update_metrics.mjs
 
       - name: Salvar novo token do Instagram nos Secrets (se renovado)
@@ -61,6 +66,14 @@ jobs:
           NEW_IG_TOKEN: ${{ steps.update_metrics.outputs.refreshed_ig_token }}
         run: |
           printf '%s' "$NEW_IG_TOKEN" | gh secret set IG_ACCESS_TOKEN --repo "${{ github.repository }}"
+
+      - name: Salvar novo refresh token do TikTok nos Secrets (se rotacionado)
+        if: steps.update_metrics.outputs.refreshed_tiktok_token != '' && env.GH_TOKEN != ''
+        env:
+          GH_TOKEN: ${{ secrets.GH_SECRETS_PAT }}
+          NEW_TIKTOK_REFRESH_TOKEN: ${{ steps.update_metrics.outputs.refreshed_tiktok_token }}
+        run: |
+          printf '%s' "$NEW_TIKTOK_REFRESH_TOKEN" | gh secret set TIKTOK_REFRESH_TOKEN --repo "${{ github.repository }}"
 
       - name: Gerar build estático (injetando Secrets de contato somente no artefato)
         env:
