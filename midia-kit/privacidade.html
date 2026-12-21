@@ -3,12 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; form-action 'none';"
+  />
   <title>Política de Privacidade — Mídia Kit ElBlond (@elblond_oficial)</title>
   <meta name="description" content="Política de privacidade do Mídia Kit oficial de ElBlond (@elblond_oficial)." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="assets/logo.png" type="image/png" />
   <style>
+    @font-face {
+      font-family: "Manrope";
+      font-style: normal;
+      font-weight: 400 800;
+      font-display: swap;
+      src: url("assets/fonts/manrope-latin-ext.woff2") format("woff2");
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+
+    @font-face {
+      font-family: "Manrope";
+      font-style: normal;
+      font-weight: 400 800;
+      font-display: swap;
+      src: url("assets/fonts/manrope-latin.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+
     :root {
       --brand-purple: #8C52FF;
       --brand-green: #7ED956;
@@ -51,9 +72,11 @@
     }
     .btn-back {
       display: inline-flex; align-items: center; gap: 6px;
+      font-family: inherit;
       font-size: 0.84rem; font-weight: 700; color: var(--text);
       padding: 8px 12px; border-radius: 10px;
       background: var(--card); border: 1px solid var(--border);
+      cursor: pointer;
     }
     .btn-back:hover { text-decoration: none; border-color: var(--brand-purple); }
     .card {
@@ -85,7 +108,7 @@
   <div class="container">
     <nav class="nav">
       <a href="index.html" class="btn-back">← Voltar ao Mídia Kit</a>
-      <button type="button" id="themeToggle" class="btn-back" style="cursor:pointer;">Modo Claro</button>
+      <button type="button" id="themeToggle" class="btn-back">Modo Claro</button>
     </nav>
 
     <main class="card">
@@ -95,49 +118,57 @@
 
       <p>
         Este site é o Mídia Kit oficial do criador de conteúdo <strong>ElBlond (@elblond_oficial)</strong>.
-        Valorizamos a transparência e coletamos apenas o estritamente necessário para viabilizar contatos comerciais.
+        Valorizamos a transparência e tratamos apenas o estritamente necessário para entrega segura da página e atendimento de propostas comerciais ou criativas.
       </p>
 
-      <h2>1. Cookies e armazenamento local</h2>
+      <h2>1. Cookies, armazenamento local e recursos estáticos</h2>
       <p>
-        Este site <strong>não utiliza cookies de rastreamento, pixels de anúncios ou ferramentas de analytics de terceiros</strong>.
-        Utilizamos apenas o armazenamento local do navegador (<code>localStorage</code>) para lembrar sua preferência visual de
+        Este site <strong>não utiliza cookies de rastreamento, pixels publicitários ou ferramentas de analytics</strong>.
+        Utilizamos apenas o armazenamento local do seu próprio navegador (<code>localStorage</code>) para lembrar sua preferência visual de
         <em>Modo Claro/Escuro</em> e <em>Reduzir animações</em>.
       </p>
-
-      <h2>2. Dados enviados pelo formulário de contato</h2>
       <p>
-        Quando você preenche voluntariamente o formulário de <strong>Contato Comercial &amp; Propostas</strong>, os dados informados
-        (nome, empresa opcional, WhatsApp, e-mail opcional, tipo de parceria e resumo da proposta) são encaminhados para a
-        caixa de entrada de contato do ElBlond.
+        A fonte tipográfica (<code>Manrope</code>), os logotipos e as miniaturas de prévia dos vídeos são servidos diretamente a partir da própria hospedagem estática deste site, evitando conexões automáticas com servidores de redes sociais ou serviços externos de fontes durante o carregamento inicial da página.
+      </p>
+
+      <h2>2. Infraestrutura de hospedagem estática (GitHub Pages)</h2>
+      <p>
+        A página é hospedada de forma estática no serviço <strong>GitHub Pages</strong> (operado por <strong>GitHub, Inc.</strong>).
+        Como ocorre em qualquer site na internet, os servidores de entrega estática processam automaticamente dados técnicos básicos da requisição HTTP/HTTPS (como endereço IP, data e hora, cabeçalhos do navegador e página solicitada) exclusivamente para transmitir os arquivos com segurança, manter a disponibilidade e prevenir abusos ou ataques (legítimo interesse de segurança — art. 7º, IX da Lei nº 13.709/2018 — LGPD).
+      </p>
+
+      <h2>3. Formulário de contato, operador e transferência internacional</h2>
+      <p>
+        Quando você preenche e envia voluntariamente o formulário de <strong>Contato Comercial &amp; Propostas</strong>, os dados informados
+        (nome, empresa opcional, WhatsApp, e-mail opcional, tipo de parceria e resumo da proposta) são encaminhados por conexão criptografada (HTTPS/TLS) para atendimento direto pelo ElBlond (procedimentos preliminares relacionados a parceria ou contrato a pedido do titular — art. 7º, V da LGPD).
       </p>
       <ul>
-        <li>Por parte do <strong>ElBlond</strong>, os dados são utilizados <strong>exclusivamente</strong> para responder à sua solicitação de parceria, collab, orçamento ou evento e <strong>não são vendidos, alugados nem compartilhados com terceiros</strong> para fins promocionais.</li>
-        <li>O encaminhamento técnico das mensagens é realizado pelo serviço terceiro <strong>Web3Forms</strong>, que atua como operador de entrega e está sujeito à sua própria política de privacidade e medidas de segurança.</li>
-        <li>O site não mantém banco de dados próprio de visitantes; as mensagens recebidas por e-mail são mantidas apenas pelo tempo necessário para o atendimento e podem ser excluídas em seguida.</li>
+        <li><strong>Finalidade exclusiva:</strong> por parte do <strong>ElBlond</strong>, os dados são usados <strong>exclusivamente</strong> para responder à sua proposta de parceria, collab, orçamento ou evento e <strong>jamais são vendidos, alugados ou compartilhados para fins publicitários</strong>.</li>
+        <li><strong>Operador técnico de envio (Web3Forms):</strong> o encaminhamento técnico do formulário é processado pelo serviço <strong>Web3Forms</strong>, cuja infraestrutura opera em servidores nos <strong>Estados Unidos (região US-East)</strong>, entregando a mensagem na caixa de e-mail de atendimento comercial do ElBlond.</li>
+        <li><strong>Armazenamento e registros técnicos do operador:</strong> o site não mantém banco de dados próprio de visitantes. Conforme documentação oficial do Web3Forms, o serviço atua como roteador de entrega e não armazena permanentemente o conteúdo das mensagens enviadas, podendo reter registros técnicos operacionais e antispam por período temporário (aproximadamente até 60 dias) antes da eliminação automática, sujeito à política de privacidade e medidas de segurança do fornecedor.</li>
+        <li><strong>Transferência internacional de dados:</strong> como a infraestrutura de hospedagem estática (GitHub Pages), de roteamento do formulário (Web3Forms) e de correio eletrônico opera com servidores fora do Brasil (incluindo nos Estados Unidos), o envio voluntário da proposta envolve transferência internacional de dados necessária à execução do atendimento solicitado pelo titular, amparada por criptografia em trânsito (TLS), minimização de dados e salvaguardas contratuais/padrão de proteção de dados dos provedores, em observância ao art. 33 da LGPD e às diretrizes da ANPD (Resolução CD/ANPD nº 19/2024).</li>
       </ul>
 
-      <h2>3. Atualização de métricas das redes sociais</h2>
+      <h2>4. Atualização de métricas das redes sociais</h2>
       <p>
-        As métricas exibidas neste site são atualizadas periodicamente por meio de integrações oficiais em modo
-        <strong>somente leitura</strong> com as contas do próprio perfil <code>@elblond_oficial</code> (como YouTube,
-        Instagram e TikTok), consultando apenas estatísticas agregadas e informações públicas dos próprios conteúdos.
-        Essas integrações não acessam nem coletam dados pessoais de visitantes do site.
+        As estatísticas de audiência exibidas neste site são atualizadas periodicamente por integrações oficiais em modo
+        <strong>somente leitura</strong> com as contas do próprio perfil <code>@elblond_oficial</code> (YouTube, Instagram e TikTok),
+        consultando apenas métricas agregadas e metadados públicos dos próprios conteúdos. Essas integrações não coletam nem acessam dados pessoais de visitantes do site.
       </p>
 
-      <h2>4. Vídeos incorporados e links externos</h2>
+      <h2>5. Vídeos incorporados sob demanda e links externos</h2>
       <p>
-        Na seção de <strong>Vídeos em Destaque</strong>, os players incorporados (YouTube, Instagram ou TikTok) só são carregados
-        quando você clica explicitamente para reproduzir. Ao reproduzir um vídeo incorporado ou clicar em links externos
-        (redes sociais, mesas de RPG ou sites de parceiros), aplicam-se as políticas de privacidade das respectivas plataformas.
+        Na seção de <strong>Vídeos em Destaque</strong>, os players incorporados (YouTube via <code>youtube-nocookie.com</code>, Instagram e TikTok)
+        <strong>só estabelecem conexão com as respectivas plataformas quando você clica explicitamente para reproduzir</strong>.
+        Ao iniciar a reprodução de um vídeo incorporado ou ao clicar em links externos (redes sociais, mesas de RPG ou lojas parceiras), você passa a interagir diretamente com esses serviços terceiros, aplicando-se as políticas de privacidade e cookies de cada plataforma.
       </p>
 
-      <h2>5. Retenção, descarte e seus direitos (LGPD)</h2>
+      <h2>6. Retenção, descarte e seus direitos (LGPD)</h2>
       <p>
-        Seguindo o princípio de minimização da Lei Geral de Proteção de Dados (Lei nº 13.709/2018), não há retenção prolongada
-        dos contatos recebidos: as mensagens podem ser excluídas da caixa de entrada logo após a resposta ou encerramento da conversa.
-        Caso ainda exista algum registro de contato anterior, você pode solicitar confirmação, correção ou exclusão pelo próprio
-        formulário na <a href="index.html#sec-contato">página principal do Mídia Kit</a>.
+        Seguindo o princípio de minimização da LGPD, o ElBlond não mantém retenção prolongada dos contatos recebidos:
+        as mensagens podem ser excluídas da caixa de entrada logo após a resposta ou encerramento da tratativa.
+        Nos termos do art. 18 da LGPD, você pode solicitar a qualquer momento confirmação de existência de tratamento, acesso, correção ou eliminação de eventuais registros anteriores entrando em contato pelo próprio formulário na
+        <a href="index.html#sec-contato">página principal do Mídia Kit</a>.
       </p>
     </main>
 
@@ -151,19 +182,6 @@
     </footer>
   </div>
 
-  <script>
-    const btn = document.getElementById("themeToggle");
-    function applyTheme(t) {
-      document.documentElement.setAttribute("data-theme", t);
-      btn.textContent = t === "dark" ? "Modo Claro" : "Modo Escuro";
-    }
-    const saved = localStorage.getItem("elblond_theme") || (window.matchMedia?.("(prefers-color-scheme: light)").matches ? "light" : "dark");
-    applyTheme(saved);
-    btn.addEventListener("click", () => {
-      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      localStorage.setItem("elblond_theme", next);
-      applyTheme(next);
-    });
-  </script>
+  <script src="theme.js" defer></script>
 </body>
 </html>

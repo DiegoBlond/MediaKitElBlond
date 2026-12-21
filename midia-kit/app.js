@@ -1,0 +1,1342 @@
+(() => {
+  // Configurações injetadas SOMENTE no build via GitHub Secrets (nunca gravadas no Git)
+  const BUILD_CONFIG = {
+    formEndpoint: "__COMMERCIAL_FORM_ENDPOINT__",
+    formAccessKey: "__COMMERCIAL_FORM_ACCESS_KEY__",
+    commercialEmailPdf: "__COMMERCIAL_EMAIL_PDF__",
+    publicUrl: "__MEDIAKIT_PUBLIC_URL__"
+  };
+
+  // Parceiros oficiais na ordem exata de docs/identidade_marca.md
+  const PARCEIROS = [
+    {
+      nome: "Rudwood",
+      iniciais: "RW",
+      logo: "assets/logos/rudwood.png",
+      siteUrl: "https://www.rudwood.com/",
+      instagramUrl: "https://www.instagram.com/rudwoods/",
+      instagramHandle: "@rudwoods",
+      cupom: "ElBlond10",
+      descricao: "Acessórios artesanais em madeira para RPG e jogos de mesa"
+    },
+    {
+      nome: "Mago dos Dados",
+      iniciais: "MD",
+      logo: "assets/logos/mago-dos-dados.png",
+      siteUrl: "https://www.magodosdadosrpg.com.br/",
+      instagramUrl: "https://www.instagram.com/mago_dos_dados/",
+      instagramHandle: "@mago_dos_dados",
+      cupom: "ElBlondMago",
+      descricao: "Dados e acessórios para RPG e colecionadores"
+    },
+    {
+      nome: "Sagalume",
+      iniciais: "SG",
+      logo: "assets/logos/sagalume.png",
+      siteUrl: "https://www.sagalume.com.br/",
+      instagramUrl: "https://www.instagram.com/sagalume/",
+      instagramHandle: "@sagalume",
+      cupom: "ElBlond10",
+      descricao: "Parceria criativa e universo geek"
+    },
+    {
+      nome: "King Cadeiras",
+      iniciais: "KC",
+      logo: "assets/logos/king-cadeiras.png",
+      siteUrl: "https://www.kingcadeirasoficial.com.br/",
+      instagramUrl: "https://www.instagram.com/kingcadeiras/",
+      instagramHandle: "@kingcadeiras",
+      cupom: "ElBlond5",
+      descricao: "Ergonomia e conforto para o seu setup"
+    }
+  ];
+
+  // Vídeos em destaque (lazy-load: iframe só carrega ao clicar no Play)
+  const FEATURED_VIDEOS = [
+    {
+      plataforma: "Instagram",
+      metaKey: "DhAoDnKtwTD",
+      thumbKey: "DhAoDnKtwTD",
+      titulo: "Destaque no Instagram #1",
+      url: "https://www.instagram.com/p/DhAoDnKtwTD/",
+      embedUrl: "https://www.instagram.com/p/DhAoDnKtwTD/embed/"
+    },
+    {
+      plataforma: "Instagram",
+      metaKey: "DgucCcoREaG",
+      thumbKey: "DgucCcoREaG",
+      titulo: "Destaque no Instagram #2",
+      url: "https://www.instagram.com/p/DgucCcoREaG/",
+      embedUrl: "https://www.instagram.com/p/DgucCcoREaG/embed/"
+    },
+    {
+      plataforma: "YouTube",
+      ytId: "VSvJsgxGXBc",
+      thumbKey: "yt_VSvJsgxGXBc",
+      titulo: "Destaque no YouTube",
+      url: "https://youtu.be/VSvJsgxGXBc",
+      embedUrl: "https://www.youtube-nocookie.com/embed/VSvJsgxGXBc?autoplay=1"
+    },
+    {
+      plataforma: "TikTok",
+      metaKey: "tiktok_featured",
+      thumbKey: "tiktok_featured",
+      titulo: "Destaque no TikTok",
+      url: "https://www.tiktok.com/@elblond_oficial/video/7707231585724321032",
+      embedUrl: "https://www.tiktok.com/embed/v2/7707231585724321032"
+    },
+    {
+      plataforma: "Instagram",
+      metaKey: "DaxQXtRpDcQ",
+      thumbKey: "DaxQXtRpDcQ",
+      titulo: "Destaque no Instagram #3",
+      url: "https://www.instagram.com/p/DaxQXtRpDcQ/",
+      embedUrl: "https://www.instagram.com/p/DaxQXtRpDcQ/embed/"
+    }
+  ];
+
+  // Catálogo oficial das 19 mesas de RPG (sincronizado com link-na-bio/especificacao.md)
+  const MESAS_RPG = [
+    // --- Taverna Estúdio ---
+    {
+      titulo: "Vampiro: A Máscara",
+      sistema: "Vampiro: A Máscara 5e",
+      canal: "Taverna Estúdio",
+      tipo: "Campanha",
+      papel: "Narrador",
+      url: "https://www.youtube.com/watch?v=ZFNWLsJij4c&list=PLyY8RER9FF2QzIGa-3fp3a1KOE6089waR"
+    },
+    {
+      titulo: "Reflexos (1ª Temporada)",
+      sistema: "Monsterhearts 2e",
+      canal: "Taverna Estúdio",
+      tipo: "Campanha",
+      url: "https://www.youtube.com/watch?v=yPW6yH5Mr4Y&list=PLyY8RER9FF2RoXfl5dQsMHY3hJ3FC3SSF"
+    },
+    {
+      titulo: "Reflexos: BRKW! (2ª Temporada)",
+      sistema: "Monsterhearts 2e",
+      canal: "Taverna Estúdio",
+      tipo: "Campanha",
+      url: "https://www.youtube.com/watch?v=kyCnlkWil5k&list=PLyY8RER9FF2Q4pQ13KjYElxGAJZiCQEKc"
+    },
+    {
+      titulo: "Reflexos (Cortes)",
+      sistema: "Monsterhearts 2e",
+      canal: "Taverna Estúdio",
+      tipo: "Campanha",
+      url: "https://www.youtube.com/watch?v=VTZbbesMp0A&list=PLD0vLaVaK9AA"
+    },
+    {
+      titulo: "Glitter Hearts",
+      sistema: "Glitter Hearts",
+      canal: "Taverna Estúdio",
+      tipo: "Campanha",
+      url: "https://www.youtube.com/watch?v=DibdKSn5X4I&list=PLyY8RER9FF2Sf4etvorAP2J0LwusaKPdn"
+    },
+    {
+      titulo: "Caçada Noturna",
+      sistema: "Savage Worlds: Rippers",
+      canal: "Taverna Estúdio",
+      tipo: "Campanha",
+      url: "https://www.youtube.com/watch?v=DgBnkRo_vg4&list=PLyY8RER9FF2R9Kh8QiN-ivL1h1IxtDDsX"
+    },
+    {
+      titulo: "O Guarda-Chuva Amarelo",
+      sistema: "Kids on Bikes",
+      canal: "Taverna Estúdio",
+      tipo: "Campanha",
+      url: "https://www.youtube.com/watch?v=RxOWdt8dLi4&list=PLyY8RER9FF2RyOvM0_PDmJYKr3MFe5JSR"
+    },
+    {
+      titulo: "TPK — O Legado",
+      sistema: "O Legado",
+      canal: "Taverna Estúdio",
+      tipo: "Campanha",
+      url: "https://www.youtube.com/watch?v=_ovQtOOOxw4&list=PLyY8RER9FF2S1utg4zUshc9p08qPH6vHN"
+    },
+    // --- Pra Quem Gosta ---
+    {
+      titulo: "Pecadores",
+      sistema: "Wiseguys (Savage Worlds)",
+      canal: "Pra Quem Gosta",
+      tipo: "Campanha",
+      url: "https://www.youtube.com/watch?v=B-pqQ6WEWzs&list=PLnbFq63ncllBCjTT0npyZ5siSF4mptb-X"
+    },
+    {
+      titulo: "Canudos Overdrive",
+      sistema: "Sprawlrunners (Savage Worlds)",
+      canal: "Pra Quem Gosta",
+      tipo: "Campanha",
+      url: "https://www.youtube.com/watch?v=N9En3kJWm5k&list=PLnbFq63ncllATtBA9A-sBr2-ZYeX7AKZi"
+    },
+    {
+      titulo: "Mais do que Restos nos Esgotos",
+      sistema: "Deadlands Noir",
+      canal: "Pra Quem Gosta",
+      tipo: "Campanha",
+      url: "https://www.youtube.com/watch?v=6KbZKXXdIhw&list=PLnbFq63ncllA77Gyay9gt54CzbD1ZPZnB"
+    },
+    {
+      titulo: "Maldição do Trono Carmesim",
+      sistema: "Pathfinder para Savage Worlds",
+      canal: "Pra Quem Gosta",
+      tipo: "Campanha",
+      url: "https://www.youtube.com/watch?v=HoNuBkD4GxI&list=PLnbFq63ncllASti2wDGmamSRFL_uofqMl"
+    },
+    {
+      titulo: "O Canto do Canário",
+      sistema: "Wiseguys (Savage Worlds)",
+      canal: "Pra Quem Gosta",
+      tipo: "Campanha",
+      url: "https://www.youtube.com/watch?v=zoQM8bbTh2U&list=PLnbFq63ncllC2WNV1Y7B_qfUavTwxzMUk"
+    },
+    // --- New Order Editora ---
+    {
+      titulo: "Guerras Resplandecentes",
+      sistema: "Pathfinder 2e",
+      canal: "New Order Editora",
+      tipo: "Campanha",
+      url: "https://www.youtube.com/watch?v=vpRYFvggGfI&list=PLCWXgbdQ5W5yruku0irciSm2N7y-Z1m9s"
+    },
+    // --- Capirremoto ---
+    {
+      titulo: "Os Ovos de Ouro",
+      sistema: "Malditos Goblins",
+      canal: "Capirremoto",
+      tipo: "One-shot",
+      url: "https://www.youtube.com/watch?v=j-gR3wgX6UI"
+    },
+    {
+      titulo: "O Grande Roubo dos Brinquedos",
+      sistema: "Pathfinder 2e",
+      canal: "Capirremoto",
+      tipo: "One-shot",
+      url: "https://www.youtube.com/watch?v=kBBSd7xvlsM"
+    },
+    {
+      titulo: "O Mundu de Efi",
+      sistema: "D&D 5e",
+      canal: "Capirremoto",
+      tipo: "One-shot",
+      url: "https://www.youtube.com/watch?v=kKtZocw2NLE"
+    },
+    {
+      titulo: "O Inverno Está Chegando",
+      sistema: "Mar de Mortos",
+      canal: "Capirremoto",
+      tipo: "One-shot",
+      url: "https://www.youtube.com/watch?v=pufZyEub-ec"
+    },
+    // --- Mar de Contos ---
+    {
+      titulo: "Murmúrios Umbrais",
+      sistema: "Lobisomem: O Apocalipse",
+      canal: "Mar de Contos",
+      tipo: "Campanha",
+      url: "https://www.youtube.com/watch?v=7HYwu6K7nyg&list=PL9En6nT9h5e5sXfnIINESv8PJpBENH2nn"
+    }
+  ];
+
+  const ALLOWED_EXTERNAL_HOSTS = new Set([
+    "www.youtube.com",
+    "youtube.com",
+    "youtu.be",
+    "www.instagram.com",
+    "instagram.com",
+    "www.tiktok.com",
+    "tiktok.com",
+    "www.rudwood.com",
+    "rudwood.com",
+    "www.magodosdadosrpg.com.br",
+    "magodosdadosrpg.com.br",
+    "www.sagalume.com.br",
+    "sagalume.com.br",
+    "www.kingcadeirasoficial.com.br",
+    "kingcadeirasoficial.com.br",
+    "diegoblond.github.io"
+  ]);
+
+  const ALLOWED_EMBED_HOSTS = new Set([
+    "www.youtube-nocookie.com",
+    "www.instagram.com",
+    "www.tiktok.com"
+  ]);
+
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const isPdfMode = new URLSearchParams(window.location.search).get("pdf") === "1";
+
+  function storageGet(key) {
+    try {
+      return window.localStorage.getItem(key);
+    } catch {
+      return null;
+    }
+  }
+
+  function storageSet(key, val) {
+    try {
+      window.localStorage.setItem(key, val);
+    } catch {
+      // Ignora silenciosamente caso o navegador bloqueie localStorage
+    }
+  }
+
+  function isPlaceholder(val) {
+    return !val || (val.startsWith("__") && val.endsWith("__"));
+  }
+
+  function sanitizeHttpsUrl(rawUrl, allowedHostSet) {
+    if (typeof rawUrl !== "string" || !rawUrl.trim()) return null;
+    try {
+      const u = new URL(rawUrl.trim());
+      if (u.protocol !== "https:") return null;
+      if (allowedHostSet && !allowedHostSet.has(u.hostname.toLowerCase())) return null;
+      return u.toString();
+    } catch {
+      return null;
+    }
+  }
+
+  function sanitizeLocalAssetPath(relPath) {
+    if (typeof relPath !== "string") return null;
+    const trimmed = relPath.trim();
+    if (/^assets\/(?:logos|thumbs)\/[A-Za-z0-9_-]{1,64}\.(?:png|jpg|jpeg|webp|avif|gif)$/.test(trimmed)) {
+      return trimmed;
+    }
+    return null;
+  }
+
+  function createEl(tag, attrs = {}, children = []) {
+    const node = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v === null || v === undefined || v === false) continue;
+      if (k === "className") {
+        node.className = String(v);
+      } else if (k === "textContent") {
+        node.textContent = String(v);
+      } else if (k === "dataset" && typeof v === "object") {
+        for (const [dk, dv] of Object.entries(v)) {
+          node.dataset[dk] = String(dv);
+        }
+      } else {
+        node.setAttribute(k, String(v));
+      }
+    }
+    for (const child of children) {
+      if (child === null || child === undefined || child === false) continue;
+      node.appendChild(typeof child === "string" ? document.createTextNode(child) : child);
+    }
+    return node;
+  }
+
+  function createSvgEl(tag, attrs = {}, children = []) {
+    const node = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v !== null && v !== undefined) {
+        node.setAttribute(k, String(v));
+      }
+    }
+    for (const child of children) {
+      if (child) node.appendChild(child);
+    }
+    return node;
+  }
+
+  function makeCopyIcon() {
+    return createSvgEl(
+      "svg",
+      {
+        viewBox: "0 0 24 24",
+        fill: "none",
+        stroke: "currentColor",
+        "stroke-width": "2.2",
+        "stroke-linecap": "round",
+        "stroke-linejoin": "round",
+        "aria-hidden": "true"
+      },
+      [
+        createSvgEl("rect", { x: "9", y: "9", width: "13", height: "13", rx: "2", ry: "2" }),
+        createSvgEl("path", { d: "M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" })
+      ]
+    );
+  }
+
+  function makeCheckIcon() {
+    return createSvgEl(
+      "svg",
+      {
+        viewBox: "0 0 24 24",
+        fill: "none",
+        stroke: "currentColor",
+        "stroke-width": "2.6",
+        "stroke-linecap": "round",
+        "stroke-linejoin": "round",
+        "aria-hidden": "true"
+      },
+      [createSvgEl("polyline", { points: "20 6 9 17 4 12" })]
+    );
+  }
+
+  function makeFilterIcon() {
+    return createSvgEl(
+      "svg",
+      {
+        viewBox: "0 0 24 24",
+        fill: "none",
+        stroke: "currentColor",
+        "stroke-width": "2.2",
+        "stroke-linecap": "round",
+        "stroke-linejoin": "round",
+        "aria-hidden": "true"
+      },
+      [createSvgEl("polygon", { points: "22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" })]
+    );
+  }
+
+  function makePlayIcon() {
+    return createSvgEl(
+      "svg",
+      { viewBox: "0 0 24 24", fill: "currentColor", "aria-hidden": "true" },
+      [createSvgEl("polygon", { points: "6,4 20,12 6,20" })]
+    );
+  }
+
+  function formatNumberBR(num) {
+    if (num === null || num === undefined || Number.isNaN(Number(num))) return "Em breve";
+    const n = Number(num);
+    if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1).replace(".", ",")}M`;
+    if (n >= 10_000) return `${(n / 1_000).toFixed(1).replace(".", ",")}K`;
+    return new Intl.NumberFormat("pt-BR").format(n);
+  }
+
+  function formatMiniNumber(num) {
+    if (num === null || num === undefined || Number.isNaN(Number(num))) return "—";
+    return formatNumberBR(num);
+  }
+
+  function formatDateBR(iso) {
+    if (!iso) return null;
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return null;
+    return new Intl.DateTimeFormat("pt-BR", {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric"
+    }).format(d);
+  }
+
+  function applyTheme(theme) {
+    const safeTheme = theme === "light" ? "light" : "dark";
+    const target = isPdfMode ? "light" : safeTheme;
+    document.documentElement.setAttribute("data-theme", target);
+    if (isPdfMode) document.documentElement.classList.add("pdf-mode");
+    const btn = document.getElementById("themeToggle");
+    if (btn) btn.textContent = target === "dark" ? "Modo Claro" : "Modo Escuro";
+  }
+
+  function initHeroAvatarFallback() {
+    const avatarSlot = document.getElementById("avatarSlot");
+    const avatarImg = document.getElementById("heroAvatarImg");
+    if (!avatarSlot || !avatarImg) return;
+
+    const applyFallback = () => {
+      avatarImg.remove();
+      avatarSlot.textContent = "EB";
+    };
+
+    avatarImg.addEventListener("error", applyFallback, { once: true });
+    if (avatarImg.complete && avatarImg.naturalWidth === 0) {
+      applyFallback();
+    }
+  }
+
+  function initControls() {
+    const savedTheme = storageGet("elblond_theme");
+    const prefersLight = Boolean(window.matchMedia?.("(prefers-color-scheme: light)").matches);
+    applyTheme(savedTheme || (prefersLight ? "light" : "dark"));
+
+    document.getElementById("themeToggle")?.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme");
+      const next = current === "dark" ? "light" : "dark";
+      storageSet("elblond_theme", next);
+      applyTheme(next);
+    });
+
+    const savedMotion = storageGet("elblond_reduce_motion");
+    const prefersReduced = Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
+    const reduced = savedMotion ? savedMotion === "true" : prefersReduced;
+    document.documentElement.classList.toggle("reduce-motion", reduced);
+
+    const motionBtn = document.getElementById("motionToggle");
+    if (motionBtn) {
+      motionBtn.setAttribute("aria-pressed", String(reduced));
+      motionBtn.addEventListener("click", () => {
+        const next = !document.documentElement.classList.contains("reduce-motion");
+        document.documentElement.classList.toggle("reduce-motion", next);
+        storageSet("elblond_reduce_motion", String(next));
+        motionBtn.setAttribute("aria-pressed", String(next));
+      });
+    }
+  }
+
+  function setCouponButtonContent(btn, iconFactory, labelText) {
+    btn.replaceChildren(iconFactory(), createEl("span", { textContent: labelText }));
+  }
+
+  function renderPartners() {
+    const grid = document.getElementById("partnersGrid");
+    if (!grid) return;
+
+    const cards = PARCEIROS.map((p) => {
+      const safeSiteUrl = sanitizeHttpsUrl(p.siteUrl, ALLOWED_EXTERNAL_HOSTS) || "#";
+      const safeIgUrl = sanitizeHttpsUrl(p.instagramUrl, ALLOWED_EXTERNAL_HOSTS) || "#";
+      const safeLogo = sanitizeLocalAssetPath(p.logo);
+
+      const logoLink = createEl("a", {
+        className: "partner-logo",
+        href: safeSiteUrl,
+        target: "_blank",
+        rel: "noopener noreferrer",
+        "aria-label": `Site ${p.nome}`
+      });
+
+      if (safeLogo) {
+        const logoImg = createEl("img", { alt: `Logo ${p.nome}` });
+        logoImg.addEventListener(
+          "error",
+          () => {
+            logoLink.textContent = p.iniciais;
+          },
+          { once: true }
+        );
+        logoImg.src = safeLogo;
+        logoLink.appendChild(logoImg);
+      } else {
+        logoLink.textContent = p.iniciais;
+      }
+
+      const actions = createEl("div", { className: "partner-actions" }, [
+        createEl("a", {
+          className: "partner-link",
+          href: safeIgUrl,
+          target: "_blank",
+          rel: "noopener noreferrer",
+          textContent: `${p.instagramHandle} ↗`
+        }),
+        createEl("a", {
+          className: "partner-link",
+          href: safeSiteUrl,
+          target: "_blank",
+          rel: "noopener noreferrer",
+          textContent: "Site ↗"
+        })
+      ]);
+
+      if (p.cupom) {
+        const couponBtn = createEl("button", {
+          type: "button",
+          className: "coupon-btn",
+          title: "Clique para copiar o cupom",
+          dataset: { coupon: p.cupom }
+        });
+        setCouponButtonContent(couponBtn, makeCopyIcon, `CUPOM: ${p.cupom}`);
+        actions.appendChild(couponBtn);
+      }
+
+      const titleLink = createEl("a", {
+        href: safeSiteUrl,
+        target: "_blank",
+        rel: "noopener noreferrer",
+        textContent: p.nome
+      });
+
+      const info = createEl("div", { className: "partner-info" }, [
+        createEl("h3", {}, [titleLink]),
+        createEl("p", { textContent: p.descricao }),
+        actions
+      ]);
+
+      return createEl("article", { className: "partner-card" }, [logoLink, info]);
+    });
+
+    grid.replaceChildren(...cards);
+
+    grid.addEventListener("click", async (e) => {
+      const btn = e.target.closest(".coupon-btn");
+      if (!btn) return;
+      const code = btn.dataset.coupon || "";
+      if (!code) return;
+      try {
+        await navigator.clipboard.writeText(code);
+        setCouponButtonContent(btn, makeCheckIcon, `Copiado: ${code}`);
+        setTimeout(() => {
+          setCouponButtonContent(btn, makeCopyIcon, `CUPOM: ${code}`);
+        }, 1800);
+      } catch {
+        // Fallback silencioso se clipboard não estiver disponível
+      }
+    });
+  }
+
+  function extractYoutubeId(url) {
+    try {
+      const u = new URL(url);
+      if (u.hostname.includes("youtu.be")) return u.pathname.slice(1);
+      return u.searchParams.get("v") || "";
+    } catch {
+      return "";
+    }
+  }
+
+  let rpgVideoDatesMap = {};
+  let renderRpgFn = null;
+
+  function initRpgPortfolio() {
+    const filtersEl = document.getElementById("rpgFilters");
+    const gridEl = document.getElementById("rpgGrid");
+    const moreWrap = document.getElementById("rpgMoreWrap");
+    const toggleBtn = document.getElementById("rpgToggleBtn");
+    const pdfListEl = document.getElementById("rpgPdfList");
+    const countBadge = document.getElementById("rpgCountBadge");
+    if (!filtersEl || !gridEl) return;
+
+    if (countBadge) countBadge.textContent = `${MESAS_RPG.length} mesas`;
+
+    const channels = [...new Set(MESAS_RPG.map((m) => m.canal))];
+    const campaignsCount = MESAS_RPG.filter((m) => m.tipo === "Campanha").length;
+    const oneShotsCount = MESAS_RPG.filter((m) => m.tipo === "One-shot").length;
+
+    const formatFilters = [
+      { key: "ALL", label: `Todas (${MESAS_RPG.length})` },
+      { key: "CAMPANHA", label: `Campanhas (${campaignsCount})` },
+      { key: "ONESHOT", label: `One-shots (${oneShotsCount})` }
+    ];
+
+    const channelFilters = channels.map((ch) => ({
+      key: `CH:${ch}`,
+      label: `${ch} (${MESAS_RPG.filter((m) => m.canal === ch).length})`
+    }));
+
+    let activeFilter = "ALL";
+    let expandedAll = false;
+
+    function sortByDateDesc(list) {
+      return [...list].sort((a, b) => {
+        const da = rpgVideoDatesMap[extractYoutubeId(a.url)] || "";
+        const db = rpgVideoDatesMap[extractYoutubeId(b.url)] || "";
+        if (da && db) return db.localeCompare(da);
+        if (db) return 1;
+        if (da) return -1;
+        return 0;
+      });
+    }
+
+    function getFiltered() {
+      if (activeFilter === "ALL") return sortByDateDesc(MESAS_RPG);
+      if (activeFilter === "CAMPANHA") return sortByDateDesc(MESAS_RPG.filter((m) => m.tipo === "Campanha"));
+      if (activeFilter === "ONESHOT") return sortByDateDesc(MESAS_RPG.filter((m) => m.tipo === "One-shot"));
+      const ch = activeFilter.slice(3);
+      return sortByDateDesc(MESAS_RPG.filter((m) => m.canal === ch));
+    }
+
+    function buildFilterButtons(list) {
+      return list.map((f) =>
+        createEl("button", {
+          type: "button",
+          className: `rpg-filter-btn${f.key === activeFilter ? " is-active" : ""}`,
+          role: "tab",
+          "aria-selected": String(f.key === activeFilter),
+          dataset: { filter: f.key },
+          textContent: f.label
+        })
+      );
+    }
+
+    function renderRpg() {
+      const heading = createEl("div", { className: "rpg-filter-heading" }, [
+        makeFilterIcon(),
+        createEl("span", { textContent: "Filtrar mesas por" })
+      ]);
+
+      const formatGroup = createEl("div", { className: "rpg-filter-group" }, [
+        createEl("span", { className: "rpg-group-label", textContent: "Formato:" }),
+        ...buildFilterButtons(formatFilters)
+      ]);
+
+      const channelGroup = createEl("div", { className: "rpg-filter-group" }, [
+        createEl("span", { className: "rpg-group-label", textContent: "Canal:" }),
+        ...buildFilterButtons(channelFilters)
+      ]);
+
+      filtersEl.replaceChildren(heading, formatGroup, channelGroup);
+
+      const items = getFiltered();
+      const limit = activeFilter === "ALL" && !expandedAll ? 6 : items.length;
+      const visible = items.slice(0, limit);
+
+      const itemNodes = visible.map((m) => {
+        const safeUrl = sanitizeHttpsUrl(m.url, ALLOWED_EXTERNAL_HOSTS) || "#";
+        const tipoBadge = createEl("span", {
+          className: m.tipo === "One-shot" ? "badge badge-mint" : "badge",
+          textContent: m.tipo === "One-shot" ? "One-shot" : "Playlist"
+        });
+        const papelBadge = m.papel
+          ? createEl("span", { className: "badge badge-amber", textContent: m.papel })
+          : null;
+
+        const rawDate = rpgVideoDatesMap[extractYoutubeId(m.url)];
+        const yearNum = rawDate ? new Date(rawDate).getFullYear() : NaN;
+        const yearTag = Number.isFinite(yearNum) ? ` • ${yearNum}` : "";
+
+        const titleRow = createEl("div", { className: "rpg-item-title" }, [
+          m.titulo,
+          papelBadge,
+          tipoBadge
+        ]);
+
+        const metaRow = createEl("div", {
+          className: "rpg-item-meta",
+          textContent: `${m.sistema} • ${m.canal}${yearTag}`
+        });
+
+        return createEl(
+          "a",
+          {
+            className: "rpg-item",
+            href: safeUrl,
+            target: "_blank",
+            rel: "noopener noreferrer"
+          },
+          [
+            createEl("div", { className: "rpg-item-main" }, [titleRow, metaRow]),
+            createEl("span", { className: "rpg-item-arrow", "aria-hidden": "true", textContent: "↗" })
+          ]
+        );
+      });
+
+      gridEl.replaceChildren(...itemNodes);
+
+      if (moreWrap && toggleBtn) {
+        if (activeFilter === "ALL" && items.length > 6) {
+          moreWrap.style.display = "flex";
+          toggleBtn.textContent = expandedAll
+            ? "Mostrar menos mesas"
+            : `Ver todas as ${items.length} mesas`;
+        } else {
+          moreWrap.style.display = "none";
+        }
+      }
+
+      if (pdfListEl) {
+        const pdfNodes = sortByDateDesc(MESAS_RPG).map((m) => {
+          const safeUrl = sanitizeHttpsUrl(m.url, ALLOWED_EXTERNAL_HOSTS) || "#";
+          return createEl("div", { className: "rpg-pdf-item" }, [
+            createEl("a", { href: safeUrl, textContent: m.titulo }),
+            m.papel ? " " : null,
+            m.papel ? createEl("strong", { textContent: `(${m.papel})` }) : null,
+            " ",
+            createEl("span", { textContent: `— ${m.sistema} • ${m.canal}` })
+          ]);
+        });
+        pdfListEl.replaceChildren(...pdfNodes);
+      }
+    }
+
+    renderRpgFn = renderRpg;
+
+    filtersEl.addEventListener("click", (e) => {
+      const btn = e.target.closest(".rpg-filter-btn");
+      if (!btn) return;
+      activeFilter = btn.dataset.filter || "ALL";
+      expandedAll = false;
+      renderRpg();
+    });
+
+    toggleBtn?.addEventListener("click", () => {
+      expandedAll = !expandedAll;
+      renderRpg();
+    });
+
+    renderRpg();
+  }
+
+  function resolveVideoTitle(v, ytTitles, featuredMeta) {
+    const meta = v.metaKey && featuredMeta && typeof featuredMeta === "object" ? featuredMeta[v.metaKey] : null;
+    const raw =
+      (v.ytId && ytTitles && typeof ytTitles[v.ytId] === "string" && ytTitles[v.ytId].trim()) ||
+      (typeof meta?.title === "string" && meta.title.trim()) ||
+      v.titulo;
+    return String(raw).slice(0, 160);
+  }
+
+  function renderFeaturedVideos(ytTitles = {}, featuredMeta = {}, localThumbs = {}) {
+    const rail = document.getElementById("videosRail");
+    const pdfList = document.getElementById("videosPdfList");
+    if (!rail) return;
+
+    const cards = FEATURED_VIDEOS.map((v, idx) => {
+      const title = resolveVideoTitle(v, ytTitles, featuredMeta);
+      const safeExternalUrl = sanitizeHttpsUrl(v.url, ALLOWED_EXTERNAL_HOSTS) || "#";
+      const localThumb =
+        v.thumbKey && localThumbs && typeof localThumbs === "object"
+          ? sanitizeLocalAssetPath(localThumbs[v.thumbKey])
+          : null;
+
+      const stage = createEl("div", {
+        className: "video-stage",
+        dataset: { videoIdx: idx }
+      });
+
+      if (localThumb) {
+        const thumbImg = createEl("img", {
+          className: "video-thumb",
+          alt: title,
+          loading: "lazy"
+        });
+        thumbImg.addEventListener(
+          "error",
+          () => {
+            thumbImg.remove();
+          },
+          { once: true }
+        );
+        thumbImg.src = localThumb;
+        stage.appendChild(thumbImg);
+      }
+
+      const pill = createEl("span", {
+        className: "video-platform-pill",
+        textContent: v.plataforma
+      });
+
+      const playBtn = createEl(
+        "button",
+        {
+          type: "button",
+          className: "video-play-btn",
+          dataset: { playIdx: idx },
+          "aria-label": `Reproduzir ${title}`
+        },
+        [makePlayIcon()]
+      );
+
+      stage.append(pill, playBtn);
+
+      const foot = createEl("div", { className: "video-foot" }, [
+        createEl("div", { className: "video-title", textContent: title }),
+        createEl("a", {
+          className: "video-ext-link",
+          href: safeExternalUrl,
+          target: "_blank",
+          rel: "noopener noreferrer",
+          textContent: `Abrir no ${v.plataforma} ↗`
+        })
+      ]);
+
+      return createEl("article", { className: "video-card" }, [stage, foot]);
+    });
+
+    rail.replaceChildren(...cards);
+
+    rail.onclick = (e) => {
+      const btn = e.target.closest(".video-play-btn");
+      if (!btn) return;
+      const idx = Number(btn.dataset.playIdx);
+      const v = FEATURED_VIDEOS[idx];
+      const stage = rail.querySelector(`.video-stage[data-video-idx="${idx}"]`);
+      if (!v || !stage) return;
+
+      const safeEmbedUrl = sanitizeHttpsUrl(v.embedUrl, ALLOWED_EMBED_HOSTS);
+      if (!safeEmbedUrl) return;
+
+      const iframe = createEl("iframe", {
+        src: safeEmbedUrl,
+        title: v.titulo,
+        allow: "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture",
+        allowfullscreen: "",
+        loading: "lazy",
+        referrerpolicy: "strict-origin-when-cross-origin"
+      });
+      stage.replaceChildren(iframe);
+    };
+
+    if (pdfList) {
+      const pdfNodes = FEATURED_VIDEOS.map((v) => {
+        const title = resolveVideoTitle(v, ytTitles, featuredMeta);
+        const safeUrl = sanitizeHttpsUrl(v.url, ALLOWED_EXTERNAL_HOSTS) || "#";
+        return createEl("div", { className: "rpg-pdf-item" }, [
+          createEl("a", { href: safeUrl, textContent: title }),
+          " ",
+          createEl("span", { textContent: `— ${v.plataforma}` })
+        ]);
+      });
+      pdfList.replaceChildren(...pdfNodes);
+    }
+  }
+
+  function renderBarChart(containerId, items, fallbackText, isCity = false) {
+    const el = document.getElementById(containerId);
+    if (!el) return;
+
+    if (!Array.isArray(items) || items.length === 0) {
+      const safeFallback = typeof fallbackText === "string" && fallbackText.trim() ? fallbackText.trim() : "Em breve";
+      el.replaceChildren(createEl("div", { className: "metric-mini-val", textContent: safeFallback }));
+      return;
+    }
+
+    const maxPct = Math.max(...items.map((i) => Number(i?.pct) || 0), 1);
+    const rows = items.slice(0, 8).map((item) => {
+      const label = String(item?.label || "").slice(0, 80);
+      const pct = Math.max(0, Math.min(100, Math.round(Number(item?.pct) || 0)));
+      const width = Math.max(8, Math.round((pct / maxPct) * 100));
+
+      const fill = createEl("div", {
+        className: `bar-fill${isCity ? " is-city" : ""}`
+      });
+      fill.style.width = `${width}%`;
+
+      return createEl("div", { className: `bar-row${isCity ? " is-city" : ""}` }, [
+        createEl("span", { className: "bar-lbl", title: label, textContent: label }),
+        createEl("div", { className: "bar-track" }, [fill]),
+        createEl("span", { className: "bar-pct", textContent: `${pct}%` })
+      ]);
+    });
+
+    el.replaceChildren(createEl("div", { className: "bar-chart" }, rows));
+  }
+
+  function renderGenderDonut(containerId, items, fallbackText) {
+    const el = document.getElementById(containerId);
+    if (!el) return;
+
+    if (!Array.isArray(items) || items.length === 0) {
+      const safeFallback = typeof fallbackText === "string" && fallbackText.trim() ? fallbackText.trim() : "Em breve";
+      el.replaceChildren(createEl("div", { className: "metric-mini-val", textContent: safeFallback }));
+      return;
+    }
+
+    const colors = ["#8C52FF", "#6DBFB0", "#7ED956", "#E5A93C"];
+    const r = 32;
+    const circumference = 2 * Math.PI * r;
+    const cleanItems = items.slice(0, 4);
+    const total = cleanItems.reduce((sum, i) => sum + (Number(i?.pct) || 0), 0) || 100;
+    let offset = 0;
+
+    const svgChildren = [
+      createSvgEl("circle", {
+        cx: "43",
+        cy: "43",
+        r: String(r),
+        fill: "none",
+        stroke: "var(--border)",
+        "stroke-width": "12"
+      })
+    ];
+
+    const legendNodes = [];
+
+    cleanItems.forEach((item, idx) => {
+      const pct = Math.max(0, Math.min(100, Math.round(Number(item?.pct) || 0)));
+      const dash = (pct / total) * circumference;
+      const color = colors[idx % colors.length];
+
+      svgChildren.push(
+        createSvgEl("circle", {
+          cx: "43",
+          cy: "43",
+          r: String(r),
+          fill: "none",
+          stroke: color,
+          "stroke-width": "12",
+          "stroke-dasharray": `${dash.toFixed(2)} ${circumference.toFixed(2)}`,
+          "stroke-dashoffset": (-offset).toFixed(2)
+        })
+      );
+      offset += dash;
+
+      const dot = createEl("span", { className: "donut-dot" });
+      dot.style.background = color;
+
+      const labelText = String(item?.short || item?.label || "").slice(0, 40);
+      legendNodes.push(
+        createEl("div", { className: "donut-item" }, [
+          createEl("span", { className: "donut-label" }, [dot, labelText]),
+          createEl("span", { className: "donut-pct", textContent: `${pct}%` })
+        ])
+      );
+    });
+
+    const svg = createSvgEl(
+      "svg",
+      { class: "donut-svg", viewBox: "0 0 86 86", "aria-hidden": "true" },
+      svgChildren
+    );
+
+    el.replaceChildren(
+      createEl("div", { className: "donut-wrap" }, [
+        svg,
+        createEl("div", { className: "donut-legend" }, legendNodes)
+      ])
+    );
+  }
+
+  function renderFormats(formats) {
+    const grid = document.getElementById("formatsGrid");
+    if (!grid) return;
+    const safeList = Array.isArray(formats) ? formats : [];
+
+    const cards = safeList.map((f) => {
+      const titulo = String(f?.titulo || "").slice(0, 120);
+      const tag = typeof f?.tag === "string" && f.tag.trim() ? f.tag.trim().slice(0, 40) : "";
+      const descricao = String(f?.descricao || "").slice(0, 500);
+
+      return createEl("article", { className: "format-card" }, [
+        createEl("div", { className: "format-top" }, [
+          createEl("h3", { textContent: titulo }),
+          tag ? createEl("span", { className: "badge", textContent: tag }) : null
+        ]),
+        createEl("p", { textContent: descricao })
+      ]);
+    });
+
+    grid.replaceChildren(...cards);
+  }
+
+  function renderMetrics(data) {
+    const syncDot = document.getElementById("syncDot");
+    const syncText = document.getElementById("syncText");
+    const formattedDate = formatDateBR(data?.updatedAt);
+
+    if (formattedDate) {
+      syncDot?.classList.remove("is-pending");
+      if (syncText) syncText.textContent = `Métricas atualizadas em ${formattedDate}`;
+      const pdfChip = document.getElementById("pdfDateChip");
+      const pdfChipText = document.getElementById("pdfDateChipText");
+      if (pdfChipText) pdfChipText.textContent = `Atualizado em ${formattedDate}`;
+      if (pdfChip) pdfChip.style.display = "inline-flex";
+      const sub = document.getElementById("metricsSubtitle");
+      if (sub) {
+        sub.textContent = `Alcance referente aos últimos 28 dias • Atualizado em ${formattedDate}`;
+      }
+    } else {
+      syncDot?.classList.add("is-pending");
+      if (syncText) syncText.textContent = "Aguardando primeira sincronização das APIs";
+    }
+
+    if (typeof data?.profile?.miniBio === "string" && data.profile.miniBio.trim()) {
+      const bioEl = document.getElementById("heroBio");
+      if (bioEl) bioEl.textContent = data.profile.miniBio;
+    }
+    if (typeof data?.profile?.baseCity === "string" && data.profile.baseCity.trim()) {
+      const cityChip = document.getElementById("cityChip");
+      const cityText = document.getElementById("cityChipText");
+      if (cityText) cityText.textContent = `Base: ${data.profile.baseCity}`;
+      if (cityChip) cityChip.style.display = "inline-flex";
+    }
+    if (typeof data?.profile?.pricingMode === "string" && data.profile.pricingMode.trim()) {
+      const pricingEl = document.getElementById("pricingBadge");
+      if (pricingEl) pricingEl.textContent = data.profile.pricingMode;
+    }
+
+    const yt = data?.platforms?.youtube;
+    const ytSubs = document.getElementById("ytSubscribers");
+    const ytViews = document.getElementById("ytViews");
+    const ytVideos = document.getElementById("ytVideos");
+    if (ytSubs) ytSubs.textContent = formatNumberBR(yt?.subscribers);
+    if (ytViews) ytViews.textContent = formatMiniNumber(yt?.totalViews);
+    if (ytVideos) ytVideos.textContent = formatMiniNumber(yt?.videos);
+
+    const ig = data?.platforms?.instagram;
+    const igFollowers = document.getElementById("igFollowers");
+    const igPosts = document.getElementById("igPosts");
+    const igReach = document.getElementById("igReach");
+    if (igFollowers) igFollowers.textContent = formatNumberBR(ig?.followers);
+    if (igPosts) igPosts.textContent = formatMiniNumber(ig?.posts);
+    if (igReach) igReach.textContent = formatMiniNumber(ig?.monthlyReach);
+
+    const tt = data?.platforms?.tiktok;
+    const ttFollowers = document.getElementById("ttFollowers");
+    const ttLikes = document.getElementById("ttLikes");
+    const ttVideos = document.getElementById("ttVideos");
+    if (ttFollowers) ttFollowers.textContent = formatNumberBR(tt?.followers);
+    if (ttLikes) ttLikes.textContent = formatMiniNumber(tt?.totalLikes);
+    if (ttVideos) ttVideos.textContent = formatMiniNumber(tt?.videos);
+
+    const demo = data?.demographics;
+    renderBarChart("demoAgeChart", demo?.ageBreakdown, demo?.ageRange, false);
+    renderGenderDonut("demoGenderChart", demo?.genderBreakdown, demo?.genderSplit);
+    renderBarChart("demoCityChart", demo?.cityBreakdown, demo?.topLocations, true);
+
+    if (data?.rpgVideoDates && typeof data.rpgVideoDates === "object") {
+      rpgVideoDatesMap = data.rpgVideoDates;
+      if (typeof renderRpgFn === "function") renderRpgFn();
+    }
+
+    renderFeaturedVideos(
+      data?.ytVideoTitles || {},
+      data?.featuredVideosMeta || {},
+      data?.localThumbs || {}
+    );
+
+    renderFormats(data?.formats);
+
+    // Bloco de contato do PDF (sempre link clicável HTTPS validado)
+    const defaultPublicUrl = "https://diegoblond.github.io/MediaKitElBlond/";
+    const candidateUrl = isPlaceholder(BUILD_CONFIG.publicUrl)
+      ? defaultPublicUrl
+      : BUILD_CONFIG.publicUrl;
+    const basePublicUrl = sanitizeHttpsUrl(candidateUrl, ALLOWED_EXTERNAL_HOSTS) || defaultPublicUrl;
+    const contactHref = basePublicUrl.includes("#")
+      ? basePublicUrl
+      : `${basePublicUrl.replace(/\/$/, "")}/#sec-contato`;
+
+    const pdfLinkEl = document.getElementById("pdfPublicUrlLink");
+    if (pdfLinkEl) {
+      pdfLinkEl.href = contactHref;
+      pdfLinkEl.textContent = contactHref;
+    }
+
+    if (!isPlaceholder(BUILD_CONFIG.commercialEmailPdf)) {
+      const emailEl = document.getElementById("pdfEmailLine");
+      if (emailEl) {
+        emailEl.textContent = `E-mail comercial: ${BUILD_CONFIG.commercialEmailPdf}`;
+        emailEl.style.display = "block";
+      }
+    }
+  }
+
+  // Máscara suave de WhatsApp brasileiro mantendo compatibilidade com autofill (autocomplete="tel")
+  function formatBrPhone(raw) {
+    let digits = raw.replace(/\D/g, "");
+    if (digits.startsWith("55") && digits.length >= 12) {
+      digits = digits.slice(2);
+    }
+    digits = digits.slice(0, 11);
+    if (digits.length <= 2) return digits;
+    if (digits.length <= 6) return `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
+    if (digits.length <= 10) return `(${digits.slice(0, 2)}) ${digits.slice(2, 6)}-${digits.slice(6)}`;
+    return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
+  }
+
+  function buildLeadWhatsAppLink(rawPhone, name, brand) {
+    let digits = rawPhone.replace(/\D/g, "");
+    if (!digits) return "";
+    if (!digits.startsWith("55") && (digits.length === 10 || digits.length === 11)) {
+      digits = `55${digits}`;
+    }
+    const brandPart = brand ? ` da ${brand}` : "";
+    const greeting = encodeURIComponent(
+      `Olá ${name}! Recebi seu contato${brandPart} pelo Mídia Kit do ElBlond (@elblond_oficial). Vamos conversar?`
+    );
+    return `https://wa.me/${digits}?text=${greeting}`;
+  }
+
+  function initCommercialForm() {
+    const form = document.getElementById("commercialForm");
+    const nameInput = document.getElementById("leadName");
+    const brandInput = document.getElementById("leadBrand");
+    const phoneInput = document.getElementById("leadWhatsapp");
+    const emailInput = document.getElementById("leadEmail");
+    const msgInput = document.getElementById("leadMessage");
+    const msgCounter = document.getElementById("msgCharCounter");
+    const statusBox = document.getElementById("formStatus");
+    const submitBtn = document.getElementById("submitBtn");
+
+    if (!form || !nameInput || !brandInput || !phoneInput || !emailInput || !msgInput || !statusBox || !submitBtn) {
+      return;
+    }
+
+    const formReadyAt = Date.now();
+    let lastSuccessSubmitAt = 0;
+
+    const fieldMap = [
+      { input: nameInput, wrap: document.getElementById("fieldName") },
+      { input: phoneInput, wrap: document.getElementById("fieldWhatsapp") },
+      { input: emailInput, wrap: document.getElementById("fieldEmail") },
+      { input: msgInput, wrap: document.getElementById("fieldMessage") }
+    ];
+
+    function updateMsgCounter() {
+      if (!msgCounter) return;
+      const len = msgInput.value.length;
+      msgCounter.textContent = `${len} / 1000`;
+      msgCounter.classList.toggle("is-near", len >= 850);
+    }
+
+    function setFieldError(wrap, input, hasError) {
+      if (!wrap || !input) return;
+      wrap.classList.toggle("has-error", hasError);
+      input.setAttribute("aria-invalid", hasError ? "true" : "false");
+    }
+
+    function clearAllErrors() {
+      fieldMap.forEach(({ input, wrap }) => setFieldError(wrap, input, false));
+    }
+
+    fieldMap.forEach(({ input, wrap }) => {
+      input.addEventListener("input", () => {
+        if (input === phoneInput) {
+          phoneInput.value = formatBrPhone(phoneInput.value);
+        }
+        if (input === msgInput) {
+          updateMsgCounter();
+        }
+        if (wrap?.classList.contains("has-error")) {
+          setFieldError(wrap, input, false);
+        }
+      });
+    });
+
+    updateMsgCounter();
+
+    function showStatus(type, message) {
+      statusBox.className = `form-status is-visible is-${type}`;
+      statusBox.textContent = message;
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearAllErrors();
+
+      const nome = nameInput.value.trim();
+      const empresa = brandInput.value.trim();
+      const whatsapp = phoneInput.value.trim();
+      const email = emailInput.value.trim();
+      const formato = document.getElementById("leadFormat")?.value || "";
+      const mensagem = msgInput.value.trim();
+      const botcheck = Boolean(form.querySelector('input[name="botcheck"]')?.checked);
+
+      // Proteções antispam: honeypot + tempo mínimo humano + cooldown entre envios
+      if (botcheck) return;
+      if (Date.now() - formReadyAt < 1200) {
+        showStatus("warn", "Aguarde um instante e confirme o envio da proposta.");
+        return;
+      }
+      if (lastSuccessSubmitAt && Date.now() - lastSuccessSubmitAt < 30_000) {
+        showStatus("warn", "Sua proposta já foi enviada há poucos segundos. Aguarde um instante antes de enviar outra.");
+        return;
+      }
+
+      const digits = whatsapp.replace(/\D/g, "");
+      const emailValid = !email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+      const checks = [
+        { ok: Boolean(nome) && nome.length <= 120, wrap: document.getElementById("fieldName"), input: nameInput },
+        { ok: digits.length >= 10 && digits.length <= 11, wrap: document.getElementById("fieldWhatsapp"), input: phoneInput },
+        { ok: emailValid && email.length <= 180, wrap: document.getElementById("fieldEmail"), input: emailInput },
+        { ok: Boolean(mensagem) && mensagem.length <= 1000, wrap: document.getElementById("fieldMessage"), input: msgInput }
+      ];
+
+      let firstInvalid = null;
+      checks.forEach(({ ok, wrap, input }) => {
+        if (!ok) {
+          setFieldError(wrap, input, true);
+          if (!firstInvalid) firstInvalid = input;
+        }
+      });
+
+      if (firstInvalid) {
+        showStatus("error", "Revise os campos destacados em vermelho antes de enviar.");
+        firstInvalid.focus();
+        firstInvalid.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      const safeEmpresa = empresa.slice(0, 140);
+      const waLink = buildLeadWhatsAppLink(whatsapp, nome, safeEmpresa);
+      const senderLabel = safeEmpresa ? `${nome} (${safeEmpresa})` : nome;
+      const resumoAlerta = `${senderLabel} tentou contato pelo Mídia Kit — chamar no WhatsApp: ${waLink}`;
+
+      const rawEndpoint = BUILD_CONFIG.formEndpoint;
+      if (isPlaceholder(rawEndpoint)) {
+        showStatus(
+          "warn",
+          `Modo prévia local (Secret COMMERCIAL_FORM_ENDPOINT ainda não configurado). Notificação pronta que será enviada ao ElBlond: "${resumoAlerta}"`
+        );
+        return;
+      }
+
+      const safeEndpoint = sanitizeHttpsUrl(rawEndpoint, null);
+      if (!safeEndpoint) {
+        showStatus("error", "Configuração de envio indisponível no momento.");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Enviando...";
+
+      try {
+        const payload = {
+          botcheck: false,
+          subject: `[Mídia Kit ElBlond] Novo contato: ${senderLabel}`,
+          from_name: "Mídia Kit ElBlond",
+          nome,
+          empresa: safeEmpresa || "Não informada",
+          whatsapp_informado: whatsapp,
+          link_whatsapp_para_responder: waLink,
+          alerta_rapido: resumoAlerta,
+          email: email || "Não informado",
+          formato_parceria: formato,
+          mensagem
+        };
+
+        if (!isPlaceholder(BUILD_CONFIG.formAccessKey)) {
+          payload.access_key = BUILD_CONFIG.formAccessKey;
+        }
+
+        const res = await fetch(safeEndpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+
+        lastSuccessSubmitAt = Date.now();
+        form.reset();
+        clearAllErrors();
+        updateMsgCounter();
+        showStatus(
+          "success",
+          "Proposta enviada com sucesso! O ElBlond recebeu seu WhatsApp e retornará o contato em breve."
+        );
+      } catch {
+        showStatus("error", "Não foi possível enviar agora. Tente novamente em alguns instantes.");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Enviar proposta";
+      }
+    });
+
+    // Habilita o botão SOMENTE após o interceptador seguro de POST/fetch estar registrado
+    submitBtn.disabled = false;
+  }
+
+  async function bootstrap() {
+    initHeroAvatarFallback();
+    initControls();
+    renderPartners();
+    initRpgPortfolio();
+    renderFeaturedVideos();
+    initCommercialForm();
+
+    try {
+      const res = await fetch("data/metrics.json", { cache: "no-store" });
+      if (!res.ok) throw new Error("metrics.json indisponível");
+      const data = await res.json();
+      renderMetrics(data);
+    } catch {
+      renderMetrics({});
+    } finally {
+      document.body.setAttribute("data-hydrated", "true");
+    }
+  }
+
+  bootstrap();
+})();

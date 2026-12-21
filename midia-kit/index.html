@@ -3,12 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; frame-src https://www.youtube-nocookie.com https://www.instagram.com https://www.tiktok.com; form-action 'none';"
+  />
   <title>Mídia Kit Oficial — ElBlond (@elblond_oficial)</title>
   <meta name="description" content="Mídia Kit oficial do criador de conteúdo ElBlond (@elblond_oficial) — RPG, Cardgames, Séries, Eventos e Humor." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="assets/logo.png" type="image/png" />
   <style>
+    @font-face {
+      font-family: "Manrope";
+      font-style: normal;
+      font-weight: 400 800;
+      font-display: swap;
+      src: url("assets/fonts/manrope-latin-ext.woff2") format("woff2");
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+
+    @font-face {
+      font-family: "Manrope";
+      font-style: normal;
+      font-weight: 400 800;
+      font-display: swap;
+      src: url("assets/fonts/manrope-latin.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+
     :root {
       /* Paleta oficial da marca ElBlond */
       --brand-purple: #8C52FF;
@@ -181,9 +202,14 @@
       border: 1px solid transparent;
     }
 
-    .btn-primary:hover {
+    .btn-primary:hover:not(:disabled) {
       filter: brightness(1.08);
       transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
     }
 
     /* Hero / Capa */
@@ -1069,6 +1095,17 @@
         linear-gradient(135deg, var(--brand-purple), var(--brand-mint), var(--brand-green)) border-box;
     }
 
+    .noscript-banner {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border: 1px solid currentColor;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
     .form-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1167,6 +1204,12 @@
       max-width: 54ch;
     }
 
+    .privacy-link {
+      color: var(--purple-text);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
     .form-status {
       margin-top: 12px;
       padding: 12px 14px;
@@ -1218,6 +1261,10 @@
 
     .char-counter.is-near {
       color: var(--amber-text);
+    }
+
+    .honeypot-input {
+      display: none !important;
     }
 
     /* Rodapé oficial */
@@ -1413,9 +1460,9 @@
       <div class="avatar-wrap">
         <div class="avatar-inner" id="avatarSlot">
           <img
+            id="heroAvatarImg"
             src="assets/avatar.jpg"
             alt="ElBlond (@elblond_oficial)"
-            onerror="this.remove(); document.getElementById('avatarSlot').textContent='EB';"
           />
         </div>
       </div>
@@ -1647,26 +1694,32 @@ Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opin
           <span class="badge badge-green">Resposta rápida</span>
         </div>
 
-        <!-- Versão Web: Formulário Inteligente (não expõe WhatsApp do criador) -->
+        <!-- Versão Web: Formulário Inteligente (não expõe WhatsApp do criador, nunca envia via GET) -->
         <div class="no-print">
           <p class="section-sub">
             Preencha os dados abaixo para falar sobre publis, eventos, mesas patrocinadas ou parcerias. Seu WhatsApp permite que eu te chame diretamente para agilizar a conversa.
           </p>
 
-          <form id="commercialForm" novalidate>
+          <noscript>
+            <div class="noscript-banner" role="alert">
+              Para proteger seus dados e validar o envio da proposta sem expor informações na URL, ative o JavaScript no navegador antes de utilizar este formulário.
+            </div>
+          </noscript>
+
+          <form id="commercialForm" method="POST" action="#" novalidate>
             <!-- Honeypot anti-spam -->
-            <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none;" />
+            <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" class="honeypot-input" aria-hidden="true" />
 
             <div class="form-grid">
               <div class="field" id="fieldName">
                 <label for="leadName">Seu nome *</label>
-                <input id="leadName" name="nome" type="text" autocomplete="name" required placeholder="Como posso te chamar?" />
+                <input id="leadName" name="nome" type="text" maxlength="120" autocomplete="name" required placeholder="Como posso te chamar?" />
                 <span class="field-error" id="errName">Informe seu nome.</span>
               </div>
 
               <div class="field" id="fieldBrand">
                 <label for="leadBrand">Marca / Empresa (opcional)</label>
-                <input id="leadBrand" name="empresa" type="text" autocomplete="organization" placeholder="Nome da marca, loja ou agência" />
+                <input id="leadBrand" name="empresa" type="text" maxlength="140" autocomplete="organization" placeholder="Nome da marca, loja ou agência" />
               </div>
 
               <div class="field" id="fieldWhatsapp">
@@ -1686,7 +1739,7 @@ Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opin
 
               <div class="field" id="fieldEmail">
                 <label for="leadEmail">E-mail (opcional)</label>
-                <input id="leadEmail" name="email" type="email" autocomplete="email" placeholder="contato@suamarca.com.br" />
+                <input id="leadEmail" name="email" type="email" maxlength="180" autocomplete="email" placeholder="contato@suamarca.com.br" />
                 <span class="field-error" id="errEmail">Informe um endereço de e-mail válido ou deixe em branco.</span>
               </div>
 
@@ -1714,9 +1767,9 @@ Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opin
 
             <div class="form-footer">
               <p class="privacy-note">
-                Privacidade: seus dados são usados apenas para retornar este contato. Leia a <a href="privacidade.html" style="color:var(--purple-text);font-weight:700;text-decoration:underline;">Política de Privacidade</a>.
+                Privacidade: seus dados são usados apenas para retornar este contato. Leia a <a href="privacidade.html" class="privacy-link">Política de Privacidade</a>.
               </p>
-              <button type="submit" id="submitBtn" class="btn-primary">
+              <button type="submit" id="submitBtn" class="btn-primary" disabled>
                 Enviar proposta
               </button>
             </div>
@@ -1749,902 +1802,6 @@ Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opin
     </footer>
   </div>
 
-  <script>
-    // Configurações injetadas SOMENTE no build via GitHub Secrets (nunca gravadas no Git)
-    const BUILD_CONFIG = {
-      formEndpoint: "__COMMERCIAL_FORM_ENDPOINT__",
-      formAccessKey: "__COMMERCIAL_FORM_ACCESS_KEY__",
-      commercialEmailPdf: "__COMMERCIAL_EMAIL_PDF__",
-      publicUrl: "__MEDIAKIT_PUBLIC_URL__"
-    };
-
-    // Parceiros oficiais na ordem exata de docs/identidade_marca.md
-    const PARCEIROS = [
-      {
-        nome: "Rudwood",
-        iniciais: "RW",
-        logo: "assets/logos/rudwood.png",
-        siteUrl: "https://www.rudwood.com/",
-        instagramUrl: "https://www.instagram.com/rudwoods/",
-        instagramHandle: "@rudwoods",
-        cupom: "ElBlond10",
-        descricao: "Acessórios artesanais em madeira para RPG e jogos de mesa"
-      },
-      {
-        nome: "Mago dos Dados",
-        iniciais: "MD",
-        logo: "assets/logos/mago-dos-dados.png",
-        siteUrl: "https://www.magodosdadosrpg.com.br/",
-        instagramUrl: "https://www.instagram.com/mago_dos_dados/",
-        instagramHandle: "@mago_dos_dados",
-        cupom: "ElBlondMago",
-        descricao: "Dados e acessórios para RPG e colecionadores"
-      },
-      {
-        nome: "Sagalume",
-        iniciais: "SG",
-        logo: "assets/logos/sagalume.png",
-        siteUrl: "https://www.sagalume.com.br/",
-        instagramUrl: "https://www.instagram.com/sagalume/",
-        instagramHandle: "@sagalume",
-        cupom: "ElBlond10",
-        descricao: "Parceria criativa e universo geek"
-      },
-      {
-        nome: "King Cadeiras",
-        iniciais: "KC",
-        logo: "assets/logos/king-cadeiras.png",
-        siteUrl: "https://www.kingcadeirasoficial.com.br/",
-        instagramUrl: "https://www.instagram.com/kingcadeiras/",
-        instagramHandle: "@kingcadeiras",
-        cupom: "ElBlond5",
-        descricao: "Ergonomia e conforto para o seu setup"
-      }
-    ];
-
-    // Vídeos em destaque (lazy-load: iframe só carrega ao clicar no Play)
-    const FEATURED_VIDEOS = [
-      {
-        plataforma: "Instagram",
-        metaKey: "DhAoDnKtwTD",
-        titulo: "Destaque no Instagram #1",
-        url: "https://www.instagram.com/p/DhAoDnKtwTD/",
-        embedUrl: "https://www.instagram.com/p/DhAoDnKtwTD/embed/"
-      },
-      {
-        plataforma: "Instagram",
-        metaKey: "DgucCcoREaG",
-        titulo: "Destaque no Instagram #2",
-        url: "https://www.instagram.com/p/DgucCcoREaG/",
-        embedUrl: "https://www.instagram.com/p/DgucCcoREaG/embed/"
-      },
-      {
-        plataforma: "YouTube",
-        ytId: "VSvJsgxGXBc",
-        titulo: "Destaque no YouTube",
-        url: "https://youtu.be/VSvJsgxGXBc",
-        thumbUrl: "https://i.ytimg.com/vi/VSvJsgxGXBc/hqdefault.jpg",
-        embedUrl: "https://www.youtube-nocookie.com/embed/VSvJsgxGXBc?autoplay=1"
-      },
-      {
-        plataforma: "TikTok",
-        metaKey: "tiktok_featured",
-        titulo: "Destaque no TikTok",
-        url: "https://www.tiktok.com/@elblond_oficial/video/7707231585724321032",
-        embedUrl: "https://www.tiktok.com/embed/v2/7707231585724321032"
-      },
-      {
-        plataforma: "Instagram",
-        metaKey: "DaxQXtRpDcQ",
-        titulo: "Destaque no Instagram #3",
-        url: "https://www.instagram.com/p/DaxQXtRpDcQ/",
-        embedUrl: "https://www.instagram.com/p/DaxQXtRpDcQ/embed/"
-      }
-    ];
-
-    // Catálogo oficial das 19 mesas de RPG (sincronizado com link-na-bio/especificacao.md)
-    const MESAS_RPG = [
-      // --- Taverna Estúdio ---
-      {
-        titulo: "Vampiro: A Máscara",
-        sistema: "Vampiro: A Máscara 5e",
-        canal: "Taverna Estúdio",
-        tipo: "Campanha",
-        papel: "Narrador",
-        url: "https://www.youtube.com/watch?v=ZFNWLsJij4c&list=PLyY8RER9FF2QzIGa-3fp3a1KOE6089waR"
-      },
-      {
-        titulo: "Reflexos (1ª Temporada)",
-        sistema: "Monsterhearts 2e",
-        canal: "Taverna Estúdio",
-        tipo: "Campanha",
-        url: "https://www.youtube.com/watch?v=yPW6yH5Mr4Y&list=PLyY8RER9FF2RoXfl5dQsMHY3hJ3FC3SSF"
-      },
-      {
-        titulo: "Reflexos: BRKW! (2ª Temporada)",
-        sistema: "Monsterhearts 2e",
-        canal: "Taverna Estúdio",
-        tipo: "Campanha",
-        url: "https://www.youtube.com/watch?v=kyCnlkWil5k&list=PLyY8RER9FF2Q4pQ13KjYElxGAJZiCQEKc"
-      },
-      {
-        titulo: "Reflexos (Cortes)",
-        sistema: "Monsterhearts 2e",
-        canal: "Taverna Estúdio",
-        tipo: "Campanha",
-        url: "https://www.youtube.com/watch?v=VTZbbesMp0A&list=PLD0vLaVaK9AA"
-      },
-      {
-        titulo: "Glitter Hearts",
-        sistema: "Glitter Hearts",
-        canal: "Taverna Estúdio",
-        tipo: "Campanha",
-        url: "https://www.youtube.com/watch?v=DibdKSn5X4I&list=PLyY8RER9FF2Sf4etvorAP2J0LwusaKPdn"
-      },
-      {
-        titulo: "Caçada Noturna",
-        sistema: "Savage Worlds: Rippers",
-        canal: "Taverna Estúdio",
-        tipo: "Campanha",
-        url: "https://www.youtube.com/watch?v=DgBnkRo_vg4&list=PLyY8RER9FF2R9Kh8QiN-ivL1h1IxtDDsX"
-      },
-      {
-        titulo: "O Guarda-Chuva Amarelo",
-        sistema: "Kids on Bikes",
-        canal: "Taverna Estúdio",
-        tipo: "Campanha",
-        url: "https://www.youtube.com/watch?v=RxOWdt8dLi4&list=PLyY8RER9FF2RyOvM0_PDmJYKr3MFe5JSR"
-      },
-      {
-        titulo: "TPK — O Legado",
-        sistema: "O Legado",
-        canal: "Taverna Estúdio",
-        tipo: "Campanha",
-        url: "https://www.youtube.com/watch?v=_ovQtOOOxw4&list=PLyY8RER9FF2S1utg4zUshc9p08qPH6vHN"
-      },
-      // --- Pra Quem Gosta ---
-      {
-        titulo: "Pecadores",
-        sistema: "Wiseguys (Savage Worlds)",
-        canal: "Pra Quem Gosta",
-        tipo: "Campanha",
-        url: "https://www.youtube.com/watch?v=B-pqQ6WEWzs&list=PLnbFq63ncllBCjTT0npyZ5siSF4mptb-X"
-      },
-      {
-        titulo: "Canudos Overdrive",
-        sistema: "Sprawlrunners (Savage Worlds)",
-        canal: "Pra Quem Gosta",
-        tipo: "Campanha",
-        url: "https://www.youtube.com/watch?v=N9En3kJWm5k&list=PLnbFq63ncllATtBA9A-sBr2-ZYeX7AKZi"
-      },
-      {
-        titulo: "Mais do que Restos nos Esgotos",
-        sistema: "Deadlands Noir",
-        canal: "Pra Quem Gosta",
-        tipo: "Campanha",
-        url: "https://www.youtube.com/watch?v=6KbZKXXdIhw&list=PLnbFq63ncllA77Gyay9gt54CzbD1ZPZnB"
-      },
-      {
-        titulo: "Maldição do Trono Carmesim",
-        sistema: "Pathfinder para Savage Worlds",
-        canal: "Pra Quem Gosta",
-        tipo: "Campanha",
-        url: "https://www.youtube.com/watch?v=HoNuBkD4GxI&list=PLnbFq63ncllASti2wDGmamSRFL_uofqMl"
-      },
-      {
-        titulo: "O Canto do Canário",
-        sistema: "Wiseguys (Savage Worlds)",
-        canal: "Pra Quem Gosta",
-        tipo: "Campanha",
-        url: "https://www.youtube.com/watch?v=zoQM8bbTh2U&list=PLnbFq63ncllC2WNV1Y7B_qfUavTwxzMUk"
-      },
-      // --- New Order Editora ---
-      {
-        titulo: "Guerras Resplandecentes",
-        sistema: "Pathfinder 2e",
-        canal: "New Order Editora",
-        tipo: "Campanha",
-        url: "https://www.youtube.com/watch?v=vpRYFvggGfI&list=PLCWXgbdQ5W5yruku0irciSm2N7y-Z1m9s"
-      },
-      // --- Capirremoto ---
-      {
-        titulo: "Os Ovos de Ouro",
-        sistema: "Malditos Goblins",
-        canal: "Capirremoto",
-        tipo: "One-shot",
-        url: "https://www.youtube.com/watch?v=j-gR3wgX6UI"
-      },
-      {
-        titulo: "O Grande Roubo dos Brinquedos",
-        sistema: "Pathfinder 2e",
-        canal: "Capirremoto",
-        tipo: "One-shot",
-        url: "https://www.youtube.com/watch?v=kBBSd7xvlsM"
-      },
-      {
-        titulo: "O Mundu de Efi",
-        sistema: "D&D 5e",
-        canal: "Capirremoto",
-        tipo: "One-shot",
-        url: "https://www.youtube.com/watch?v=kKtZocw2NLE"
-      },
-      {
-        titulo: "O Inverno Está Chegando",
-        sistema: "Mar de Mortos",
-        canal: "Capirremoto",
-        tipo: "One-shot",
-        url: "https://www.youtube.com/watch?v=pufZyEub-ec"
-      },
-      // --- Mar de Contos ---
-      {
-        titulo: "Murmúrios Umbrais",
-        sistema: "Lobisomem: O Apocalipse",
-        canal: "Mar de Contos",
-        tipo: "Campanha",
-        url: "https://www.youtube.com/watch?v=7HYwu6K7nyg&list=PL9En6nT9h5e5sXfnIINESv8PJpBENH2nn"
-      }
-    ];
-
-    const isPdfMode = new URLSearchParams(window.location.search).get("pdf") === "1";
-
-    function isPlaceholder(val) {
-      return !val || val.startsWith("__") && val.endsWith("__");
-    }
-
-    function formatNumberBR(num) {
-      if (num === null || num === undefined || Number.isNaN(Number(num))) return "Em breve";
-      const n = Number(num);
-      if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1).replace(".", ",")}M`;
-      if (n >= 10_000) return `${(n / 1_000).toFixed(1).replace(".", ",")}K`;
-      return new Intl.NumberFormat("pt-BR").format(n);
-    }
-
-    function formatMiniNumber(num) {
-      if (num === null || num === undefined || Number.isNaN(Number(num))) return "—";
-      return formatNumberBR(num);
-    }
-
-    function formatDateBR(iso) {
-      if (!iso) return null;
-      const d = new Date(iso);
-      if (Number.isNaN(d.getTime())) return null;
-      return new Intl.DateTimeFormat("pt-BR", {
-        day: "2-digit",
-        month: "2-digit",
-        year: "numeric"
-      }).format(d);
-    }
-
-    function applyTheme(theme) {
-      const target = isPdfMode ? "light" : theme;
-      document.documentElement.setAttribute("data-theme", target);
-      if (isPdfMode) document.documentElement.classList.add("pdf-mode");
-      const btn = document.getElementById("themeToggle");
-      if (btn) btn.textContent = target === "dark" ? "Modo Claro" : "Modo Escuro";
-    }
-
-    function initControls() {
-      const savedTheme = localStorage.getItem("elblond_theme");
-      const prefersLight = window.matchMedia?.("(prefers-color-scheme: light)").matches;
-      applyTheme(savedTheme || (prefersLight ? "light" : "dark"));
-
-      document.getElementById("themeToggle")?.addEventListener("click", () => {
-        const current = document.documentElement.getAttribute("data-theme");
-        const next = current === "dark" ? "light" : "dark";
-        localStorage.setItem("elblond_theme", next);
-        applyTheme(next);
-      });
-
-      const savedMotion = localStorage.getItem("elblond_reduce_motion");
-      const prefersReduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-      const reduced = savedMotion ? savedMotion === "true" : prefersReduced;
-      document.documentElement.classList.toggle("reduce-motion", reduced);
-
-      const motionBtn = document.getElementById("motionToggle");
-      if (motionBtn) {
-        motionBtn.setAttribute("aria-pressed", String(reduced));
-        motionBtn.addEventListener("click", () => {
-          const next = !document.documentElement.classList.contains("reduce-motion");
-          document.documentElement.classList.toggle("reduce-motion", next);
-          localStorage.setItem("elblond_reduce_motion", String(next));
-          motionBtn.setAttribute("aria-pressed", String(next));
-        });
-      }
-    }
-
-    const COPY_ICON_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>`;
-    const CHECK_ICON_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
-
-    function renderPartners() {
-      const grid = document.getElementById("partnersGrid");
-      grid.innerHTML = PARCEIROS.map((p) => `
-        <article class="partner-card">
-          <a class="partner-logo" href="${p.siteUrl}" target="_blank" rel="noopener noreferrer" aria-label="Site ${p.nome}">
-            <img src="${p.logo}" alt="Logo ${p.nome}" onerror="this.parentElement.textContent='${p.iniciais}';" />
-          </a>
-          <div class="partner-info">
-            <h3><a href="${p.siteUrl}" target="_blank" rel="noopener noreferrer">${p.nome}</a></h3>
-            <p>${p.descricao}</p>
-            <div class="partner-actions">
-              <a class="partner-link" href="${p.instagramUrl}" target="_blank" rel="noopener noreferrer">${p.instagramHandle} ↗</a>
-              <a class="partner-link" href="${p.siteUrl}" target="_blank" rel="noopener noreferrer">Site ↗</a>
-              ${p.cupom ? `<button type="button" class="coupon-btn" data-coupon="${p.cupom}" title="Clique para copiar o cupom">${COPY_ICON_SVG}<span>CUPOM: ${p.cupom}</span></button>` : ""}
-            </div>
-          </div>
-        </article>
-      `).join("");
-
-      grid.addEventListener("click", async (e) => {
-        const btn = e.target.closest(".coupon-btn");
-        if (!btn) return;
-        const code = btn.dataset.coupon;
-        try {
-          await navigator.clipboard.writeText(code);
-          btn.innerHTML = `${CHECK_ICON_SVG}<span>Copiado: ${code}</span>`;
-          setTimeout(() => {
-            btn.innerHTML = `${COPY_ICON_SVG}<span>CUPOM: ${code}</span>`;
-          }, 1800);
-        } catch {
-          // fallback silencioso se clipboard não estiver disponível
-        }
-      });
-    }
-
-    function extractYoutubeId(url) {
-      try {
-        const u = new URL(url);
-        if (u.hostname.includes("youtu.be")) return u.pathname.slice(1);
-        return u.searchParams.get("v") || "";
-      } catch {
-        return "";
-      }
-    }
-
-    let rpgVideoDatesMap = {};
-    let renderRpgFn = null;
-
-    function initRpgPortfolio() {
-      const filtersEl = document.getElementById("rpgFilters");
-      const gridEl = document.getElementById("rpgGrid");
-      const moreWrap = document.getElementById("rpgMoreWrap");
-      const toggleBtn = document.getElementById("rpgToggleBtn");
-      const pdfListEl = document.getElementById("rpgPdfList");
-      const countBadge = document.getElementById("rpgCountBadge");
-      if (!filtersEl || !gridEl) return;
-
-      countBadge.textContent = `${MESAS_RPG.length} mesas`;
-
-      const channels = [...new Set(MESAS_RPG.map((m) => m.canal))];
-      const campaignsCount = MESAS_RPG.filter((m) => m.tipo === "Campanha").length;
-      const oneShotsCount = MESAS_RPG.filter((m) => m.tipo === "One-shot").length;
-
-      const formatFilters = [
-        { key: "ALL", label: `Todas (${MESAS_RPG.length})` },
-        { key: "CAMPANHA", label: `Campanhas (${campaignsCount})` },
-        { key: "ONESHOT", label: `One-shots (${oneShotsCount})` }
-      ];
-
-      const channelFilters = channels.map((ch) => ({
-        key: `CH:${ch}`,
-        label: `${ch} (${MESAS_RPG.filter((m) => m.canal === ch).length})`
-      }));
-
-      let activeFilter = "ALL";
-      let expandedAll = false;
-
-      function sortByDateDesc(list) {
-        return [...list].sort((a, b) => {
-          const da = rpgVideoDatesMap[extractYoutubeId(a.url)] || "";
-          const db = rpgVideoDatesMap[extractYoutubeId(b.url)] || "";
-          if (da && db) return db.localeCompare(da);
-          if (db) return 1;
-          if (da) return -1;
-          return 0;
-        });
-      }
-
-      function getFiltered() {
-        if (activeFilter === "ALL") return sortByDateDesc(MESAS_RPG);
-        if (activeFilter === "CAMPANHA") return sortByDateDesc(MESAS_RPG.filter((m) => m.tipo === "Campanha"));
-        if (activeFilter === "ONESHOT") return sortByDateDesc(MESAS_RPG.filter((m) => m.tipo === "One-shot"));
-        const ch = activeFilter.slice(3);
-        return sortByDateDesc(MESAS_RPG.filter((m) => m.canal === ch));
-      }
-
-      function renderButtons(list) {
-        return list.map((f) => `
-          <button
-            type="button"
-            class="rpg-filter-btn ${f.key === activeFilter ? "is-active" : ""}"
-            role="tab"
-            aria-selected="${f.key === activeFilter}"
-            data-filter="${f.key}"
-          >${f.label}</button>
-        `).join("");
-      }
-
-      function renderRpg() {
-        const filterIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>`;
-        filtersEl.innerHTML = `
-          <div class="rpg-filter-heading">${filterIcon}<span>Filtrar mesas por</span></div>
-          <div class="rpg-filter-group">
-            <span class="rpg-group-label">Formato:</span>
-            ${renderButtons(formatFilters)}
-          </div>
-          <div class="rpg-filter-group">
-            <span class="rpg-group-label">Canal:</span>
-            ${renderButtons(channelFilters)}
-          </div>
-        `;
-
-        const items = getFiltered();
-        const limit = activeFilter === "ALL" && !expandedAll ? 6 : items.length;
-        const visible = items.slice(0, limit);
-
-        gridEl.innerHTML = visible.map((m) => {
-          const tipoBadge = m.tipo === "One-shot"
-            ? `<span class="badge badge-mint">One-shot</span>`
-            : `<span class="badge">Playlist</span>`;
-          const papelBadge = m.papel
-            ? `<span class="badge badge-amber">${m.papel}</span>`
-            : "";
-          const rawDate = rpgVideoDatesMap[extractYoutubeId(m.url)];
-          const yearTag = rawDate ? ` • ${new Date(rawDate).getFullYear()}` : "";
-          return `
-            <a class="rpg-item" href="${m.url}" target="_blank" rel="noopener noreferrer">
-              <div class="rpg-item-main">
-                <div class="rpg-item-title">${m.titulo} ${papelBadge} ${tipoBadge}</div>
-                <div class="rpg-item-meta">${m.sistema} • ${m.canal}${yearTag}</div>
-              </div>
-              <span class="rpg-item-arrow" aria-hidden="true">↗</span>
-            </a>
-          `;
-        }).join("");
-
-        if (activeFilter === "ALL" && items.length > 6) {
-          moreWrap.style.display = "flex";
-          toggleBtn.textContent = expandedAll
-            ? "Mostrar menos mesas"
-            : `Ver todas as ${items.length} mesas`;
-        } else {
-          moreWrap.style.display = "none";
-        }
-
-        // Lista compacta clicável para versão PDF (ordenada por data mais recente)
-        if (pdfListEl) {
-          pdfListEl.innerHTML = sortByDateDesc(MESAS_RPG).map((m) => `
-            <div class="rpg-pdf-item">
-              <a href="${m.url}">${m.titulo}</a>${m.papel ? ` <strong>(${m.papel})</strong>` : ""}
-              <span>— ${m.sistema} • ${m.canal}</span>
-            </div>
-          `).join("");
-        }
-      }
-
-      renderRpgFn = renderRpg;
-
-      filtersEl.addEventListener("click", (e) => {
-        const btn = e.target.closest(".rpg-filter-btn");
-        if (!btn) return;
-        activeFilter = btn.dataset.filter;
-        expandedAll = false;
-        renderRpg();
-      });
-
-      toggleBtn?.addEventListener("click", () => {
-        expandedAll = !expandedAll;
-        renderRpg();
-      });
-
-      renderRpg();
-    }
-
-    function renderFeaturedVideos(ytTitles = {}, featuredMeta = {}) {
-      const rail = document.getElementById("videosRail");
-      const pdfList = document.getElementById("videosPdfList");
-      if (!rail) return;
-
-      rail.innerHTML = FEATURED_VIDEOS.map((v, idx) => {
-        const meta = v.metaKey ? featuredMeta?.[v.metaKey] : null;
-        const title = (v.ytId && ytTitles?.[v.ytId]) || meta?.title || v.titulo;
-        const thumb = meta?.thumbUrl || v.thumbUrl || "";
-        return `
-          <article class="video-card">
-            <div class="video-stage" data-video-idx="${idx}">
-              ${thumb ? `<img class="video-thumb" src="${thumb}" alt="${title}" loading="lazy" onerror="this.remove();" />` : ""}
-              <span class="video-platform-pill">${v.plataforma}</span>
-              <button type="button" class="video-play-btn" data-play-idx="${idx}" aria-label="Reproduzir ${title}">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg>
-              </button>
-            </div>
-            <div class="video-foot">
-              <div class="video-title">${title}</div>
-              <a class="video-ext-link" href="${v.url}" target="_blank" rel="noopener noreferrer">Abrir no ${v.plataforma} ↗</a>
-            </div>
-          </article>
-        `;
-      }).join("");
-
-      rail.onclick = (e) => {
-        const btn = e.target.closest(".video-play-btn");
-        if (!btn) return;
-        const idx = Number(btn.dataset.playIdx);
-        const v = FEATURED_VIDEOS[idx];
-        const stage = rail.querySelector(`.video-stage[data-video-idx="${idx}"]`);
-        if (!v || !stage) return;
-        stage.innerHTML = `<iframe src="${v.embedUrl}" title="${v.titulo}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
-      };
-
-      if (pdfList) {
-        pdfList.innerHTML = FEATURED_VIDEOS.map((v) => {
-          const meta = v.metaKey ? featuredMeta?.[v.metaKey] : null;
-          const title = (v.ytId && ytTitles?.[v.ytId]) || meta?.title || v.titulo;
-          return `
-            <div class="rpg-pdf-item">
-              <a href="${v.url}">${title}</a>
-              <span>— ${v.plataforma}</span>
-            </div>
-          `;
-        }).join("");
-      }
-    }
-
-    function renderBarChart(containerId, items, fallbackText, isCity = false) {
-      const el = document.getElementById(containerId);
-      if (!el) return;
-      if (!Array.isArray(items) || items.length === 0) {
-        el.innerHTML = `<div class="metric-mini-val">${fallbackText || "Em breve"}</div>`;
-        return;
-      }
-      const maxPct = Math.max(...items.map((i) => Number(i.pct) || 0), 1);
-      el.innerHTML = `
-        <div class="bar-chart">
-          ${items.map((item) => {
-            const pct = Math.max(0, Math.min(100, Number(item.pct) || 0));
-            const width = Math.max(8, Math.round((pct / maxPct) * 100));
-            return `
-              <div class="bar-row ${isCity ? "is-city" : ""}">
-                <span class="bar-lbl" title="${item.label}">${item.label}</span>
-                <div class="bar-track"><div class="bar-fill ${isCity ? "is-city" : ""}" style="width:${width}%;"></div></div>
-                <span class="bar-pct">${pct}%</span>
-              </div>
-            `;
-          }).join("")}
-        </div>
-      `;
-    }
-
-    function renderGenderDonut(containerId, items, fallbackText) {
-      const el = document.getElementById(containerId);
-      if (!el) return;
-      if (!Array.isArray(items) || items.length === 0) {
-        el.innerHTML = `<div class="metric-mini-val">${fallbackText || "Em breve"}</div>`;
-        return;
-      }
-      const colors = ["#8C52FF", "#6DBFB0", "#7ED956", "#E5A93C"];
-      const r = 32;
-      const circumference = 2 * Math.PI * r;
-      const total = items.reduce((sum, i) => sum + (Number(i.pct) || 0), 0) || 100;
-      let offset = 0;
-
-      const circles = items.map((item, idx) => {
-        const pct = Number(item.pct) || 0;
-        const dash = (pct / total) * circumference;
-        const seg = `<circle cx="43" cy="43" r="${r}" fill="none" stroke="${colors[idx % colors.length]}" stroke-width="12" stroke-dasharray="${dash.toFixed(2)} ${circumference.toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" />`;
-        offset += dash;
-        return seg;
-      }).join("");
-
-      const legend = items.map((item, idx) => `
-        <div class="donut-item">
-          <span class="donut-label">
-            <span class="donut-dot" style="background:${colors[idx % colors.length]};"></span>
-            ${item.short || item.label}
-          </span>
-          <span class="donut-pct">${item.pct}%</span>
-        </div>
-      `).join("");
-
-      el.innerHTML = `
-        <div class="donut-wrap">
-          <svg class="donut-svg" viewBox="0 0 86 86" aria-hidden="true">
-            <circle cx="43" cy="43" r="${r}" fill="none" stroke="var(--border)" stroke-width="12" />
-            ${circles}
-          </svg>
-          <div class="donut-legend">${legend}</div>
-        </div>
-      `;
-    }
-
-    function renderMetrics(data) {
-      const syncDot = document.getElementById("syncDot");
-      const syncText = document.getElementById("syncText");
-      const formattedDate = formatDateBR(data?.updatedAt);
-
-      if (formattedDate) {
-        syncDot.classList.remove("is-pending");
-        syncText.textContent = `Métricas atualizadas em ${formattedDate}`;
-        const pdfChip = document.getElementById("pdfDateChip");
-        document.getElementById("pdfDateChipText").textContent = `Atualizado em ${formattedDate}`;
-        pdfChip.style.display = "inline-flex";
-        document.getElementById("metricsSubtitle").textContent =
-          `Alcance referente aos últimos 28 dias • Atualizado em ${formattedDate}`;
-      } else {
-        syncDot.classList.add("is-pending");
-        syncText.textContent = "Aguardando primeira sincronização das APIs";
-      }
-
-      if (data?.profile?.miniBio) {
-        document.getElementById("heroBio").textContent = data.profile.miniBio;
-      }
-      if (data?.profile?.baseCity) {
-        const cityChip = document.getElementById("cityChip");
-        document.getElementById("cityChipText").textContent = `Base: ${data.profile.baseCity}`;
-        cityChip.style.display = "inline-flex";
-      }
-      if (data?.profile?.pricingMode) {
-        document.getElementById("pricingBadge").textContent = data.profile.pricingMode;
-      }
-
-      const yt = data?.platforms?.youtube;
-      document.getElementById("ytSubscribers").textContent = formatNumberBR(yt?.subscribers);
-      document.getElementById("ytViews").textContent = formatMiniNumber(yt?.totalViews);
-      document.getElementById("ytVideos").textContent = formatMiniNumber(yt?.videos);
-
-      const ig = data?.platforms?.instagram;
-      document.getElementById("igFollowers").textContent = formatNumberBR(ig?.followers);
-      document.getElementById("igPosts").textContent = formatMiniNumber(ig?.posts);
-      document.getElementById("igReach").textContent = formatMiniNumber(ig?.monthlyReach);
-
-      const tt = data?.platforms?.tiktok;
-      document.getElementById("ttFollowers").textContent = formatNumberBR(tt?.followers);
-      document.getElementById("ttLikes").textContent = formatMiniNumber(tt?.totalLikes);
-      document.getElementById("ttVideos").textContent = formatMiniNumber(tt?.videos);
-
-      const demo = data?.demographics;
-      renderBarChart("demoAgeChart", demo?.ageBreakdown, demo?.ageRange, false);
-      renderGenderDonut("demoGenderChart", demo?.genderBreakdown, demo?.genderSplit);
-      renderBarChart("demoCityChart", demo?.cityBreakdown, demo?.topLocations, true);
-
-      if (data?.rpgVideoDates && typeof data.rpgVideoDates === "object") {
-        rpgVideoDatesMap = data.rpgVideoDates;
-        if (typeof renderRpgFn === "function") renderRpgFn();
-      }
-      renderFeaturedVideos(data?.ytVideoTitles || {}, data?.featuredVideosMeta || {});
-
-      const formats = Array.isArray(data?.formats) ? data.formats : [];
-      document.getElementById("formatsGrid").innerHTML = formats.map((f) => `
-        <article class="format-card">
-          <div class="format-top">
-            <h3>${f.titulo}</h3>
-            ${f.tag ? `<span class="badge">${f.tag}</span>` : ""}
-          </div>
-          <p>${f.descricao}</p>
-        </article>
-      `).join("");
-
-      // Bloco de contato do PDF (sempre link clicável real)
-      const defaultPublicUrl = "https://diegoblond.github.io/MediaKitElBlond/";
-      const basePublicUrl = isPlaceholder(BUILD_CONFIG.publicUrl)
-        ? defaultPublicUrl
-        : BUILD_CONFIG.publicUrl;
-      const contactHref = basePublicUrl.includes("#")
-        ? basePublicUrl
-        : `${basePublicUrl.replace(/\/$/, "")}/#sec-contato`;
-      const pdfLinkEl = document.getElementById("pdfPublicUrlLink");
-      if (pdfLinkEl) {
-        pdfLinkEl.href = contactHref;
-        pdfLinkEl.textContent = contactHref;
-      }
-
-      if (!isPlaceholder(BUILD_CONFIG.commercialEmailPdf)) {
-        const emailEl = document.getElementById("pdfEmailLine");
-        emailEl.textContent = `E-mail comercial: ${BUILD_CONFIG.commercialEmailPdf}`;
-        emailEl.style.display = "block";
-      }
-    }
-
-    // Máscara suave de WhatsApp brasileiro mantendo compatibilidade com autofill (autocomplete="tel")
-    function formatBrPhone(raw) {
-      let digits = raw.replace(/\D/g, "");
-      if (digits.startsWith("55") && digits.length >= 12) {
-        digits = digits.slice(2);
-      }
-      digits = digits.slice(0, 11);
-      if (digits.length <= 2) return digits;
-      if (digits.length <= 6) return `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
-      if (digits.length <= 10) return `(${digits.slice(0, 2)}) ${digits.slice(2, 6)}-${digits.slice(6)}`;
-      return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
-    }
-
-    function buildLeadWhatsAppLink(rawPhone, name, brand) {
-      let digits = rawPhone.replace(/\D/g, "");
-      if (!digits) return "";
-      if (!digits.startsWith("55") && (digits.length === 10 || digits.length === 11)) {
-        digits = `55${digits}`;
-      }
-      const brandPart = brand ? ` da ${brand}` : "";
-      const greeting = encodeURIComponent(
-        `Olá ${name}! Recebi seu contato${brandPart} pelo Mídia Kit do ElBlond (@elblond_oficial). Vamos conversar?`
-      );
-      return `https://wa.me/${digits}?text=${greeting}`;
-    }
-
-    function initCommercialForm() {
-      const form = document.getElementById("commercialForm");
-      const nameInput = document.getElementById("leadName");
-      const brandInput = document.getElementById("leadBrand");
-      const phoneInput = document.getElementById("leadWhatsapp");
-      const emailInput = document.getElementById("leadEmail");
-      const msgInput = document.getElementById("leadMessage");
-      const msgCounter = document.getElementById("msgCharCounter");
-      const statusBox = document.getElementById("formStatus");
-      const submitBtn = document.getElementById("submitBtn");
-
-      const fieldMap = [
-        { input: nameInput, wrap: document.getElementById("fieldName") },
-        { input: phoneInput, wrap: document.getElementById("fieldWhatsapp") },
-        { input: emailInput, wrap: document.getElementById("fieldEmail") },
-        { input: msgInput, wrap: document.getElementById("fieldMessage") }
-      ];
-
-      function updateMsgCounter() {
-        if (!msgCounter || !msgInput) return;
-        const len = msgInput.value.length;
-        msgCounter.textContent = `${len} / 1000`;
-        msgCounter.classList.toggle("is-near", len >= 850);
-      }
-
-      function setFieldError(wrap, input, hasError) {
-        if (!wrap || !input) return;
-        wrap.classList.toggle("has-error", hasError);
-        input.setAttribute("aria-invalid", hasError ? "true" : "false");
-      }
-
-      function clearAllErrors() {
-        fieldMap.forEach(({ input, wrap }) => setFieldError(wrap, input, false));
-      }
-
-      fieldMap.forEach(({ input, wrap }) => {
-        input?.addEventListener("input", () => {
-          if (input === phoneInput) {
-            phoneInput.value = formatBrPhone(phoneInput.value);
-          }
-          if (input === msgInput) {
-            updateMsgCounter();
-          }
-          if (wrap?.classList.contains("has-error")) {
-            setFieldError(wrap, input, false);
-          }
-        });
-      });
-
-      updateMsgCounter();
-
-      function showStatus(type, message) {
-        statusBox.className = `form-status is-visible is-${type}`;
-        statusBox.textContent = message;
-      }
-
-      form?.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        clearAllErrors();
-
-        const nome = nameInput.value.trim();
-        const empresa = brandInput.value.trim();
-        const whatsapp = phoneInput.value.trim();
-        const email = emailInput.value.trim();
-        const formato = document.getElementById("leadFormat").value;
-        const mensagem = msgInput.value.trim();
-        const botcheck = form.querySelector('input[name="botcheck"]')?.checked;
-
-        if (botcheck) return;
-
-        const digits = whatsapp.replace(/\D/g, "");
-        const emailValid = !email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-
-        const checks = [
-          { ok: Boolean(nome), wrap: document.getElementById("fieldName"), input: nameInput },
-          { ok: digits.length >= 10 && digits.length <= 11, wrap: document.getElementById("fieldWhatsapp"), input: phoneInput },
-          { ok: emailValid, wrap: document.getElementById("fieldEmail"), input: emailInput },
-          { ok: Boolean(mensagem) && mensagem.length <= 1000, wrap: document.getElementById("fieldMessage"), input: msgInput }
-        ];
-
-        let firstInvalid = null;
-        checks.forEach(({ ok, wrap, input }) => {
-          if (!ok) {
-            setFieldError(wrap, input, true);
-            if (!firstInvalid) firstInvalid = input;
-          }
-        });
-
-        if (firstInvalid) {
-          showStatus("error", "Revise os campos destacados em vermelho antes de enviar.");
-          firstInvalid.focus();
-          firstInvalid.scrollIntoView({ behavior: "smooth", block: "center" });
-          return;
-        }
-
-        const waLink = buildLeadWhatsAppLink(whatsapp, nome, empresa);
-        const senderLabel = empresa ? `${nome} (${empresa})` : nome;
-        const resumoAlerta = `${senderLabel} tentou contato pelo Mídia Kit — chamar no WhatsApp: ${waLink}`;
-
-        const endpoint = BUILD_CONFIG.formEndpoint;
-        if (isPlaceholder(endpoint)) {
-          showStatus(
-            "warn",
-            `Modo prévia local (Secret COMMERCIAL_FORM_ENDPOINT ainda não configurado). Notificação pronta que será enviada ao ElBlond: "${resumoAlerta}"`
-          );
-          return;
-        }
-
-        submitBtn.disabled = true;
-        submitBtn.textContent = "Enviando...";
-
-        try {
-          const payload = {
-            subject: `[Mídia Kit ElBlond] Novo contato: ${senderLabel}`,
-            from_name: "Mídia Kit ElBlond",
-            nome,
-            empresa: empresa || "Não informada",
-            whatsapp_informado: whatsapp,
-            link_whatsapp_para_responder: waLink,
-            alerta_rapido: resumoAlerta,
-            email: email || "Não informado",
-            formato_parceria: formato,
-            mensagem
-          };
-
-          if (!isPlaceholder(BUILD_CONFIG.formAccessKey)) {
-            payload.access_key = BUILD_CONFIG.formAccessKey;
-          }
-
-          const res = await fetch(endpoint, {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Accept: "application/json"
-            },
-            body: JSON.stringify(payload)
-          });
-
-          if (!res.ok) {
-            throw new Error(`HTTP ${res.status}`);
-          }
-
-          form.reset();
-          clearAllErrors();
-          updateMsgCounter();
-          showStatus("success", "Proposta enviada com sucesso! O ElBlond recebeu seu WhatsApp e retornará o contato em breve.");
-        } catch {
-          showStatus("error", "Não foi possível enviar agora. Tente novamente em alguns instantes.");
-        } finally {
-          submitBtn.disabled = false;
-          submitBtn.textContent = "Enviar proposta";
-        }
-      });
-    }
-
-    async function bootstrap() {
-      initControls();
-      renderPartners();
-      initRpgPortfolio();
-      renderFeaturedVideos();
-      initCommercialForm();
-
-      try {
-        const res = await fetch("data/metrics.json", { cache: "no-store" });
-        if (!res.ok) throw new Error("metrics.json indisponível");
-        const data = await res.json();
-        renderMetrics(data);
-      } catch {
-        renderMetrics({});
-      } finally {
-        document.body.setAttribute("data-hydrated", "true");
-      }
-    }
-
-    bootstrap();
-  </script>
+  <script src="app.js" defer></script>
 </body>
 </html>

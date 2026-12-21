@@ -71,10 +71,40 @@ function pickBestArray(apiArr, previousArr, manualArr) {
   return [];
 }
 
+const ALLOWED_THUMB_SUFFIXES = [
+  ".ytimg.com",
+  ".cdninstagram.com",
+  ".fbcdn.net",
+  ".tiktokcdn.com",
+  ".tiktokcdn-us.com",
+  ".tiktokcdn-eu.com",
+  ".ibyteimg.com",
+  ".ibytedtos.com",
+  ".musical.ly"
+];
+
+function sanitizeThumbUrl(rawUrl) {
+  if (typeof rawUrl !== "string" || !rawUrl.trim()) return null;
+  try {
+    const u = new URL(rawUrl.trim());
+    if (u.protocol !== "https:") return null;
+    const host = u.hostname.toLowerCase();
+    const ok = ALLOWED_THUMB_SUFFIXES.some(
+      (suffix) => host === suffix.slice(1) || host.endsWith(suffix)
+    );
+    return ok ? u.toString() : null;
+  } catch {
+    return null;
+  }
+}
+
 function writeGithubOutput(name, value) {
   const outputPath = process.env.GITHUB_OUTPUT;
   if (!outputPath || !value) return;
-  fs.appendFileSync(outputPath, `${name}=${value}\n`, "utf8");
+  if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(String(name))) return;
+  const cleanValue = String(value).replace(/[\r\n]/g, "").trim();
+  if (!cleanValue) return;
+  fs.appendFileSync(outputPath, `${name}=${cleanValue}\n`, "utf8");
 }
 
 async function fetchJsonWithTimeout(url, options = {}, timeoutMs = 15000) {
@@ -624,11 +654,12 @@ async function updateFeaturedVideosMeta(prevMeta) {
           const permalink = String(item?.permalink || "");
           for (const code of [...wanted]) {
             if (permalink.includes(`/${code}/`)) {
-              const thumbUrl = item.thumbnail_url || item.media_url || null;
+              const thumbUrl = sanitizeThumbUrl(item.thumbnail_url || item.media_url);
+              const prevThumb = sanitizeThumbUrl(result[code]?.thumbUrl);
               const title = cleanVideoCaption(item.caption, "Destaque no Instagram");
               result[code] = {
                 title,
-                thumbUrl: thumbUrl || result[code]?.thumbUrl || null
+                thumbUrl: thumbUrl || prevThumb || null
               };
               wanted.delete(code);
             }
@@ -647,9 +678,11 @@ async function updateFeaturedVideosMeta(prevMeta) {
     const oembedUrl = `https://www.tiktok.com/oembed?url=${encodeURIComponent(FEATURED_TIKTOK_URL)}`;
     const data = await fetchJsonWithTimeout(oembedUrl);
     if (data?.thumbnail_url || data?.title) {
+      const safeThumb = sanitizeThumbUrl(data.thumbnail_url);
+      const prevThumb = sanitizeThumbUrl(result["tiktok_featured"]?.thumbUrl);
       result["tiktok_featured"] = {
         title: cleanVideoCaption(data.title, "Destaque no TikTok"),
-        thumbUrl: data.thumbnail_url || result["tiktok_featured"]?.thumbUrl || null
+        thumbUrl: safeThumb || prevThumb || null
       };
       console.log("[TikTok] Capa/título do vídeo em destaque atualizados via oEmbed.");
     }
