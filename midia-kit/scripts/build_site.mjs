@@ -99,6 +99,7 @@ async function downloadThumbToDist(key, rawUrl, thumbsDir) {
       }
     });
     if (!res.ok) return null;
+    if (!res.url || !sanitizeThumbUrl(res.url)) return null;
 
     const rawCt = (res.headers.get("content-type") || "").toLowerCase().split(";")[0].trim();
     const ext = SAFE_IMAGE_EXT[rawCt];

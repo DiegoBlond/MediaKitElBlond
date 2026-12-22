@@ -1,0 +1,10 @@
+{
+  "name": "elblond-mediakit-scripts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Dependencia fixada (Playwright) para geracao reproduzivel de midiakit.pdf no CI",
+  "dependencies": {
+    "playwright": "1.66.1"
+  }
+}

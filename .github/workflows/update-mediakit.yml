@@ -36,12 +36,12 @@ jobs:
       contents: write
     steps:
       - name: Checkout do repositório
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
-      - name: Configurar Node.js 22
-        uses: actions/setup-node@v4
+      - name: Configurar Node.js 24
+        uses: actions/setup-node@v5
         with:
-          node-version: "22"
+          node-version: "24"
 
       - name: Atualizar métricas via APIs oficiais (YouTube + Instagram + TikTok + fallback manual)
         id: update_metrics
@@ -92,9 +92,10 @@ jobs:
           MEDIAKIT_PUBLIC_URL: ${{ secrets.MEDIAKIT_PUBLIC_URL }}
         run: node midia-kit/scripts/build_site.mjs
 
-      - name: Instalar Playwright (Chromium) para gerar midiakit.pdf em tema claro
+      - name: Instalar Playwright fixado via lockfile para gerar midiakit.pdf em tema claro
+        working-directory: midia-kit/scripts
         run: |
-          npm install --no-save playwright
+          npm ci --no-audit --no-fund
           npx playwright install chromium
 
       - name: Gerar midiakit.pdf e sincronizar com link-na-bio/midiakit.pdf
@@ -113,7 +114,7 @@ jobs:
           fi
 
       - name: Preparar artefato para GitHub Pages
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: midia-kit/dist
 
@@ -129,4 +130,4 @@ jobs:
     steps:
       - name: Publicar no GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

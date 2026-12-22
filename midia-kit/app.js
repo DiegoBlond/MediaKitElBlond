@@ -1010,18 +1010,27 @@
 
     if (formattedDate) {
       syncDot?.classList.remove("is-pending");
-      if (syncText) syncText.textContent = `Métricas atualizadas em ${formattedDate}`;
+      if (syncText) syncText.textContent = `Última verificação em ${formattedDate}`;
       const pdfChip = document.getElementById("pdfDateChip");
       const pdfChipText = document.getElementById("pdfDateChipText");
-      if (pdfChipText) pdfChipText.textContent = `Atualizado em ${formattedDate}`;
+      if (pdfChipText) pdfChipText.textContent = `Verificado em ${formattedDate}`;
       if (pdfChip) pdfChip.style.display = "inline-flex";
       const sub = document.getElementById("metricsSubtitle");
       if (sub) {
-        sub.textContent = `Alcance referente aos últimos 28 dias • Atualizado em ${formattedDate}`;
+        sub.textContent = "Alcance referente aos últimos 28 dias • Datas de referência individuais por plataforma";
       }
     } else {
       syncDot?.classList.add("is-pending");
       if (syncText) syncText.textContent = "Aguardando primeira sincronização das APIs";
+    }
+
+    function formatPlatformRef(plat, primaryValue) {
+      const refDate = formatDateBR(plat?.lastSuccessAt);
+      if (refDate) return `Ref.: ${refDate}`;
+      if (primaryValue !== null && primaryValue !== undefined && !Number.isNaN(Number(primaryValue))) {
+        return "Ref.: manual";
+      }
+      return "";
     }
 
     if (typeof data?.profile?.miniBio === "string" && data.profile.miniBio.trim()) {
@@ -1043,27 +1052,39 @@
     const ytSubs = document.getElementById("ytSubscribers");
     const ytViews = document.getElementById("ytViews");
     const ytVideos = document.getElementById("ytVideos");
+    const ytRef = document.getElementById("ytUpdatedRef");
     if (ytSubs) ytSubs.textContent = formatNumberBR(yt?.subscribers);
     if (ytViews) ytViews.textContent = formatMiniNumber(yt?.totalViews);
     if (ytVideos) ytVideos.textContent = formatMiniNumber(yt?.videos);
+    if (ytRef) ytRef.textContent = formatPlatformRef(yt, yt?.subscribers);
 
     const ig = data?.platforms?.instagram;
     const igFollowers = document.getElementById("igFollowers");
     const igPosts = document.getElementById("igPosts");
     const igReach = document.getElementById("igReach");
+    const igRef = document.getElementById("igUpdatedRef");
     if (igFollowers) igFollowers.textContent = formatNumberBR(ig?.followers);
     if (igPosts) igPosts.textContent = formatMiniNumber(ig?.posts);
     if (igReach) igReach.textContent = formatMiniNumber(ig?.monthlyReach);
+    if (igRef) igRef.textContent = formatPlatformRef(ig, ig?.followers);
 
     const tt = data?.platforms?.tiktok;
     const ttFollowers = document.getElementById("ttFollowers");
     const ttLikes = document.getElementById("ttLikes");
     const ttVideos = document.getElementById("ttVideos");
+    const ttRef = document.getElementById("ttUpdatedRef");
     if (ttFollowers) ttFollowers.textContent = formatNumberBR(tt?.followers);
     if (ttLikes) ttLikes.textContent = formatMiniNumber(tt?.totalLikes);
     if (ttVideos) ttVideos.textContent = formatMiniNumber(tt?.videos);
+    if (ttRef) ttRef.textContent = formatPlatformRef(tt, tt?.followers);
 
     const demo = data?.demographics;
+    const demoDate = formatDateBR(demo?.referenceDate);
+    const demoNoteText = demoDate ? `Instagram • ${demoDate}` : "Base Instagram";
+    for (const noteId of ["demoAgeNote", "demoGenderNote", "demoCityNote"]) {
+      const noteEl = document.getElementById(noteId);
+      if (noteEl) noteEl.textContent = demoNoteText;
+    }
     renderBarChart("demoAgeChart", demo?.ageBreakdown, demo?.ageRange, false);
     renderGenderDonut("demoGenderChart", demo?.genderBreakdown, demo?.genderSplit);
     renderBarChart("demoCityChart", demo?.cityBreakdown, demo?.topLocations, true);
@@ -1132,6 +1153,9 @@
     return `https://wa.me/${digits}?text=${greeting}`;
   }
 
+  // Sitekey oficial gratuita do Web3Forms para validação server-side via hCaptcha
+  const WEB3FORMS_HCAPTCHA_SITEKEY = "50b2fe65-b00b-4b9e-ad62-3ba471098be2";
+
   function initCommercialForm() {
     const form = document.getElementById("commercialForm");
     const nameInput = document.getElementById("leadName");
@@ -1139,23 +1163,122 @@
     const phoneInput = document.getElementById("leadWhatsapp");
     const emailInput = document.getElementById("leadEmail");
     const msgInput = document.getElementById("leadMessage");
+    const consentInput = document.getElementById("leadIntlConsent");
+    const captchaContainer = document.getElementById("hcaptchaContainer");
+    const captchaHint = document.getElementById("captchaHint");
+    const fieldCaptchaWrap = document.getElementById("fieldCaptcha");
+    const fieldConsentWrap = document.getElementById("fieldConsent");
     const msgCounter = document.getElementById("msgCharCounter");
     const statusBox = document.getElementById("formStatus");
     const submitBtn = document.getElementById("submitBtn");
 
-    if (!form || !nameInput || !brandInput || !phoneInput || !emailInput || !msgInput || !statusBox || !submitBtn) {
+    if (
+      !form ||
+      !nameInput ||
+      !brandInput ||
+      !phoneInput ||
+      !emailInput ||
+      !msgInput ||
+      !consentInput ||
+      !statusBox ||
+      !submitBtn
+    ) {
       return;
     }
 
     const formReadyAt = Date.now();
     let lastSuccessSubmitAt = 0;
+    let hcaptchaWidgetId = null;
+    let hcaptchaLoadPromise = null;
 
     const fieldMap = [
       { input: nameInput, wrap: document.getElementById("fieldName") },
       { input: phoneInput, wrap: document.getElementById("fieldWhatsapp") },
       { input: emailInput, wrap: document.getElementById("fieldEmail") },
-      { input: msgInput, wrap: document.getElementById("fieldMessage") }
+      { input: msgInput, wrap: document.getElementById("fieldMessage") },
+      { input: consentInput, wrap: fieldConsentWrap }
     ];
+
+    function setFieldError(wrap, input, hasError) {
+      if (!wrap) return;
+      wrap.classList.toggle("has-error", hasError);
+      if (input && typeof input.setAttribute === "function") {
+        input.setAttribute("aria-invalid", hasError ? "true" : "false");
+      }
+    }
+
+    function clearAllErrors() {
+      fieldMap.forEach(({ input, wrap }) => setFieldError(wrap, input, false));
+      setFieldError(fieldCaptchaWrap, captchaContainer, false);
+    }
+
+    function ensureHcaptchaLoaded() {
+      if (isPdfMode || !captchaContainer) return Promise.resolve(false);
+      if (hcaptchaWidgetId !== null) return Promise.resolve(true);
+      if (hcaptchaLoadPromise) return hcaptchaLoadPromise;
+
+      hcaptchaLoadPromise = new Promise((resolve) => {
+        const mountWidget = () => {
+          const started = Date.now();
+          const poll = () => {
+            if (window.hcaptcha && typeof window.hcaptcha.render === "function") {
+              try {
+                const activeTheme =
+                  document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+                hcaptchaWidgetId = window.hcaptcha.render(captchaContainer, {
+                  sitekey: WEB3FORMS_HCAPTCHA_SITEKEY,
+                  theme: activeTheme,
+                  callback: () => {
+                    setFieldError(fieldCaptchaWrap, captchaContainer, false);
+                  }
+                });
+                if (captchaHint) {
+                  captchaHint.textContent = "Marque a verificação antispam acima para liberar o envio.";
+                }
+                resolve(true);
+              } catch {
+                hcaptchaLoadPromise = null;
+                resolve(false);
+              }
+              return;
+            }
+            if (Date.now() - started > 5000) {
+              hcaptchaLoadPromise = null;
+              resolve(false);
+              return;
+            }
+            setTimeout(poll, 60);
+          };
+          poll();
+        };
+
+        if (window.hcaptcha && typeof window.hcaptcha.render === "function") {
+          mountWidget();
+          return;
+        }
+
+        const script = document.createElement("script");
+        script.src = "https://js.hcaptcha.com/1/api.js?render=explicit&recaptchacompat=off&hl=pt";
+        script.async = true;
+        script.defer = true;
+        script.addEventListener("load", mountWidget, { once: true });
+        script.addEventListener(
+          "error",
+          () => {
+            hcaptchaLoadPromise = null;
+            resolve(false);
+          },
+          { once: true }
+        );
+        document.head.appendChild(script);
+      });
+
+      return hcaptchaLoadPromise;
+    }
+
+    // Carrega o hCaptcha sob demanda somente quando o visitante interage com o formulário
+    form.addEventListener("focusin", () => void ensureHcaptchaLoaded(), { once: true });
+    form.addEventListener("pointerdown", () => void ensureHcaptchaLoaded(), { once: true });
 
     function updateMsgCounter() {
       if (!msgCounter) return;
@@ -1164,18 +1287,9 @@
       msgCounter.classList.toggle("is-near", len >= 850);
     }
 
-    function setFieldError(wrap, input, hasError) {
-      if (!wrap || !input) return;
-      wrap.classList.toggle("has-error", hasError);
-      input.setAttribute("aria-invalid", hasError ? "true" : "false");
-    }
-
-    function clearAllErrors() {
-      fieldMap.forEach(({ input, wrap }) => setFieldError(wrap, input, false));
-    }
-
     fieldMap.forEach(({ input, wrap }) => {
-      input.addEventListener("input", () => {
+      const evtName = input === consentInput ? "change" : "input";
+      input.addEventListener(evtName, () => {
         if (input === phoneInput) {
           phoneInput.value = formatBrPhone(phoneInput.value);
         }
@@ -1205,6 +1319,7 @@
       const email = emailInput.value.trim();
       const formato = document.getElementById("leadFormat")?.value || "";
       const mensagem = msgInput.value.trim();
+      const consentOk = Boolean(consentInput.checked);
       const botcheck = Boolean(form.querySelector('input[name="botcheck"]')?.checked);
 
       // Proteções antispam: honeypot + tempo mínimo humano + cooldown entre envios
@@ -1225,7 +1340,8 @@
         { ok: Boolean(nome) && nome.length <= 120, wrap: document.getElementById("fieldName"), input: nameInput },
         { ok: digits.length >= 10 && digits.length <= 11, wrap: document.getElementById("fieldWhatsapp"), input: phoneInput },
         { ok: emailValid && email.length <= 180, wrap: document.getElementById("fieldEmail"), input: emailInput },
-        { ok: Boolean(mensagem) && mensagem.length <= 1000, wrap: document.getElementById("fieldMessage"), input: msgInput }
+        { ok: Boolean(mensagem) && mensagem.length <= 1000, wrap: document.getElementById("fieldMessage"), input: msgInput },
+        { ok: consentOk, wrap: fieldConsentWrap, input: consentInput }
       ];
 
       let firstInvalid = null;
@@ -1263,12 +1379,30 @@
         return;
       }
 
+      const captchaReady = await ensureHcaptchaLoaded();
+      if (!captchaReady || hcaptchaWidgetId === null || !window.hcaptcha) {
+        setFieldError(fieldCaptchaWrap, captchaContainer, true);
+        showStatus(
+          "error",
+          "Não foi possível carregar a verificação antispam (hCaptcha). Verifique bloqueadores de conteúdo no navegador e tente novamente."
+        );
+        return;
+      }
+
+      const captchaToken = String(window.hcaptcha.getResponse(hcaptchaWidgetId) || "").trim();
+      if (!captchaToken) {
+        setFieldError(fieldCaptchaWrap, captchaContainer, true);
+        showStatus("error", "Conclua a verificação antispam (hCaptcha) antes de enviar.");
+        captchaContainer?.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
       submitBtn.disabled = true;
       submitBtn.textContent = "Enviando...";
 
       try {
         const payload = {
-          botcheck: false,
+          "h-captcha-response": captchaToken,
           subject: `[Mídia Kit ElBlond] Novo contato: ${senderLabel}`,
           from_name: "Mídia Kit ElBlond",
           nome,
@@ -1278,7 +1412,9 @@
           alerta_rapido: resumoAlerta,
           email: email || "Não informado",
           formato_parceria: formato,
-          mensagem
+          mensagem,
+          consentimento_lgpd_transferencia_internacional:
+            "Autorizado especificamente pelo titular no envio (LGPD art. 33, VIII)"
         };
 
         if (!isPlaceholder(BUILD_CONFIG.formAccessKey)) {
@@ -1300,6 +1436,9 @@
 
         lastSuccessSubmitAt = Date.now();
         form.reset();
+        if (window.hcaptcha && hcaptchaWidgetId !== null) {
+          window.hcaptcha.reset(hcaptchaWidgetId);
+        }
         clearAllErrors();
         updateMsgCounter();
         showStatus(
@@ -1307,7 +1446,14 @@
           "Proposta enviada com sucesso! O ElBlond recebeu seu WhatsApp e retornará o contato em breve."
         );
       } catch {
-        showStatus("error", "Não foi possível enviar agora. Tente novamente em alguns instantes.");
+        if (window.hcaptcha && hcaptchaWidgetId !== null) {
+          try {
+            window.hcaptcha.reset(hcaptchaWidgetId);
+          } catch {
+            // Ignora erro de reset do widget
+          }
+        }
+        showStatus("error", "Não foi possível enviar agora. Confirme o hCaptcha e tente novamente em alguns instantes.");
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = "Enviar proposta";
