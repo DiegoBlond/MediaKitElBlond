@@ -536,9 +536,9 @@ async function updateTikTok(prev, manual) {
       console.log("[TikTok] Novo refresh_token emitido pela API; enviado para atualização do Secret.");
     }
 
-    // 2) Consulta estatísticas públicas do perfil (escopo: user.info.stats)
+    // 2) Consulta estatísticas públicas do perfil (escopos: user.info.basic + user.info.stats)
     const infoUrl = new URL("https://open.tiktokapis.com/v2/user/info/");
-    infoUrl.searchParams.set("fields", "follower_count,likes_count,video_count");
+    infoUrl.searchParams.set("fields", "open_id,follower_count,likes_count,video_count");
 
     const userData = await fetchJsonWithTimeout(infoUrl.toString(), {
       method: "GET",
