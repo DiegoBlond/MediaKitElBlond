@@ -1155,6 +1155,8 @@
 
   // Sitekey oficial gratuita do Web3Forms para validação server-side via hCaptcha
   const WEB3FORMS_HCAPTCHA_SITEKEY = "50b2fe65-b00b-4b9e-ad62-3ba471098be2";
+  const CONSENT_TEXT_VERSION = "2026-12-22-v1";
+  const PRIVACY_POLICY_VERSION = "2026-12-22";
 
   function initCommercialForm() {
     const form = document.getElementById("commercialForm");
@@ -1276,9 +1278,15 @@
       return hcaptchaLoadPromise;
     }
 
-    // Carrega o hCaptcha sob demanda somente quando o visitante interage com o formulário
-    form.addEventListener("focusin", () => void ensureHcaptchaLoaded(), { once: true });
-    form.addEventListener("pointerdown", () => void ensureHcaptchaLoaded(), { once: true });
+    // Carrega o hCaptcha SOMENTE após o visitante marcar o consentimento específico (LGPD art. 33, VIII)
+    consentInput.addEventListener("change", () => {
+      if (consentInput.checked) {
+        if (captchaHint && hcaptchaWidgetId === null) {
+          captchaHint.textContent = "Carregando verificação antispam (hCaptcha)...";
+        }
+        void ensureHcaptchaLoaded();
+      }
+    });
 
     function updateMsgCounter() {
       if (!msgCounter) return;
@@ -1401,6 +1409,7 @@
       submitBtn.textContent = "Enviando...";
 
       try {
+        const submittedAtUtc = new Date().toISOString();
         const payload = {
           "h-captcha-response": captchaToken,
           subject: `[Mídia Kit ElBlond] Novo contato: ${senderLabel}`,
@@ -1413,8 +1422,11 @@
           email: email || "Não informado",
           formato_parceria: formato,
           mensagem,
-          consentimento_lgpd_transferencia_internacional:
-            "Autorizado especificamente pelo titular no envio (LGPD art. 33, VIII)"
+          consentimento_transferencia_internacional:
+            "Autorizado especificamente pelo titular no envio (LGPD art. 33, VIII)",
+          consentimento_versao_texto: CONSENT_TEXT_VERSION,
+          politica_privacidade_versao: PRIVACY_POLICY_VERSION,
+          submissao_horario_utc: submittedAtUtc
         };
 
         if (!isPlaceholder(BUILD_CONFIG.formAccessKey)) {

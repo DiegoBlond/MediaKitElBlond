@@ -83,6 +83,32 @@ function sanitizeThumbUrl(rawUrl) {
   }
 }
 
+const MIN_THUMB_BYTES = 200;
+const MAX_THUMB_BYTES = 5 * 1024 * 1024;
+
+async function readStreamWithLimit(bodyStream, maxBytes, onAbort) {
+  if (!bodyStream || typeof bodyStream.getReader !== "function") return null;
+  const reader = bodyStream.getReader();
+  const chunks = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        onAbort();
+        await reader.cancel().catch(() => {});
+        return null;
+      }
+      chunks.push(Buffer.from(value));
+    }
+    return Buffer.concat(chunks, total);
+  } finally {
+    reader.releaseLock();
+  }
+}
+
 async function downloadThumbToDist(key, rawUrl, thumbsDir) {
   if (!/^[A-Za-z0-9_-]{1,48}$/.test(key)) return null;
   const safeUrl = sanitizeThumbUrl(rawUrl);
@@ -101,12 +127,21 @@ async function downloadThumbToDist(key, rawUrl, thumbsDir) {
     if (!res.ok) return null;
     if (!res.url || !sanitizeThumbUrl(res.url)) return null;
 
+    const declaredLength = Number(res.headers.get("content-length") || 0);
+    if (Number.isFinite(declaredLength) && declaredLength > MAX_THUMB_BYTES) {
+      controller.abort();
+      return null;
+    }
+
     const rawCt = (res.headers.get("content-type") || "").toLowerCase().split(";")[0].trim();
     const ext = SAFE_IMAGE_EXT[rawCt];
-    if (!ext) return null;
+    if (!ext) {
+      controller.abort();
+      return null;
+    }
 
-    const buf = Buffer.from(await res.arrayBuffer());
-    if (buf.length < 200 || buf.length > 5 * 1024 * 1024) return null;
+    const buf = await readStreamWithLimit(res.body, MAX_THUMB_BYTES, () => controller.abort());
+    if (!buf || buf.length < MIN_THUMB_BYTES || buf.length > MAX_THUMB_BYTES) return null;
 
     const fileName = `${key}${ext}`;
     fs.mkdirSync(thumbsDir, { recursive: true });

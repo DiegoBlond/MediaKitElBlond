@@ -92,6 +92,7 @@
     h1 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; margin-bottom: 6px; }
     .updated { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 22px; }
     h2 { font-size: 1.05rem; font-weight: 800; margin: 22px 0 8px; }
+    h3 { font-size: 0.96rem; font-weight: 800; margin: 16px 0 6px; color: var(--text); }
     p, li { font-size: 0.94rem; color: var(--text-muted); }
     p + p { margin-top: 10px; }
     ul { padding-left: 20px; margin-top: 6px; display: grid; gap: 6px; }
@@ -114,77 +115,95 @@
     <main class="card">
       <span class="eyebrow">Privacidade</span>
       <h1>Política de Privacidade</h1>
-      <p class="updated">Última atualização: 21 de dezembro de 2026</p>
+      <p class="updated">Última atualização: 22 de dezembro de 2026 (versão 2026-12-22)</p>
 
       <p>
         Este site é o Mídia Kit oficial do criador de conteúdo <strong>ElBlond (@elblond_oficial)</strong>,
         que atua como controlador dos dados pessoais voluntariamente enviados para propostas comerciais e parcerias criativas.
-        Coletamos apenas o mínimo necessário, com transparência integral sobre os operadores técnicos envolvidos.
+        Tratamos apenas o mínimo necessário, com transparência sobre cada serviço envolvido, nos termos da Lei Geral de Proteção de Dados (Lei nº 13.709/2018 — LGPD).
       </p>
 
-      <h2>1. Cookies, armazenamento local e recursos sob demanda</h2>
+      <h2>1. Cookies, armazenamento local e recursos estáticos</h2>
       <p>
         Este site <strong>não utiliza ferramentas de analytics, pixels publicitários nem cookies de rastreamento comercial</strong>.
-        No carregamento inicial da página, utilizamos apenas o armazenamento local do seu navegador (<code>localStorage</code>) para lembrar sua preferência visual de
+        No carregamento da página, utilizamos apenas o armazenamento local do seu navegador (<code>localStorage</code>) para lembrar sua preferência visual de
         <em>Modo Claro/Escuro</em> e <em>Reduzir animações</em>.
       </p>
       <p>
         A fonte tipográfica (<code>Manrope</code>), os logotipos e as miniaturas dos vídeos em destaque são servidos diretamente a partir da própria hospedagem estática do site.
-        Conexões com serviços de terceiros ocorrem <strong>apenas sob demanda</strong>, quando você interage voluntariamente com:
-        (a) o botão de reprodução de um vídeo incorporado; ou (b) os campos do formulário de contato comercial, momento em que o desafio antispam <strong>hCaptcha</strong> é carregado para proteger o envio contra robôs.
+        Nenhuma conexão com redes sociais ou com o serviço antispam do formulário é iniciada automaticamente durante a simples leitura da página:
+        os players de vídeo só carregam se você clicar em reproduzir, e o widget antispam <strong>hCaptcha</strong> só é carregado após você marcar explicitamente a autorização de transferência internacional no formulário.
       </p>
 
-      <h2>2. Infraestrutura de hospedagem estática (GitHub Pages)</h2>
+      <h2>2. Hospedagem estática (GitHub Pages)</h2>
       <p>
-        A página é hospedada estaticamente no serviço <strong>GitHub Pages</strong> (operado por <strong>GitHub, Inc.</strong>, com servidores e CDN distribuídos globalmente, incluindo nos Estados Unidos).
-        Como padrão da internet, os servidores de entrega estática processam dados técnicos da requisição HTTPS (endereço IP, data/hora, cabeçalhos do navegador e URL solicitada) exclusivamente para entrega segura do conteúdo, disponibilidade e mitigação de ataques (legítimo interesse de segurança — art. 7º, IX da Lei nº 13.709/2018 — LGPD).
+        A página é servida de forma estática pelo <strong>GitHub Pages</strong> (operado por <strong>GitHub, Inc.</strong>).
+        Como padrão técnico da internet, os servidores de entrega estática processam diretamente dados básicos da requisição HTTPS do navegador do visitante (como endereço IP, data e horário, cabeçalhos técnicos e URL solicitada) exclusivamente para transmitir os arquivos com segurança, manter a disponibilidade e mitigar abusos ou ataques (legítimo interesse de segurança — art. 7º, IX da LGPD).
+        Nos termos do art. 6º da Resolução CD/ANPD nº 19/2024, a simples conexão técnica direta do navegador do visitante com a infraestrutura de entrega da página distingue-se das operações de transferência internacional realizadas a partir do envio do formulário comercial descritas nas seções 3 e 4 abaixo.
       </p>
 
-      <h2>3. Formulário comercial, operadores técnicos, antispam e retenção</h2>
+      <h2>3. Formulário de contato comercial e dados técnicos dos operadores</h2>
       <p>
-        Quando você preenche e envia o formulário de <strong>Contato Comercial &amp; Propostas</strong>, são tratados os campos informados
-        (nome, marca/empresa opcional, WhatsApp, e-mail opcional, tipo de parceria, resumo da proposta e o registro de consentimento específico) com a finalidade exclusiva de analisar e responder à sua solicitação de parceria, collab, orçamento ou evento (art. 7º, V da LGPD).
-      </p>
-      <ul>
-        <li><strong>Sem comercialização de dados:</strong> o <strong>ElBlond</strong> utiliza os dados estritamente para retornar o seu contato e <strong>jamais vende, aluga ou compartilha essas informações para marketing de terceiros</strong>.</li>
-        <li><strong>Operadora de formulário (Web3Forms):</strong> o recebimento e o encaminhamento técnico das submissões são realizados pela plataforma <strong>Web3Forms</strong>, operada por <strong>Web3Creative</strong> (sediada em <strong>Kerala, Índia</strong>), que utiliza infraestrutura em nuvem e rede distribuída em provedores como <strong>Amazon Web Services (AWS)</strong>, <strong>Cloudflare</strong> e <strong>Hetzner</strong>, entregando a notificação na caixa de e-mail comercial do ElBlond.</li>
-        <li><strong>Verificação antispam (hCaptcha, CleanTalk e Akismet):</strong> ao iniciar o preenchimento do formulário, o site carrega sob demanda o widget <strong>hCaptcha</strong> (operado por <strong>Intuition Machines, Inc.</strong>, Estados Unidos), que pode utilizar cookies/armazenamento estritamente técnicos e sinais do navegador para distinguir humanos de automações abusivas. No servidor do Web3Forms, os envios também passam por filtros antispam automatizados que podem envolver os suboperadores <strong>CleanTalk</strong> e <strong>Akismet</strong> (analisando endereço IP, endereço de e-mail informado e conteúdo técnico do envio exclusivamente para prevenção de spam e abuso).</li>
-        <li><strong>Prazos reais de retenção no Web3Forms e no e-mail:</strong> embora a configuração padrão geral do Web3Forms retenha submissões por 1.095 dias, <strong>este formulário está configurado com retenção reduzida de 7 (sete) dias</strong> no painel do operador para envios válidos (e até <strong>30 dias</strong> para mensagens retidas automaticamente como spam). Após o vencimento desse prazo, a exclusão definitiva nos sistemas do Web3Forms é processada automaticamente em alguns dias. A expiração do registro no painel do Web3Forms não apaga automaticamente a cópia já entregue na caixa de e-mail comercial do ElBlond, onde a mensagem é mantida apenas durante a tratativa comercial e descartada após o encerramento.</li>
-      </ul>
-
-      <h2>4. Transferência internacional de dados e mecanismo legal (LGPD)</h2>
-      <p>
-        Como os serviços técnicos envolvidos na entrega da página, verificação antispam, roteamento do formulário e correio eletrônico operam fora do território brasileiro — abrangendo a <strong>Índia</strong> (sede da operadora Web3Creative/Web3Forms) e centros de dados nos <strong>Estados Unidos e Europa</strong> (AWS, Cloudflare, Hetzner, GitHub Pages, hCaptcha e provedor de e-mail) —, o envio do formulário implica transferência internacional dos dados pessoais informados na proposta.
+        Quando você opta por utilizar o formulário de <strong>Contato Comercial &amp; Propostas</strong>, são enviados os campos preenchidos voluntariamente
+        (nome, marca/empresa opcional, WhatsApp, e-mail opcional, tipo de parceria e resumo da proposta), além do registro técnico da autorização concedida (versão do texto, versão desta política e data/horário UTC do envio).
       </p>
       <p>
-        Considerando que o adendo público de proteção de dados (DPA) do Web3Forms adota cláusulas-padrão europeias (EU SCCs) e não o clausulado-padrão brasileiro instituído pela Resolução CD/ANPD nº 19/2024, a transferência internacional realizada no envio do formulário fundamenta-se diretamente nas hipóteses legais autônomas previstas no <strong>art. 33 da Lei nº 13.709/2018 (LGPD)</strong>:
-      </p>
-      <ul>
-        <li><strong>Consentimento específico e em destaque do titular (art. 33, inciso VIII da LGPD):</strong> colhido mediante caixa de seleção própria, destacada e desmarcada por padrão antes do botão de envio, com informação prévia sobre o caráter internacional da operação, os operadores externos e o prazo de retenção reduzida de 7 dias no roteador de formulários, distinguindo claramente essa autorização de qualquer outra finalidade; e, cumulativamente,</li>
-        <li><strong>Procedimentos preliminares a pedido do titular (art. 33, inciso IX, c/c art. 7º, inciso V da LGPD):</strong> quando estritamente necessário para viabilizar o recebimento e a resposta à proposta comercial ou criativa iniciada voluntariamente pelo próprio interessado.</li>
-      </ul>
-      <p>
-        Em complemento, são aplicadas medidas técnicas de proteção como criptografia em trânsito (HTTPS/TLS), minimização dos dados solicitados e configuração do menor prazo de retenção disponível no operador (7 dias). Caso você prefira <strong>não</strong> enviar dados por meio do formulário internacional, pode iniciar contato comercial por mensagem direta nos perfis oficiais verificados <code>@elblond_oficial</code> listados no topo do <a href="index.html">Mídia Kit</a>.
+        Por parte do <strong>ElBlond</strong>, o tratamento desses dados tem como finalidade exclusiva identificar a solicitação e retornar o contato sobre parceria, collab, orçamento ou evento (procedimentos preliminares relacionados a contrato ou parceria a pedido do titular — art. 7º, V da LGPD), <strong>sem venda, aluguel ou compartilhamento para marketing de terceiros</strong>.
       </p>
 
-      <h2>5. Atualização de métricas das redes sociais</h2>
+      <h3>Dados técnicos processados pelo formulário (Web3Forms e hCaptcha)</h3>
       <p>
-        As estatísticas de audiência exibidas no Mídia Kit são sincronizadas periodicamente por integrações oficiais em modo
+        O encaminhamento técnico das mensagens é operado pela plataforma <strong>Web3Forms</strong> (mantida por <strong>Web3Creative</strong>, sediada em Kerala, Índia, com infraestrutura de nuvem distribuída no exterior).
+        Além das informações preenchidas voluntariamente pelo visitante, a plataforma Web3Forms poderá registrar dados técnicos associados ao envio, como endereço IP, informações do navegador, data e horário da submissão e endereço da página de origem.
+        Esses dados são utilizados pelo fornecedor para processamento, encaminhamento das mensagens, segurança e prevenção de abusos (incluindo verificações antispam no servidor).
+        Para informações adicionais sobre práticas de tratamento, infraestrutura, armazenamento e prestadores de serviços envolvidos, consulte a
+        <a href="https://web3forms.com/privacy" target="_blank" rel="noopener noreferrer">Política de Privacidade da Web3Forms</a>.
+      </p>
+      <p>
+        Para bloquear envios automatizados por robôs, somente após você marcar a autorização específica no formulário é carregado o desafio <strong>hCaptcha</strong> (operado por <strong>Intuition Machines, Inc.</strong>, Estados Unidos), que poderá processar sinais técnicos do navegador e cookies estritamente necessários de segurança para validar o token antispam antes da submissão.
+      </p>
+
+      <h2>4. Transferência internacional de dados do formulário (Art. 33, VIII da LGPD)</h2>
+      <p>
+        Como os operadores utilizados na verificação antispam (<strong>hCaptcha</strong> — Estados Unidos), no roteamento técnico do formulário (<strong>Web3Forms / Web3Creative</strong> — Índia e infraestrutura em nuvem nos Estados Unidos e Europa) e na entrega por correio eletrônico processam dados fora do território brasileiro, a utilização do formulário comercial envolve transferência internacional dos dados enviados.
+      </p>
+      <p>
+        A transferência internacional dos dados submetidos pelo formulário fundamenta-se especificamente no <strong>consentimento específico e em destaque fornecido pelo titular</strong>, nos termos do <strong>art. 33, inciso VIII da Lei nº 13.709/2018 (LGPD)</strong>, colhido por meio de caixa de seleção própria, desmarcada por padrão e destacada antes do carregamento do hCaptcha e do envio da proposta, informando previamente o caráter internacional da operação, os operadores envolvidos, a finalidade exclusiva de retorno comercial e o prazo de retenção reduzida configurado na plataforma.
+      </p>
+      <p>
+        <strong>Alternativa sem uso do formulário:</strong> o envio pelo formulário é inteiramente opcional. Caso prefira não realizar essa transferência pelo formulário, você pode iniciar contato comercial diretamente por mensagem privada (DM) no perfil oficial <a href="https://www.instagram.com/elblond_oficial/" target="_blank" rel="noopener noreferrer">Instagram @elblond_oficial</a>, hipótese em que a mensagem será tratada diretamente dentro da plataforma da Meta, conforme a respectiva política de privacidade daquela rede social.
+      </p>
+
+      <h2>5. Armazenamento e exclusão das propostas</h2>
+      <p>
+        As mensagens recebidas por e-mail são utilizadas para identificação da solicitação e início do atendimento pelo WhatsApp.
+        Após o início do contato pelo WhatsApp, a respectiva mensagem é excluída da caixa de e-mail (incluindo a lixeira, quando aplicável), independentemente de a proposta resultar em uma parceria, contratação ou recusa.
+      </p>
+      <p>
+        As informações compartilhadas durante o atendimento pelo WhatsApp — ambiente que possui suas próprias condições de operação e armazenamento sob responsabilidade da plataforma WhatsApp/Meta — são mantidas pelo controlador somente enquanto necessárias à tratativa.
+        Após seu encerramento, os dados e mensagens que não sejam mais necessários são excluídos, nos termos dos arts. 15 e 16 da LGPD, ressalvadas eventuais hipóteses de conservação previstas na legislação.
+      </p>
+      <p>
+        Os registros mantidos pelo fornecedor do formulário (<strong>Web3Forms</strong>) seguem o prazo de retenção reduzida configurado na plataforma:
+        <strong>7 (sete) dias</strong> para submissões válidas e <strong>até 30 (trinta) dias</strong> para registros retidos automaticamente como spam, podendo o processamento efetivo da exclusão automática nos sistemas e backups técnicos do fornecedor levar alguns dias adicionais após o vencimento.
+        A exclusão da mensagem na caixa de e-mail do controlador não elimina automaticamente o registro temporário mantido pelo Web3Forms durante esses 7 dias, assim como a expiração no Web3Forms não apaga mensagens já encaminhadas ao e-mail.
+      </p>
+
+      <h2>6. Atualização de métricas, vídeos sob demanda e links externos</h2>
+      <p>
+        As estatísticas de audiência exibidas neste site são atualizadas periodicamente por integrações oficiais em modo
         <strong>somente leitura</strong> com as próprias contas de <code>@elblond_oficial</code> (YouTube, Instagram e TikTok),
-        exibindo a data de referência individual de cada plataforma e consultando apenas métricas agregadas e metadados públicos do próprio criador, sem coletar dados de visitantes do site.
+        exibindo a data de referência individual de cada plataforma e consultando apenas métricas agregadas e metadados públicos dos próprios conteúdos, sem coletar dados pessoais de visitantes.
       </p>
-
-      <h2>6. Vídeos incorporados sob demanda e links externos</h2>
       <p>
         Na seção de <strong>Vídeos em Destaque</strong>, os players incorporados (YouTube via <code>youtube-nocookie.com</code>, Instagram e TikTok)
-        <strong>só estabelecem conexão com as respectivas plataformas quando você clica explicitamente para reproduzir</strong>.
-        Ao iniciar a reprodução ou ao abrir links externos (redes sociais, mesas de RPG ou lojas parceiras), aplicam-se os termos e políticas de privacidade de cada plataforma terceira.
+        só são carregados quando você clica explicitamente para reproduzir. Ao reproduzir um vídeo incorporado ou clicar em links externos (redes sociais, mesas de RPG ou lojas parceiras), você interage diretamente com esses serviços terceiros, aplicando-se as políticas de privacidade de cada plataforma.
       </p>
 
       <h2>7. Direitos do titular e revogação do consentimento (Art. 18 da LGPD)</h2>
       <p>
-        Nos termos do art. 18 da LGPD, você pode solicitar a qualquer momento: confirmação da existência de tratamento, acesso aos dados, correção de dados incompletos ou desatualizados, informações sobre os operadores compartilhados, revogação do consentimento e eliminação dos registros mantidos pelo controlador.
-        Para exercer seus direitos, envie sua solicitação pelo formulário na <a href="index.html#sec-contato">página principal do Mídia Kit</a> ou por mensagem direta em qualquer um dos perfis oficiais <code>@elblond_oficial</code> linkados no cabeçalho do site.
+        Nos termos do art. 18 da LGPD, você pode solicitar a qualquer momento: confirmação da existência de tratamento, acesso aos dados, correção de informações incompletas ou desatualizadas, informações sobre os operadores compartilhados, revogação do consentimento e eliminação dos dados mantidos pelo controlador.
+        Para exercer seus direitos, entre em contato por mensagem direta no perfil oficial <a href="https://www.instagram.com/elblond_oficial/" target="_blank" rel="noopener noreferrer">Instagram @elblond_oficial</a> ou pelo canal de contato na <a href="index.html#sec-contato">página principal do Mídia Kit</a>.
       </p>
     </main>
 
