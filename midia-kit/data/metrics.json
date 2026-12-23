@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-23T11:36:04.713Z",
+  "updatedAt": "2026-12-23T11:58:08.989Z",
   "profile": {
     "miniBio": "Opa, ElBlond aqui!\nMeu conteúdo iniciou focado em RPG, mas minha paixão por cardgames, boardgames, e vários outros assuntos me fizeram aumentar meu nicho!\nAgora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opinar sobre, meu objetivo é entreter e agregar! Criando um espaço seguro, inclusivo e divertido!",
     "baseCity": "São Paulo - SP",
@@ -10,33 +10,33 @@
     "youtube": {
       "source": "api",
       "status": "ok",
-      "lastSuccessAt": "2026-12-23T11:36:02.939Z",
+      "lastSuccessAt": "2026-12-23T11:58:05.276Z",
       "subscribers": 141,
       "totalViews": 34107,
       "videos": 138
     },
     "instagram": {
       "source": "api",
-      "status": "fallback_after_error",
-      "lastSuccessAt": "2026-12-20T13:54:29.271Z",
-      "followers": 3524,
-      "posts": 823,
-      "monthlyReach": 13541,
+      "status": "ok",
+      "lastSuccessAt": "2026-12-23T11:58:07.120Z",
+      "followers": 3529,
+      "posts": 826,
+      "monthlyReach": 16456,
       "avgReelsViews": null
     },
     "tiktok": {
       "source": "api",
       "status": "ok",
-      "lastSuccessAt": "2026-12-23T11:36:03.992Z",
+      "lastSuccessAt": "2026-12-23T11:58:06.012Z",
       "followers": 32148,
-      "totalLikes": 1347784,
+      "totalLikes": 1347785,
       "videos": 3036,
       "avgViews": null
     }
   },
   "demographics": {
     "source": "api",
-    "referenceDate": "2026-12-20T13:54:29.271Z",
+    "referenceDate": "2026-12-23T11:58:07.120Z",
     "ageRange": "25–34 e 18–24 anos (76%)",
     "genderSplit": "75% Masc. • 15% Não inf. • 10% Fem.",
     "topLocations": "São Paulo, Rio de Janeiro, Fortaleza",
@@ -149,47 +149,47 @@
   "featuredVideosMeta": {
     "DhAoDnKtwTD": {
       "title": "#elblond #rpg #rpgbrasil",
-      "thumbUrl": "https://scontent-sjc3-1.cdninstagram.com/v/t51.82787-15/958107606_1789374955464999_2163386286565987221_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=i_dmROv55LAQ7kNvwEElZ-K&_nc_oc=Adpzb37-jJHkVvCwn1ITn83mfcoeHLuCmCHR1pMth6nABzdurS_vHVTYQXGP6aX2qqs&_nc_zt=23&_nc_ht=scontent-sjc3-1.cdninstagram.com&_nc_gid=npc5K2-RUgmqfM3tRyi-Og&_nc_ss=7c789&_nc_ct=FQQlBhUKLDwVChUMAAAA&oh=00_AQVsyuMUR2bV4pHRnQuSZb05iOp4Ra-OlzLIZAZ7cBawiw&oe=6B3172B5"
+      "thumbUrl": "https://scontent-iad3-1.cdninstagram.com/v/t51.82787-15/958107606_1789374955464999_2163386286565987221_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=i_dmROv55LAQ7kNvwFXGi01&_nc_oc=AdrOQtZzZSzGPX6uFcFA-GOF5V6W-gpjesKRDUcXHDoA_UlqEE1NFLjz2moZ_0wLMtU&_nc_zt=23&_nc_ht=scontent-iad3-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=1Yz_dLKoBgvGtMVufixcwQ&_nc_tpa=Q5bMBQIae3B0tDk9GzUd040FAeQ_JnJimvDj9TjbaoPF5-iGY9RxWkVEseG6hjT0akNCyU37fJaE8pWT2Q&_nc_ct=FQQlBhUKLDwVChUMAAAA&oh=00_AQXwE0llMTxMwvYHMrh2JeAjncfEGTOUFbYjaV2ENa16iA&oe=6B3172B5"
     },
     "DgucCcoREaG": {
       "title": "Tem coisa que precisa melhorar, mas qual minha opniao sobre o evento?",
-      "thumbUrl": "https://scontent-sjc6-1.cdninstagram.com/v/t51.82787-15/952266799_18077350085787673_7516329894823627962_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=lpqxSMo1I20Q7kNvwHpY4-o&_nc_oc=AdpDSYABZ-Talnqs7uIFsY-kmnmrTwVO9RVzhK_3fm6V9tGP863a3kf-81QCsztnSIo&_nc_zt=23&_nc_ht=scontent-sjc6-1.cdninstagram.com&_nc_gid=c7BpfyF1IucgG7tq8cXf6w&_nc_ss=7c789&_nc_ct=FQQlBhUKLDwVChUMAAAA&oh=00_AQUf7QY4fuzB92PKn3hPuwtKTpCqISERxbjQ-yg6CJ7pqw&oe=6B3193C6"
+      "thumbUrl": "https://scontent-iad3-2.cdninstagram.com/v/t51.82787-15/952266799_18077350085787673_7516329894823627962_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=lpqxSMo1I20Q7kNvwE_2dZ2&_nc_oc=AdqY92cwj6GwbDqNBdQZP9KHihMc2E0BhbUOtcz2IhaH5y4JvpqsMcGXZP8lLK0Tx00&_nc_zt=23&_nc_ht=scontent-iad3-2.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=1Yz_dLKoBgvGtMVufixcwQ&_nc_tpa=Q5bMBQKCK65oBpJvKKqLWYtdWdfPU91c_NXBLnHIDpzhmwt2Wv68CEc6dVLKuGawat06mzAxCnOdnu1UiQ&_nc_ct=FQQlBhUKLDwVChUMAAAA&oh=00_AQW8tWqfHgHccR7xtzNCF2GNf_RudYMveQMq2n6QcYOnbg&oe=6B3193C6"
     },
     "DaxQXtRpDcQ": {
       "title": "#elblond #rpg #rpgbr #rpgbrasil",
-      "thumbUrl": "https://scontent-sjc6-1.cdninstagram.com/v/t51.82787-15/966320296_18079022954787673_9217090021184665196_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=RA9jGLe4sI8Q7kNvwHec2Az&_nc_oc=AdpLlQsWvunH8OJaZEkqput-aJL1TXaNEjtCzoPFkgXyEIyCLapRREvJVC-36ETRwZw&_nc_zt=23&_nc_ht=scontent-sjc6-1.cdninstagram.com&_nc_gid=LG1botr5l10Rk4ZH6n7xvA&_nc_ss=7c789&_nc_ct=FQQlBhUKLDwVChUMAAAA&oh=00_AQWV4RbGqFWKpoyeiWTAZ4VoDLVFqC3DNjlowIh4UhxbDA&oe=6B319482"
+      "thumbUrl": "https://scontent-iad6-1.cdninstagram.com/v/t51.82787-15/966320296_18079022954787673_9217090021184665196_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=RA9jGLe4sI8Q7kNvwHAFR_6&_nc_oc=Adp15NXOzYpE6gVvCIbQMbOi55abCIEXtMc2Z9Js4EdcbHxZ2jOH01JNKFvZ_uliGOU&_nc_zt=23&_nc_ht=scontent-iad6-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=1Yz_dLKoBgvGtMVufixcwQ&_nc_tpa=Q5bMBQLKmUVPbKgM3o900Ywhx3Hhxx5QmnR6d4w0uFlF4CIqLvLs4aWdUIRdnCuvkdlLGjH0Q1rSiq_RAg&_nc_ct=FQQlBhUKLDwVChUMAAAA&oh=00_AQWL9qp-o_1oJ2QnhlBq7H-CnL0pX9bxJEVGKxnRE_Lcvg&oe=6B319482"
     }
   },
   "formats": [
     {
       "titulo": "Reels / TikTok Integrado ou Dedicado",
       "descricao": "Inserção orgânica ou vídeo dedicado em formato vertical (9:16) com linguagem autêntica de humor e/ou informativa. Apenas opiniões sinceras, garantindo credibilidade com o público.",
-      "tag": "Curto 9:16"
+      "tag": "Vertical 9:16"
     },
     {
       "titulo": "Sequência de Stories com Link & Cupom",
       "descricao": "Apresentação direta de produto, lançamento ou evento com CTA claro e direcionamento para o Link na Bio, podendo ser criado um destaque no perfil.",
-      "tag": "Conversão"
+      "tag": "24h + Destaque"
     },
     {
       "titulo": "YouTube (Integrado ou Dedicado)",
       "descricao": "Vídeos completos de cardgames, tutoriais e partidas de jogos, séries, unboxing, review de setup ou ativações dentro do conteúdo longo.",
-      "tag": "Longo 16:9"
+      "tag": "Horizontal 16:9"
     },
     {
       "titulo": "Cobertura de Eventos & Presença",
       "descricao": "Cobertura presencial, bastidores, entrevistas rápidas, presença em estande, participação em mesas ao vivo e vídeo pós-evento com impressões.",
-      "tag": "Eventos"
+      "tag": "Presencial"
     },
     {
       "titulo": "Mesas de RPG",
       "descricao": "Participação como jogador ou narrador em campanhas e/ou one-shots — excelente opção para lançamentos de sistemas ou collabs.",
-      "tag": "RPG"
+      "tag": "Live ou Gravado"
     },
     {
       "titulo": "Partidas de Cardgame",
       "descricao": "Participação em partidas de cardgames diversos (incluindo formato mesão), em lives ou presencialmente em eventos, lojas e collabs.",
-      "tag": "Cardgames"
+      "tag": "Live ou Presencial"
     }
   ]
 }
