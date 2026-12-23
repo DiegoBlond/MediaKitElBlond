@@ -52,9 +52,14 @@
       "tag": "Eventos"
     },
     {
-      "titulo": "Mesas de RPG Patrocinadas",
+      "titulo": "Mesas de RPG",
       "descricao": "Participação como jogador ou narrador em campanhas e/ou one-shots — excelente opção para lançamentos de sistemas ou collabs.",
       "tag": "RPG"
+    },
+    {
+      "titulo": "Partidas de Cardgame",
+      "descricao": "Participação em partidas de cardgames diversos (incluindo formato mesão), em lives ou presencialmente em eventos, lojas e collabs.",
+      "tag": "Cardgames"
     }
   ]
 }

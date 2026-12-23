@@ -631,11 +631,37 @@ function cleanVideoCaption(raw, fallback) {
   return base.length > 72 ? `${base.slice(0, 69).trim()}...` : base;
 }
 
+async function fetchInstagramPublicOgMeta(code) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 10000);
+  try {
+    const res = await fetch(`https://www.instagram.com/p/${encodeURIComponent(code)}/`, {
+      signal: controller.signal,
+      headers: {
+        "User-Agent": "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)"
+      }
+    });
+    if (!res.ok) return null;
+    const html = await res.text();
+    const rawImg =
+      html.match(/property="og:image"\s+content="([^"]+)"/i)?.[1] ||
+      html.match(/content="([^"]+)"\s+property="og:image"/i)?.[1] ||
+      "";
+    const decodedImg = rawImg.replace(/&amp;/g, "&");
+    return sanitizeThumbUrl(decodedImg);
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 /**
- * Busca capas e títulos reais dos 3 destaques do Instagram (via IG_ACCESS_TOKEN) e do destaque do TikTok (via oEmbed público).
+ * Busca capas e títulos reais dos 3 destaques do Instagram (via IG_ACCESS_TOKEN + fallback/upgrade de capa personalizada via OpenGraph) e do destaque do TikTok (via oEmbed público).
  */
 async function updateFeaturedVideosMeta(prevMeta) {
   const result = prevMeta && typeof prevMeta === "object" ? { ...prevMeta } : {};
+  const graphFound = new Set();
 
   // 1) Instagram: percorre mídia da conta até encontrar os shortcodes em destaque (máx. 5 páginas)
   const igUserId = process.env.IG_USER_ID?.trim();
@@ -661,15 +687,32 @@ async function updateFeaturedVideosMeta(prevMeta) {
                 title,
                 thumbUrl: thumbUrl || prevThumb || null
               };
+              graphFound.add(code);
               wanted.delete(code);
             }
           }
         }
         nextUrl = payload?.paging?.next || null;
       }
-      console.log(`[Instagram] Capas/títulos encontrados para ${FEATURED_IG_SHORTCODES.length - wanted.size}/${FEATURED_IG_SHORTCODES.length} destaques.`);
+      console.log(`[Instagram] Capas/títulos encontrados via Graph API para ${graphFound.size}/${FEATURED_IG_SHORTCODES.length} destaques.`);
     } catch (err) {
-      console.warn(`[Instagram] Não foi possível buscar capas dos destaques (preservando cache): ${err.message}`);
+      console.warn(`[Instagram] Não foi possível buscar capas via Graph API (usando fallback OpenGraph/cache): ${err.message}`);
+    }
+  }
+
+  // 1B) Upgrade de capa personalizada (quando Graph API devolve frame bruto t51.71878-15 em Reel com capa editada ou token está em fallback)
+  for (const code of FEATURED_IG_SHORTCODES) {
+    const currentThumb = sanitizeThumbUrl(result[code]?.thumbUrl);
+    const isRawVideoFrame = !currentThumb || currentThumb.includes("/t51.71878-15/");
+    if (!graphFound.has(code) || isRawVideoFrame) {
+      const ogThumb = await fetchInstagramPublicOgMeta(code);
+      if (ogThumb && (isRawVideoFrame ? ogThumb.includes("/t51.82787-15/") || !currentThumb : true)) {
+        result[code] = {
+          title: result[code]?.title || "Destaque no Instagram",
+          thumbUrl: ogThumb
+        };
+        console.log(`[Instagram] Capa personalizada atualizada via OpenGraph para ${code}.`);
+      }
     }
   }
 
