@@ -56,8 +56,8 @@ jobs:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           META_APP_ID: ${{ secrets.META_APP_ID }}
           META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
-          # Com System User Token (Expiration: Never) não precisa renovar; só roda se disparado manualmente
-          IG_REFRESH_TOKEN_ENABLED: ${{ inputs.refresh_ig_token == true && 'true' || 'false' }}
+          # Renova automaticamente o token de 60 dias do Instagram quando META_APP_ID e META_APP_SECRET estiverem configurados
+          IG_REFRESH_TOKEN_ENABLED: "true"
           # Fase 2 — TikTok Display API v2 (opcional até aprovação do app no TikTok for Developers)
           TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}

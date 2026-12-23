@@ -1170,6 +1170,9 @@
     const captchaHint = document.getElementById("captchaHint");
     const fieldCaptchaWrap = document.getElementById("fieldCaptcha");
     const fieldConsentWrap = document.getElementById("fieldConsent");
+    const nameCounter = document.getElementById("nameCharCounter");
+    const brandCounter = document.getElementById("brandCharCounter");
+    const emailCounter = document.getElementById("emailCharCounter");
     const msgCounter = document.getElementById("msgCharCounter");
     const statusBox = document.getElementById("formStatus");
     const submitBtn = document.getElementById("submitBtn");
@@ -1288,12 +1291,28 @@
       }
     });
 
-    function updateMsgCounter() {
-      if (!msgCounter) return;
-      const len = msgInput.value.length;
-      msgCounter.textContent = `${len} / 600`;
-      msgCounter.classList.toggle("is-near", len >= 510);
+    const trackedCounters = [
+      { input: nameInput, counter: nameCounter, max: 40, warnAt: 35 },
+      { input: brandInput, counter: brandCounter, max: 50, warnAt: 44 },
+      { input: emailInput, counter: emailCounter, max: 60, warnAt: 52 },
+      { input: msgInput, counter: msgCounter, max: 500, warnAt: 430 }
+    ];
+
+    function enforceLimitAndUpdateCounters() {
+      for (const { input, counter, max, warnAt } of trackedCounters) {
+        if (!input) continue;
+        if (input.value.length > max) {
+          input.value = input.value.slice(0, max);
+        }
+        if (counter) {
+          const len = input.value.length;
+          counter.textContent = `${len} / ${max}`;
+          counter.classList.toggle("is-near", len >= warnAt);
+        }
+      }
     }
+
+    brandInput.addEventListener("input", enforceLimitAndUpdateCounters);
 
     fieldMap.forEach(({ input, wrap }) => {
       const evtName = input === consentInput ? "change" : "input";
@@ -1301,16 +1320,14 @@
         if (input === phoneInput) {
           phoneInput.value = formatBrPhone(phoneInput.value);
         }
-        if (input === msgInput) {
-          updateMsgCounter();
-        }
+        enforceLimitAndUpdateCounters();
         if (wrap?.classList.contains("has-error")) {
           setFieldError(wrap, input, false);
         }
       });
     });
 
-    updateMsgCounter();
+    enforceLimitAndUpdateCounters();
 
     function showStatus(type, message) {
       statusBox.className = `form-status is-visible is-${type}`;
@@ -1345,10 +1362,10 @@
       const emailValid = !email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
       const checks = [
-        { ok: Boolean(nome) && nome.length <= 60, wrap: document.getElementById("fieldName"), input: nameInput },
+        { ok: Boolean(nome) && nome.length <= 40, wrap: document.getElementById("fieldName"), input: nameInput },
         { ok: digits.length >= 10 && digits.length <= 11, wrap: document.getElementById("fieldWhatsapp"), input: phoneInput },
-        { ok: emailValid && email.length <= 80, wrap: document.getElementById("fieldEmail"), input: emailInput },
-        { ok: Boolean(mensagem) && mensagem.length <= 600, wrap: document.getElementById("fieldMessage"), input: msgInput },
+        { ok: emailValid && email.length <= 60, wrap: document.getElementById("fieldEmail"), input: emailInput },
+        { ok: Boolean(mensagem) && mensagem.length <= 500, wrap: document.getElementById("fieldMessage"), input: msgInput },
         { ok: consentOk, wrap: fieldConsentWrap, input: consentInput }
       ];
 
@@ -1367,7 +1384,7 @@
         return;
       }
 
-      const safeEmpresa = empresa.slice(0, 60);
+      const safeEmpresa = empresa.slice(0, 50);
       const waLink = buildLeadWhatsAppLink(whatsapp, nome, safeEmpresa);
       const senderLabel = safeEmpresa ? `${nome} (${safeEmpresa})` : nome;
       const resumoAlerta = `${senderLabel} tentou contato pelo Mídia Kit — chamar no WhatsApp: ${waLink}`;
@@ -1452,7 +1469,7 @@
           window.hcaptcha.reset(hcaptchaWidgetId);
         }
         clearAllErrors();
-        updateMsgCounter();
+        enforceLimitAndUpdateCounters();
         showStatus(
           "success",
           "Proposta enviada com sucesso! O ElBlond recebeu seu WhatsApp e retornará o contato em breve."

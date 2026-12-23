@@ -1765,14 +1765,20 @@ Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opin
 
             <div class="form-grid">
               <div class="field" id="fieldName">
-                <label for="leadName">Seu nome *</label>
-                <input id="leadName" name="nome" type="text" maxlength="60" autocomplete="name" required placeholder="Como posso te chamar?" />
+                <div class="field-label-row">
+                  <label for="leadName">Seu nome *</label>
+                  <span class="char-counter" id="nameCharCounter">0 / 40</span>
+                </div>
+                <input id="leadName" name="nome" type="text" maxlength="40" autocomplete="name" required placeholder="Como posso te chamar?" />
                 <span class="field-error" id="errName">Informe seu nome.</span>
               </div>
 
               <div class="field" id="fieldBrand">
-                <label for="leadBrand">Marca / Empresa (opcional)</label>
-                <input id="leadBrand" name="empresa" type="text" maxlength="60" autocomplete="organization" placeholder="Nome da marca, loja ou agência" />
+                <div class="field-label-row">
+                  <label for="leadBrand">Marca / Empresa (opcional)</label>
+                  <span class="char-counter" id="brandCharCounter">0 / 50</span>
+                </div>
+                <input id="leadBrand" name="empresa" type="text" maxlength="50" autocomplete="organization" placeholder="Nome da marca, loja ou agência" />
               </div>
 
               <div class="field" id="fieldWhatsapp">
@@ -1792,8 +1798,11 @@ Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opin
               </div>
 
               <div class="field" id="fieldEmail">
-                <label for="leadEmail">E-mail (opcional)</label>
-                <input id="leadEmail" name="email" type="email" maxlength="80" autocomplete="email" placeholder="contato@suamarca.com.br" />
+                <div class="field-label-row">
+                  <label for="leadEmail">E-mail (opcional)</label>
+                  <span class="char-counter" id="emailCharCounter">0 / 60</span>
+                </div>
+                <input id="leadEmail" name="email" type="email" maxlength="60" autocomplete="email" placeholder="contato@suamarca.com.br" />
                 <span class="field-error" id="errEmail">Informe um endereço de e-mail válido ou deixe em branco.</span>
               </div>
 
@@ -1813,9 +1822,9 @@ Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opin
               <div class="field full" id="fieldMessage">
                 <div class="field-label-row">
                   <label for="leadMessage">Resumo da proposta ou ideia *</label>
-                  <span class="char-counter" id="msgCharCounter">0 / 600</span>
+                  <span class="char-counter" id="msgCharCounter">0 / 500</span>
                 </div>
-                <textarea id="leadMessage" name="mensagem" maxlength="600" required placeholder="Conte brevemente sobre o produto/evento, prazo previsto e objetivo da ação..."></textarea>
+                <textarea id="leadMessage" name="mensagem" maxlength="500" required placeholder="Conte brevemente sobre o produto/evento, prazo previsto e objetivo da ação..."></textarea>
                 <span class="field-error" id="errMessage">Escreva um breve resumo da proposta ou ideia.</span>
               </div>
 
