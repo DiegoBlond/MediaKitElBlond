@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-23T01:10:01.388Z",
+  "updatedAt": "2026-12-23T01:14:23.600Z",
   "profile": {
     "miniBio": "Opa, ElBlond aqui!\nMeu conteúdo iniciou focado em RPG, mas minha paixão por cardgames, boardgames, e vários outros assuntos me fizeram aumentar meu nicho!\nAgora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opinar sobre, meu objetivo é entreter e agregar! Criando um espaço seguro, inclusivo e divertido!",
     "baseCity": "São Paulo - SP",
@@ -10,7 +10,7 @@
     "youtube": {
       "source": "api",
       "status": "ok",
-      "lastSuccessAt": "2026-12-23T01:10:00.678Z",
+      "lastSuccessAt": "2026-12-23T01:14:22.709Z",
       "subscribers": 140,
       "totalViews": 32425,
       "videos": 138
@@ -25,12 +25,12 @@
       "avgReelsViews": null
     },
     "tiktok": {
-      "source": "manual",
-      "status": "fallback_after_error",
-      "lastSuccessAt": null,
-      "followers": null,
-      "totalLikes": null,
-      "videos": null,
+      "source": "api",
+      "status": "ok",
+      "lastSuccessAt": "2026-12-23T01:14:23.599Z",
+      "followers": 32148,
+      "totalLikes": 1347778,
+      "videos": 3036,
       "avgViews": null
     }
   },
