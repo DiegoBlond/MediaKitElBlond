@@ -1291,8 +1291,8 @@
     function updateMsgCounter() {
       if (!msgCounter) return;
       const len = msgInput.value.length;
-      msgCounter.textContent = `${len} / 1000`;
-      msgCounter.classList.toggle("is-near", len >= 850);
+      msgCounter.textContent = `${len} / 600`;
+      msgCounter.classList.toggle("is-near", len >= 510);
     }
 
     fieldMap.forEach(({ input, wrap }) => {
@@ -1345,10 +1345,10 @@
       const emailValid = !email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
       const checks = [
-        { ok: Boolean(nome) && nome.length <= 120, wrap: document.getElementById("fieldName"), input: nameInput },
+        { ok: Boolean(nome) && nome.length <= 60, wrap: document.getElementById("fieldName"), input: nameInput },
         { ok: digits.length >= 10 && digits.length <= 11, wrap: document.getElementById("fieldWhatsapp"), input: phoneInput },
-        { ok: emailValid && email.length <= 180, wrap: document.getElementById("fieldEmail"), input: emailInput },
-        { ok: Boolean(mensagem) && mensagem.length <= 1000, wrap: document.getElementById("fieldMessage"), input: msgInput },
+        { ok: emailValid && email.length <= 80, wrap: document.getElementById("fieldEmail"), input: emailInput },
+        { ok: Boolean(mensagem) && mensagem.length <= 600, wrap: document.getElementById("fieldMessage"), input: msgInput },
         { ok: consentOk, wrap: fieldConsentWrap, input: consentInput }
       ];
 
@@ -1367,7 +1367,7 @@
         return;
       }
 
-      const safeEmpresa = empresa.slice(0, 140);
+      const safeEmpresa = empresa.slice(0, 60);
       const waLink = buildLeadWhatsAppLink(whatsapp, nome, safeEmpresa);
       const senderLabel = safeEmpresa ? `${nome} (${safeEmpresa})` : nome;
       const resumoAlerta = `${senderLabel} tentou contato pelo Mídia Kit — chamar no WhatsApp: ${waLink}`;

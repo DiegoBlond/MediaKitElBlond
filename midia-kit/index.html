@@ -1161,17 +1161,17 @@
       border-color: var(--brand-purple);
     }
 
-    .field.has-error label {
+    .field.has-error:not(.consent-box) label {
       color: #F07070;
     }
 
-    html[data-theme="light"] .field.has-error label {
+    html[data-theme="light"] .field.has-error:not(.consent-box) label {
       color: #C42B2B;
     }
 
-    .field.has-error input,
-    .field.has-error select,
-    .field.has-error textarea {
+    .field.has-error:not(.consent-box) input,
+    .field.has-error:not(.consent-box) select,
+    .field.has-error:not(.consent-box) textarea {
       border-color: #E35D5D;
       box-shadow: 0 0 0 3px rgba(227, 93, 93, 0.16);
     }
@@ -1766,13 +1766,13 @@ Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opin
             <div class="form-grid">
               <div class="field" id="fieldName">
                 <label for="leadName">Seu nome *</label>
-                <input id="leadName" name="nome" type="text" maxlength="120" autocomplete="name" required placeholder="Como posso te chamar?" />
+                <input id="leadName" name="nome" type="text" maxlength="60" autocomplete="name" required placeholder="Como posso te chamar?" />
                 <span class="field-error" id="errName">Informe seu nome.</span>
               </div>
 
               <div class="field" id="fieldBrand">
                 <label for="leadBrand">Marca / Empresa (opcional)</label>
-                <input id="leadBrand" name="empresa" type="text" maxlength="140" autocomplete="organization" placeholder="Nome da marca, loja ou agência" />
+                <input id="leadBrand" name="empresa" type="text" maxlength="60" autocomplete="organization" placeholder="Nome da marca, loja ou agência" />
               </div>
 
               <div class="field" id="fieldWhatsapp">
@@ -1782,6 +1782,7 @@ Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opin
                   name="whatsapp"
                   type="tel"
                   inputmode="tel"
+                  maxlength="20"
                   autocomplete="tel"
                   required
                   placeholder="(11) 99999-9999"
@@ -1792,7 +1793,7 @@ Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opin
 
               <div class="field" id="fieldEmail">
                 <label for="leadEmail">E-mail (opcional)</label>
-                <input id="leadEmail" name="email" type="email" maxlength="180" autocomplete="email" placeholder="contato@suamarca.com.br" />
+                <input id="leadEmail" name="email" type="email" maxlength="80" autocomplete="email" placeholder="contato@suamarca.com.br" />
                 <span class="field-error" id="errEmail">Informe um endereço de e-mail válido ou deixe em branco.</span>
               </div>
 
@@ -1812,9 +1813,9 @@ Agora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opin
               <div class="field full" id="fieldMessage">
                 <div class="field-label-row">
                   <label for="leadMessage">Resumo da proposta ou ideia *</label>
-                  <span class="char-counter" id="msgCharCounter">0 / 1000</span>
+                  <span class="char-counter" id="msgCharCounter">0 / 600</span>
                 </div>
-                <textarea id="leadMessage" name="mensagem" maxlength="1000" required placeholder="Conte brevemente sobre o produto/evento, prazo previsto e objetivo da ação..."></textarea>
+                <textarea id="leadMessage" name="mensagem" maxlength="600" required placeholder="Conte brevemente sobre o produto/evento, prazo previsto e objetivo da ação..."></textarea>
                 <span class="field-error" id="errMessage">Escreva um breve resumo da proposta ou ideia.</span>
               </div>
 

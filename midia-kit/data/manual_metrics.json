@@ -34,32 +34,32 @@
     {
       "titulo": "Reels / TikTok Integrado ou Dedicado",
       "descricao": "Inserção orgânica ou vídeo dedicado em formato vertical (9:16) com linguagem autêntica de humor e/ou informativa. Apenas opiniões sinceras, garantindo credibilidade com o público.",
-      "tag": "Curto 9:16"
+      "tag": "Vertical 9:16"
     },
     {
       "titulo": "Sequência de Stories com Link & Cupom",
       "descricao": "Apresentação direta de produto, lançamento ou evento com CTA claro e direcionamento para o Link na Bio, podendo ser criado um destaque no perfil.",
-      "tag": "Conversão"
+      "tag": "24h + Destaque"
     },
     {
       "titulo": "YouTube (Integrado ou Dedicado)",
       "descricao": "Vídeos completos de cardgames, tutoriais e partidas de jogos, séries, unboxing, review de setup ou ativações dentro do conteúdo longo.",
-      "tag": "Longo 16:9"
+      "tag": "Horizontal 16:9"
     },
     {
       "titulo": "Cobertura de Eventos & Presença",
       "descricao": "Cobertura presencial, bastidores, entrevistas rápidas, presença em estande, participação em mesas ao vivo e vídeo pós-evento com impressões.",
-      "tag": "Eventos"
+      "tag": "Presencial"
     },
     {
       "titulo": "Mesas de RPG",
       "descricao": "Participação como jogador ou narrador em campanhas e/ou one-shots — excelente opção para lançamentos de sistemas ou collabs.",
-      "tag": "RPG"
+      "tag": "Live ou Gravado"
     },
     {
       "titulo": "Partidas de Cardgame",
       "descricao": "Participação em partidas de cardgames diversos (incluindo formato mesão), em lives ou presencialmente em eventos, lojas e collabs.",
-      "tag": "Cardgames"
+      "tag": "Live ou Presencial"
     }
   ]
 }
