@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-24T16:08:11.126Z",
+  "updatedAt": "2026-12-25T16:13:58.655Z",
   "profile": {
     "miniBio": "Opa, ElBlond aqui!\nMeu conteúdo iniciou focado em RPG, mas minha paixão por cardgames, boardgames, e vários outros assuntos me fizeram aumentar meu nicho!\nAgora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opinar sobre, meu objetivo é entreter e agregar! Criando um espaço seguro, inclusivo e divertido!",
     "baseCity": "São Paulo - SP",
@@ -10,27 +10,27 @@
     "youtube": {
       "source": "api",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T16:08:07.061Z",
+      "lastSuccessAt": "2026-12-25T16:13:52.223Z",
       "subscribers": 141,
-      "totalViews": 34416,
+      "totalViews": 34510,
       "videos": 138
     },
     "instagram": {
       "source": "api",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T16:08:10.543Z",
-      "followers": 3526,
-      "posts": 827,
+      "lastSuccessAt": "2026-12-25T16:13:55.414Z",
+      "followers": 3529,
+      "posts": 828,
       "monthlyReach": 16456,
       "avgReelsViews": null
     },
     "tiktok": {
       "source": "api",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T16:08:07.806Z",
-      "followers": 32148,
-      "totalLikes": 1347826,
-      "videos": 3037,
+      "lastSuccessAt": "2026-12-25T16:13:53.026Z",
+      "followers": 32147,
+      "totalLikes": 1347904,
+      "videos": 3038,
       "avgViews": null
     }
   },
@@ -149,15 +149,15 @@
   "featuredVideosMeta": {
     "DhAoDnKtwTD": {
       "title": "#elblond #rpg #rpgbrasil",
-      "thumbUrl": "https://scontent-ord5-2.cdninstagram.com/v/t51.82787-15/958107606_1789374955464999_2163386286565987221_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_eui2=AeHv_RNOzELasghmKG3vxTxzC9FCXc8HticL0UJdzwe2JzeS6nTL7-eegk2uW2E9Hu-O8kyprdvfVmhLc1H1UxMJ&_nc_ohc=i_dmROv55LAQ7kNvwG2wDu-&_nc_oc=AdqsfvAjfASQDn0RgAaX2pu-G4cNxYRIzbChtXudA4s6CBLweq-sumhCtHCRju8waHo&_nc_zt=23&_nc_ht=scontent-ord5-2.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=NJ89hHS-ciVMxKCOdqmjUg&_nc_tpa=Q5bMBQLBUwhSpiqjUCij2JF90-euiC6fXaRjDgNZnhTCO7eVIzzGTrWji_olOaq1gI0ofUR04YqfseNhbQ&_nc_ct=FQQlBhUKLDwVChUMAAAA&oh=00_AQV_QGW_e6kJvR7iq-hox1RZvf0FIOnb1BI6U6SsiM-43w&oe=6B32FC75"
+      "thumbUrl": "https://scontent-iad3-1.cdninstagram.com/v/t51.82787-15/958107606_1789374955464999_2163386286565987221_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_eui2=AeHv_RNOzELasghmKG3vxTxzC9FCXc8HticL0UJdzwe2JzeS6nTL7-eegk2uW2E9Hu-O8kyprdvfVmhLc1H1UxMJ&_nc_ohc=wmTM9rcpOG4Q7kNvwEo0V5s&_nc_oc=AdonaA3Y_86p7GAqWLdIQPzTAFAs6zcJfcGre_lGex5uiwoliqmEtV8NtMP5Jpnssjg&_nc_zt=23&_nc_ht=scontent-iad3-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=892FNq4YrMbCbPn8FoPHNw&_nc_tpa=Q5bMBQLyV-AMZ8jkyFVM7RRx3jB8sS3cV5h2T4Q67eYZ3ee9jUxEJY7NSqT8gdem8hkef9MPbnLwt82e5A&_nc_ct=FQQlBhUKLDwVChUMAAAA&oh=00_AQW_ZgTHq3qJbk8po8Qy78RvISTw4uYBOUse7MGTtzXbbg&oe=6B344DF5"
     },
     "DgucCcoREaG": {
       "title": "Tem coisa que precisa melhorar, mas qual minha opniao sobre o evento?",
-      "thumbUrl": "https://scontent-ord5-2.cdninstagram.com/v/t51.82787-15/952266799_18077350085787673_7516329894823627962_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_eui2=AeH4vJFGiiGsx6qdXEhDkyBmTwuHBZSU8_dPC4cFlJTz9zfznJmuPMtpTQ8WLqsjqxj4yjypOgyRnaHJ4_xdW7B2&_nc_ohc=FRAzXVv4fE0Q7kNvwFgOqnR&_nc_oc=AdprVkns5rjKK4HQAO1SSZ2lAI63T4dmoo8F3XcrVqLp6X7btez0ceoH5_Yl0NwZVLU&_nc_zt=23&_nc_ht=scontent-ord5-2.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=NJ89hHS-ciVMxKCOdqmjUg&_nc_tpa=Q5bMBQL3fxges69jWWTTgg9uNaWX8haOjUhMsv5AJx6nerMtz6q9H314ZNKGXoICDMMNFEZOsp9BmC94Ng&_nc_ct=FQQlBhUKLDwVChUMAAAA&oh=00_AQXMPBUaDuCUXU-7en3nb4pyDpkwZogaCW9GRu2oJ8bYsg&oe=6B331D86"
+      "thumbUrl": "https://scontent-iad3-2.cdninstagram.com/v/t51.82787-15/952266799_18077350085787673_7516329894823627962_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_eui2=AeH4vJFGiiGsx6qdXEhDkyBmTwuHBZSU8_dPC4cFlJTz9zfznJmuPMtpTQ8WLqsjqxj4yjypOgyRnaHJ4_xdW7B2&_nc_ohc=FRAzXVv4fE0Q7kNvwGnqVj1&_nc_oc=Adqupl_bt3WcEcE43XRpzqC-IWnFoloFmLmTpv4xEg_VkrXvjpW6mqBVOTUmns2UvBE&_nc_zt=23&_nc_ht=scontent-iad3-2.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=892FNq4YrMbCbPn8FoPHNw&_nc_tpa=Q5bMBQKYeRiLi33FRyI8-CmjSdMdPoFxPo9Al0ErvhmFLJyzWVVoQNm2Sgbx76cBLbzxlbNFCWAjgQZCWg&_nc_ct=FQQlBhUKLDwVChUMAAAA&oh=00_AQWFeRCiWUZcSfn2gRKW2-bC6YfkE-SW_WXwbeWxlaSFgA&oe=6B346F06"
     },
     "DaxQXtRpDcQ": {
       "title": "#elblond #rpg #rpgbr #rpgbrasil",
-      "thumbUrl": "https://scontent-ord5-2.cdninstagram.com/v/t51.82787-15/966320296_18079022954787673_9217090021184665196_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_eui2=AeE68bc7O4YvtsIJTocNdNFwpJDFil_D8lCkkMWKX8PyUAXZWfsAPlVHPPYP897GjSM2pS6IBiv1RlfUH8bhq-Vm&_nc_ohc=RA9jGLe4sI8Q7kNvwHoL5uT&_nc_oc=Adr_Ho0gA52Lz_445mJhLdx3yEYJvLJbgHfZU7BAaoxD5K0vHlFL_DjC8iPOaSBbBdQ&_nc_zt=23&_nc_ht=scontent-ord5-2.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=NJ89hHS-ciVMxKCOdqmjUg&_nc_tpa=Q5bMBQLfoOgbpgHrsxpofFfjeNUp4XybmlUjE2MZoFQJlbLyUuVeC8aDpyrU0S8K5dFX3zsCGvbj8AKBVg&_nc_ct=FQQlBhUKLDwVChUMAAAA&oh=00_AQWRxFQrgkuDKuXsw1uZZ1Qbvl6gieYKiNXLkVkWbSYYrw&oe=6B331E42"
+      "thumbUrl": "https://scontent-iad6-1.cdninstagram.com/v/t51.82787-15/966320296_18079022954787673_9217090021184665196_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_eui2=AeE68bc7O4YvtsIJTocNdNFwpJDFil_D8lCkkMWKX8PyUAXZWfsAPlVHPPYP897GjSM2pS6IBiv1RlfUH8bhq-Vm&_nc_ohc=hEitP8Eab8kQ7kNvwGsGGC9&_nc_oc=AdrAv7JvO6GevigRkYrzr-Loqnju3A8E2NXmH1F68yDzNphDyTExFe6p7hPrNLQhygs&_nc_zt=23&_nc_ht=scontent-iad6-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=892FNq4YrMbCbPn8FoPHNw&_nc_tpa=Q5bMBQJQLI1lLtTCp9KU-MEpckZJgI8dQZeRhYVBCmR_oUQmkUPfSiZpiv7kfeFPCr7dRofxESsyLAbICA&_nc_ct=FQQlBhUKLDwVChUMAAAA&oh=00_AQV4X1JjMLdzFp77WLk4yTBnaQoA8FG4zTVjEouqwrkVCw&oe=6B346FC2"
     }
   },
   "formats": [
