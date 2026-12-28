@@ -770,6 +770,168 @@
     return String(raw).slice(0, 160);
   }
 
+  let refreshVideosCarouselFn = null;
+
+  function refreshVideosCarousel() {
+    if (typeof refreshVideosCarouselFn === "function") {
+      refreshVideosCarouselFn();
+      return;
+    }
+
+    const rail = document.getElementById("videosRail");
+    const prevBtn = document.getElementById("videosPrevBtn");
+    const nextBtn = document.getElementById("videosNextBtn");
+    const dotsEl = document.getElementById("videosDots");
+    if (!rail) return;
+
+    let stops = [0];
+    let currentStop = 0;
+    let scrollRaf = 0;
+
+    function computeStops() {
+      const cards = Array.from(rail.querySelectorAll(".video-card"));
+      if (cards.length <= 1) return [0];
+
+      const maxScroll = Math.max(0, rail.scrollWidth - rail.clientWidth);
+      if (maxScroll <= 4) return [0];
+
+      const baseLeft = cards[0].offsetLeft;
+      const list = [];
+      for (const card of cards) {
+        const offset = Math.max(0, card.offsetLeft - baseLeft);
+        if (offset < maxScroll - 4) {
+          list.push(offset);
+        } else {
+          break;
+        }
+      }
+      list.push(maxScroll);
+      return list;
+    }
+
+    function findNearestStop(scrollLeft) {
+      let bestIdx = 0;
+      let bestDist = Infinity;
+      stops.forEach((pos, idx) => {
+        const dist = Math.abs(pos - scrollLeft);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestIdx = idx;
+        }
+      });
+      return bestIdx;
+    }
+
+    function updateControlsUI() {
+      const singlePage = stops.length <= 1;
+      if (prevBtn) {
+        prevBtn.disabled = currentStop <= 0;
+        prevBtn.style.display = singlePage ? "none" : "";
+      }
+      if (nextBtn) {
+        nextBtn.disabled = currentStop >= stops.length - 1;
+        nextBtn.style.display = singlePage ? "none" : "";
+      }
+      if (dotsEl) {
+        dotsEl.style.display = singlePage ? "none" : "";
+        const dotBtns = dotsEl.querySelectorAll(".carousel-dot");
+        dotBtns.forEach((btn, idx) => {
+          const active = idx === currentStop;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-current", active ? "true" : "false");
+        });
+      }
+    }
+
+    function rebuildLayout() {
+      stops = computeStops();
+      currentStop = findNearestStop(rail.scrollLeft);
+
+      if (dotsEl) {
+        const total = stops.length;
+        const dots = stops.map((_, idx) =>
+          createEl("button", {
+            type: "button",
+            className: `carousel-dot${idx === currentStop ? " is-active" : ""}`,
+            dataset: { stop: idx },
+            "aria-label": `Ir para posição ${idx + 1} de ${total}`,
+            "aria-current": idx === currentStop ? "true" : "false"
+          })
+        );
+        dotsEl.replaceChildren(...dots);
+      }
+
+      updateControlsUI();
+    }
+
+    function scrollToStop(targetIdx) {
+      stops = computeStops();
+      const clamped = Math.max(0, Math.min(stops.length - 1, targetIdx));
+      currentStop = clamped;
+      updateControlsUI();
+      const reduced = document.documentElement.classList.contains("reduce-motion");
+      rail.scrollTo({
+        left: stops[clamped] || 0,
+        behavior: reduced ? "auto" : "smooth"
+      });
+    }
+
+    prevBtn?.addEventListener("click", () => {
+      stops = computeStops();
+      scrollToStop(findNearestStop(rail.scrollLeft) - 1);
+    });
+
+    nextBtn?.addEventListener("click", () => {
+      stops = computeStops();
+      scrollToStop(findNearestStop(rail.scrollLeft) + 1);
+    });
+
+    dotsEl?.addEventListener("click", (e) => {
+      const dot = e.target.closest(".carousel-dot");
+      if (!dot) return;
+      const idx = Number(dot.dataset.stop);
+      if (Number.isFinite(idx)) {
+        scrollToStop(idx);
+      }
+    });
+
+    rail.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        stops = computeStops();
+        scrollToStop(findNearestStop(rail.scrollLeft) + 1);
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        stops = computeStops();
+        scrollToStop(findNearestStop(rail.scrollLeft) - 1);
+      }
+    });
+
+    rail.addEventListener(
+      "scroll",
+      () => {
+        if (scrollRaf) return;
+        scrollRaf = window.requestAnimationFrame(() => {
+          scrollRaf = 0;
+          const nextIdx = findNearestStop(rail.scrollLeft);
+          if (nextIdx !== currentStop) {
+            currentStop = nextIdx;
+            updateControlsUI();
+          }
+        });
+      },
+      { passive: true }
+    );
+
+    window.addEventListener("resize", rebuildLayout);
+
+    refreshVideosCarouselFn = () => {
+      window.requestAnimationFrame(rebuildLayout);
+    };
+
+    refreshVideosCarouselFn();
+  }
+
   function renderFeaturedVideos(ytTitles = {}, featuredMeta = {}, localThumbs = {}) {
     const rail = document.getElementById("videosRail");
     const pdfList = document.getElementById("videosPdfList");
@@ -838,6 +1000,7 @@
     });
 
     rail.replaceChildren(...cards);
+    refreshVideosCarousel();
 
     rail.onclick = (e) => {
       const btn = e.target.closest(".video-play-btn");
