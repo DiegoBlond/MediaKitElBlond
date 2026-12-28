@@ -104,6 +104,7 @@
       canal: "Taverna Estúdio",
       tipo: "Campanha",
       papel: "Narrador",
+      resumo: "Forçada a deixar sua cidade, uma coterie de vampiros chega a um novo domínio governado por um Príncipe hostil e enfrenta problemas que não deveriam existir mais.",
       url: "https://www.youtube.com/watch?v=ZFNWLsJij4c&list=PLyY8RER9FF2QzIGa-3fp3a1KOE6089waR"
     },
     {
@@ -111,6 +112,7 @@
       sistema: "Monsterhearts 2e",
       canal: "Taverna Estúdio",
       tipo: "Campanha",
+      resumo: "Em Redlake, estudantes com segredos sobrenaturais acabam juntos na detenção e passam a desenterrar mistérios ocultos há anos por trás das aparências da cidade.",
       url: "https://www.youtube.com/watch?v=yPW6yH5Mr4Y&list=PLyY8RER9FF2RoXfl5dQsMHY3hJ3FC3SSF"
     },
     {
@@ -118,6 +120,7 @@
       sistema: "Monsterhearts 2e",
       canal: "Taverna Estúdio",
       tipo: "Campanha",
+      resumo: "Com a chegada do inverno em Redlake e o peso da perda de amigos, novos aliados, inimigos e segredos sombrios do passado voltam para assombrar o grupo.",
       url: "https://www.youtube.com/watch?v=kyCnlkWil5k&list=PLyY8RER9FF2Q4pQ13KjYElxGAJZiCQEKc"
     },
     {
@@ -125,6 +128,7 @@
       sistema: "Monsterhearts 2e",
       canal: "Taverna Estúdio",
       tipo: "Campanha",
+      resumo: "Seleção de cortes e momentos marcantes da campanha Reflexos, acompanhando os dramas e mistérios sobrenaturais dos estudantes de Redlake.",
       url: "https://www.youtube.com/watch?v=VTZbbesMp0A&list=PLD0vLaVaK9AA"
     },
     {
@@ -132,6 +136,7 @@
       sistema: "Glitter Hearts",
       canal: "Taverna Estúdio",
       tipo: "Campanha",
+      resumo: "Estudantes de uma faculdade criativa despertam poderes de guerreiras mágicas e precisam se unir, mesmo sem preparo, para enfrentar uma ameaça perigosa.",
       url: "https://www.youtube.com/watch?v=DibdKSn5X4I&list=PLyY8RER9FF2Sf4etvorAP2J0LwusaKPdn"
     },
     {
@@ -139,6 +144,7 @@
       sistema: "Savage Worlds: Rippers",
       canal: "Taverna Estúdio",
       tipo: "Campanha",
+      resumo: "Na Londres de 1985, caçadores de monstros investigam uma onda de desaparecimentos misteriosos cuja trilha leva até a alta sociedade e a realeza inglesa.",
       url: "https://www.youtube.com/watch?v=DgBnkRo_vg4&list=PLyY8RER9FF2R9Kh8QiN-ivL1h1IxtDDsX"
     },
     {
@@ -146,6 +152,7 @@
       sistema: "Kids on Bikes",
       canal: "Taverna Estúdio",
       tipo: "Campanha",
+      resumo: "No interior do Rio de Janeiro em 1989, um grupo de crianças investiga rumores estranhos e criaturas à solta em uma cidade pacata onde os adultos ignoram o sobrenatural.",
       url: "https://www.youtube.com/watch?v=RxOWdt8dLi4&list=PLyY8RER9FF2RyOvM0_PDmJYKr3MFe5JSR"
     },
     {
@@ -153,6 +160,7 @@
       sistema: "O Legado",
       canal: "Taverna Estúdio",
       tipo: "Campanha",
+      resumo: "Trinta anos após uma grande tragédia com os antigos super-heróis, uma nova geração de jovens com poderes surge em Sampa City para enfrentar vilões emergentes.",
       url: "https://www.youtube.com/watch?v=_ovQtOOOxw4&list=PLyY8RER9FF2S1utg4zUshc9p08qPH6vHN"
     },
     // --- Pra Quem Gosta ---
@@ -161,6 +169,7 @@
       sistema: "Wiseguys (Savage Worlds)",
       canal: "Pra Quem Gosta",
       tipo: "Campanha",
+      resumo: "Nos bastidores criminosos de Las Vegas, soldados improváveis da máfia são convocados para investigar o assassinato de membros importantes da Família Tartaglia.",
       url: "https://www.youtube.com/watch?v=B-pqQ6WEWzs&list=PLnbFq63ncllBCjTT0npyZ5siSF4mptb-X"
     },
     {
@@ -168,6 +177,7 @@
       sistema: "Sprawlrunners (Savage Worlds)",
       canal: "Pra Quem Gosta",
       tipo: "Campanha",
+      resumo: "Em um Brasil cyberpunk onde Nova Bahia é dominada pela megacorporação Braskorp, um grupo se une à figura da Conselheira contra a opressão corporativa.",
       url: "https://www.youtube.com/watch?v=N9En3kJWm5k&list=PLnbFq63ncllATtBA9A-sBr2-ZYeX7AKZi"
     },
     {
@@ -175,6 +185,7 @@
       sistema: "Deadlands Noir",
       canal: "Pra Quem Gosta",
       tipo: "Campanha",
+      resumo: "Durante a Grande Depressão em Nova Orleans, quatro moradores improváveis atuam como investigadores particulares e descobrem horrores ocultos nos esgotos da cidade.",
       url: "https://www.youtube.com/watch?v=6KbZKXXdIhw&list=PLnbFq63ncllA77Gyay9gt54CzbD1ZPZnB"
     },
     {
@@ -182,6 +193,7 @@
       sistema: "Pathfinder para Savage Worlds",
       canal: "Pra Quem Gosta",
       tipo: "Campanha",
+      resumo: "Com Korvosa à beira da anarquia após a morte do rei, aventureiros unidos contra um mesmo senhor do crime acabam envolvidos em intrigas que abalam todo o reinado.",
       url: "https://www.youtube.com/watch?v=HoNuBkD4GxI&list=PLnbFq63ncllASti2wDGmamSRFL_uofqMl"
     },
     {
@@ -189,6 +201,7 @@
       sistema: "Wiseguys (Savage Worlds)",
       canal: "Pra Quem Gosta",
       tipo: "Campanha",
+      resumo: "No submundo das famílias mafiosas de Las Vegas, o trabalho aparentemente simples de escoltar uma carga roubada rapidamente sai do controle.",
       url: "https://www.youtube.com/watch?v=zoQM8bbTh2U&list=PLnbFq63ncllC2WNV1Y7B_qfUavTwxzMUk"
     },
     // --- New Order Editora ---
@@ -197,6 +210,7 @@
       sistema: "Pathfinder 2e",
       canal: "New Order Editora",
       tipo: "Campanha",
+      resumo: "Um ano após o Levante do Tirano, heróis veteranos voltam a se reunir para impedir que um Cavaleiro da Morte conquiste um artefato ancestral capaz de destruir Almas.",
       url: "https://www.youtube.com/watch?v=vpRYFvggGfI&list=PLCWXgbdQ5W5yruku0irciSm2N7y-Z1m9s"
     },
     // --- Capirremoto ---
@@ -205,6 +219,7 @@
       sistema: "Malditos Goblins",
       canal: "Capirremoto",
       tipo: "One-shot",
+      resumo: "Um bando caótico de goblins embarca em uma missão absurda para ajudar um deles a realizar o sonho de se tornar princesa.",
       url: "https://www.youtube.com/watch?v=j-gR3wgX6UI"
     },
     {
@@ -212,6 +227,7 @@
       sistema: "Pathfinder 2e",
       canal: "Capirremoto",
       tipo: "One-shot",
+      resumo: "Um grupo de brinquedos que ganharam vida parte em uma missão perigosa para provar seu valor e salvar o próprio lar que lhes deu origem.",
       url: "https://www.youtube.com/watch?v=kBBSd7xvlsM"
     },
     {
@@ -219,6 +235,7 @@
       sistema: "D&D 5e",
       canal: "Capirremoto",
       tipo: "One-shot",
+      resumo: "Aventura leve e acolhedora em um universo autoral inspirado no livro Flicts, de Ziraldo.",
       url: "https://www.youtube.com/watch?v=kKtZocw2NLE"
     },
     {
@@ -226,6 +243,7 @@
       sistema: "Mar de Mortos",
       canal: "Capirremoto",
       tipo: "One-shot",
+      resumo: "Com um surto de febre ameaçando seu refúgio no inverno pós-apocalíptico, sobreviventes cruzam uma zona tomada por infectados e facções hostis em busca de recursos.",
       url: "https://www.youtube.com/watch?v=pufZyEub-ec"
     },
     // --- Mar de Contos ---
@@ -234,6 +252,7 @@
       sistema: "Lobisomem: O Apocalipse",
       canal: "Mar de Contos",
       tipo: "Campanha",
+      resumo: "Uma matilha recém-formada precisa investigar a região de Santos para descobrir o que está acontecendo nos mundos espiritual e real.",
       url: "https://www.youtube.com/watch?v=7HYwu6K7nyg&list=PL9En6nT9h5e5sXfnIINESv8PJpBENH2nn"
     }
   ];
@@ -700,6 +719,10 @@
           textContent: `${m.sistema} • ${m.canal}${yearTag}`
         });
 
+        const descRow = m.resumo
+          ? createEl("p", { className: "rpg-item-desc", textContent: m.resumo })
+          : null;
+
         return createEl(
           "a",
           {
@@ -709,7 +732,7 @@
             rel: "noopener noreferrer"
           },
           [
-            createEl("div", { className: "rpg-item-main" }, [titleRow, metaRow]),
+            createEl("div", { className: "rpg-item-main" }, [titleRow, metaRow, descRow]),
             createEl("span", { className: "rpg-item-arrow", "aria-hidden": "true", textContent: "↗" })
           ]
         );
