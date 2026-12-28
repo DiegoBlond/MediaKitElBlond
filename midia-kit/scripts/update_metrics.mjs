@@ -24,9 +24,9 @@ const METRICS_PATH = path.join(ROOT_DIR, "data", "metrics.json");
 
 const META_API_VERSION = process.env.META_API_VERSION || "v22.0";
 
-// IDs públicos das 19 mesas de RPG + vídeo em destaque no YouTube para ordenação automática por data real
+// IDs públicos das 18 mesas de RPG + vídeo em destaque no YouTube para ordenação automática por data real
 const TRACKED_YT_VIDEO_IDS = [
-  "ZFNWLsJij4c", "yPW6yH5Mr4Y", "kyCnlkWil5k", "VTZbbesMp0A",
+  "ZFNWLsJij4c", "yPW6yH5Mr4Y", "kyCnlkWil5k",
   "DibdKSn5X4I", "DgBnkRo_vg4", "RxOWdt8dLi4", "_ovQtOOOxw4",
   "B-pqQ6WEWzs", "N9En3kJWm5k", "6KbZKXXdIhw", "HoNuBkD4GxI",
   "zoQM8bbTh2U", "vpRYFvggGfI", "j-gR3wgX6UI", "kBBSd7xvlsM",
@@ -588,7 +588,7 @@ async function updateTikTok(prev, manual) {
 }
 
 /**
- * Busca em 1 única chamada (1 unidade de cota) as datas reais de publicação das 19 mesas de RPG + vídeo destaque.
+ * Busca em 1 única chamada (1 unidade de cota) as datas reais de publicação das 18 mesas de RPG + vídeo destaque.
  */
 async function updateRpgVideoMeta(prevDates, prevTitles) {
   const apiKey = process.env.YT_API_KEY?.trim();

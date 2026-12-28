@@ -95,7 +95,7 @@
     }
   ];
 
-  // Catálogo oficial das 19 mesas de RPG (sincronizado com link-na-bio/especificacao.md)
+  // Catálogo oficial das 18 mesas de RPG (sincronizado com link-na-bio/especificacao.md)
   const MESAS_RPG = [
     // --- Taverna Estúdio ---
     {
@@ -122,14 +122,6 @@
       tipo: "Campanha",
       resumo: "Com a chegada do inverno em Redlake e o peso da perda de amigos, novos aliados, inimigos e segredos sombrios do passado voltam para assombrar o grupo.",
       url: "https://www.youtube.com/watch?v=kyCnlkWil5k&list=PLyY8RER9FF2Q4pQ13KjYElxGAJZiCQEKc"
-    },
-    {
-      titulo: "Reflexos (Cortes)",
-      sistema: "Monsterhearts 2e",
-      canal: "Taverna Estúdio",
-      tipo: "Campanha",
-      resumo: "Seleção de cortes e momentos marcantes da campanha Reflexos, acompanhando os dramas e mistérios sobrenaturais dos estudantes de Redlake.",
-      url: "https://www.youtube.com/watch?v=VTZbbesMp0A&list=PLD0vLaVaK9AA"
     },
     {
       titulo: "Glitter Hearts",
