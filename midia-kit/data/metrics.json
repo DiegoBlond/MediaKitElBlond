@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-29T16:56:41.405Z",
+  "updatedAt": "2026-12-29T17:27:47.154Z",
   "profile": {
     "miniBio": "Opa, ElBlond aqui!\nMeu conteúdo iniciou focado em RPG, mas minha paixão por cardgames, boardgames, e vários outros assuntos me fizeram aumentar meu nicho!\nAgora crio conteúdo sobre assuntos diversos, coisas que gosto ou que posso opinar sobre, meu objetivo é entreter e agregar! Criando um espaço seguro, inclusivo e divertido!",
     "baseCity": "São Paulo - SP",
@@ -10,7 +10,7 @@
     "youtube": {
       "source": "api",
       "status": "ok",
-      "lastSuccessAt": "2026-12-29T16:56:38.380Z",
+      "lastSuccessAt": "2026-12-29T17:27:42.886Z",
       "subscribers": 141,
       "totalViews": 34581,
       "videos": 139
@@ -18,7 +18,7 @@
     "instagram": {
       "source": "api",
       "status": "ok",
-      "lastSuccessAt": "2026-12-29T16:56:40.387Z",
+      "lastSuccessAt": "2026-12-29T17:27:46.148Z",
       "followers": 3530,
       "posts": 831,
       "monthlyReach": 16456,
@@ -27,7 +27,7 @@
     "tiktok": {
       "source": "api",
       "status": "ok",
-      "lastSuccessAt": "2026-12-29T16:56:39.141Z",
+      "lastSuccessAt": "2026-12-29T17:27:44.594Z",
       "followers": 32136,
       "totalLikes": 1348080,
       "videos": 3041,
@@ -147,15 +147,15 @@
   "featuredVideosMeta": {
     "DhAoDnKtwTD": {
       "title": "#elblond #rpg #rpgbrasil",
-      "thumbUrl": "https://scontent-iad3-1.cdninstagram.com/v/t51.82787-15/958107606_1789374955464999_2163386286565987221_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_eui2=AeHv_RNOzELasghmKG3vxTxzC9FCXc8HticL0UJdzwe2JzeS6nTL7-eegk2uW2E9Hu-O8kyprdvfVmhLc1H1UxMJ&_nc_ohc=V0W7JoYi9MkQ7kNvwERaMSS&_nc_oc=AdoXULXoKyoMmoRgi6iXxEbDcBgtV7breEtfx6OPDv7yfarTBGertYAQaTlzOfGNt3E&_nc_zt=23&_nc_ht=scontent-iad3-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=xI0HzwzzMs5h_9RSTqgt8Q&_nc_tpa=Q5bMBQIHsdx_e1d2_r13zDYFbF6bVGMo_mkiGu3u_4zRts3o0JpqzAjWSD8gZPrhiy50xRJq0XSzt2axHw&_nc_ct=FQQlBhUKLDwVChUMAAAA&oh=00_AQaU4fMAirzXXbdcYNzEL5gVJX-7yp2AEKId16tP9a9cZg&oe=6B39CC35"
+      "thumbUrl": "https://scontent-sjc3-1.cdninstagram.com/v/t51.82787-15/958107606_1789374955464999_2163386286565987221_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_eui2=AeHv_RNOzELasghmKG3vxTxzC9FCXc8HticL0UJdzwe2JzeS6nTL7-eegk2uW2E9Hu-O8kyprdvfVmhLc1H1UxMJ&_nc_ohc=V0W7JoYi9MkQ7kNvwF2MFAQ&_nc_oc=Ado6-I4QdZ-reO8zVB_shrxIC0EytHBzHEXbnfedHYNlFmQMUhzQWY8_7Epa9IM3kbA&_nc_zt=23&_nc_ht=scontent-sjc3-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=_Q31GrlB0_P4NzG95nuXZQ&_nc_tpa=Q5bMBQJqXznjLbhbD9wVCay9-6-LXokRxNxDNEM4ZfhZTtQ-DyYWCEZdOfLqBryEEYxjAtiqzlGPl6fP3A&_nc_ct=FQQlBhUKLDwVChUMAAAA&oh=00_AQbLTMAQezxPBj9S5hpb4okkgxw2G7ahAHQyay52aA18Iw&oe=6B39CC35"
     },
     "DgucCcoREaG": {
       "title": "Tem coisa que precisa melhorar, mas qual minha opniao sobre o evento?",
-      "thumbUrl": "https://scontent-iad3-2.cdninstagram.com/v/t51.82787-15/952266799_18077350085787673_7516329894823627962_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_eui2=AeH4vJFGiiGsx6qdXEhDkyBmTwuHBZSU8_dPC4cFlJTz9zfznJmuPMtpTQ8WLqsjqxj4yjypOgyRnaHJ4_xdW7B2&_nc_ohc=1qcZHx2j0C8Q7kNvwGn_nT4&_nc_oc=AdrhXUNwZtfKHSEAa2sJsivbYtBGOnP_uyb2J74XQfIOuk6EnYAlsJOzlHfhYL_ULzI&_nc_zt=23&_nc_ht=scontent-iad3-2.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=xI0HzwzzMs5h_9RSTqgt8Q&_nc_tpa=Q5bMBQINO8ScoaBKRPsWWEjRTtjug3i0PF_4R4vza5061cQYi0jliC94Y5_4ne2XQmRR90yPjQoMBZ5_8w&_nc_ct=FQQlBhUKLDwVChUMAAAA&oh=00_AQZDAZ6Iqgo0wgbMdFcIBs817yCcKTjTP2ycRJ01clHl-g&oe=6B39B506"
+      "thumbUrl": "https://scontent-sjc6-1.cdninstagram.com/v/t51.82787-15/952266799_18077350085787673_7516329894823627962_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_eui2=AeH4vJFGiiGsx6qdXEhDkyBmTwuHBZSU8_dPC4cFlJTz9zfznJmuPMtpTQ8WLqsjqxj4yjypOgyRnaHJ4_xdW7B2&_nc_ohc=1qcZHx2j0C8Q7kNvwFhNzNW&_nc_oc=AdrQyus0rzRLo1-6JQiV5AgLrE--0nAoA3USuyjY7B0CKB_hFaEUxRLar6DmJD7l-FM&_nc_zt=23&_nc_ht=scontent-sjc6-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=_Q31GrlB0_P4NzG95nuXZQ&_nc_tpa=Q5bMBQLCWLyqtHd94wvPlBlkiF0dHPlOcRXq_S2aqnY5kBSZAkMtoHNAly-2DW7O4woMED9iUhAo-Qft6g&_nc_ct=FQQlBhUKLDwVChUMAAAA&oh=00_AQaK1Nf3TEeKpmEM5R3LLwyDIXC6tGUGTviob7aem2zTSg&oe=6B39B506"
     },
     "DaxQXtRpDcQ": {
       "title": "#elblond #rpg #rpgbr #rpgbrasil",
-      "thumbUrl": "https://scontent-iad6-1.cdninstagram.com/v/t51.82787-15/966320296_18079022954787673_9217090021184665196_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_eui2=AeE68bc7O4YvtsIJTocNdNFwpJDFil_D8lCkkMWKX8PyUAXZWfsAPlVHPPYP897GjSM2pS6IBiv1RlfUH8bhq-Vm&_nc_ohc=4RNM7On-luAQ7kNvwFkrCSA&_nc_oc=AdqlJ_LsEhme4Fobyc1MQsPHOWTEeT5GyaJN2VebjU_XG0TZFLeLPDider_nUIKPDjE&_nc_zt=23&_nc_ht=scontent-iad6-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=xI0HzwzzMs5h_9RSTqgt8Q&_nc_tpa=Q5bMBQLoqJ8q6Vo8FI3lAS8pwKTDFhjovpUdmvr3VaJ4oSWT9wweypXK0hus_PD0-sRg4KpbDIoq10OZyw&_nc_ct=FQQlBhUKLDwVChUMAAAA&oh=00_AQas8zXZA0mmmibsjcq56l03CvfPfKXKY9Sr--xXln4gtg&oe=6B39B5C2"
+      "thumbUrl": "https://scontent-sjc6-1.cdninstagram.com/v/t51.82787-15/966320296_18079022954787673_9217090021184665196_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_eui2=AeE68bc7O4YvtsIJTocNdNFwpJDFil_D8lCkkMWKX8PyUAXZWfsAPlVHPPYP897GjSM2pS6IBiv1RlfUH8bhq-Vm&_nc_ohc=4RNM7On-luAQ7kNvwEZ9Hr2&_nc_oc=AdrAlRPbd-gBJbT_2ERwA1fBh8iPtrVZkoCn14CgJBARj5MPe9-4x1oeQfSLYs4_F4U&_nc_zt=23&_nc_ht=scontent-sjc6-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=_Q31GrlB0_P4NzG95nuXZQ&_nc_tpa=Q5bMBQIQZgf98oiK8nqKgMFtzJ5-kZaTV71cW3437w6DAm3hj53pL4jTYMjPD5DnGCTDTitc5y7Q914hSQ&_nc_ct=FQQlBhUKLDwVChUMAAAA&oh=00_AQZyLO4lDYZr_ZmMFJSqsO3qGaWpLFSjNXks27HlKDeUYg&oe=6B39B5C2"
     }
   },
   "formats": [
