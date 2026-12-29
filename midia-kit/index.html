@@ -90,6 +90,10 @@
       --logo-slot-bg: #F4F5F8;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     html.reduce-motion *,
     html.reduce-motion *::before,
     html.reduce-motion *::after {
@@ -212,8 +216,105 @@
       cursor: not-allowed;
     }
 
+    /* Navegação rápida fixa (somente Web) */
+    .quick-nav {
+      position: sticky;
+      top: 10px;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      padding: 8px 10px;
+      background: var(--card);
+      background: color-mix(in srgb, var(--card) 92%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    }
+
+    html[data-theme="light"] .quick-nav {
+      box-shadow: 0 6px 20px rgba(20, 23, 32, 0.08);
+    }
+
+    .quick-nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      max-width: 100%;
+      padding: 3px 4px;
+    }
+
+    @media (max-width: 760px) {
+      .quick-nav-links {
+        justify-content: flex-start;
+      }
+    }
+
+    .quick-nav-links::-webkit-scrollbar {
+      display: none;
+    }
+
+    .quick-nav-link {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background var(--transition), border-color var(--transition), color var(--transition), box-shadow var(--transition);
+    }
+
+    .quick-nav-link:hover {
+      color: var(--text);
+      background: var(--card-subtle);
+      border-color: var(--border);
+    }
+
+    .quick-nav-link.is-active {
+      color: var(--text);
+      background: var(--green-bg);
+      border-color: transparent;
+      box-shadow: 0 0 0 2px var(--brand-green);
+    }
+
+    .quick-nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      background: var(--brand-purple);
+      padding: 6px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-left: 4px;
+      transition: filter var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+
+    .quick-nav-cta:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .quick-nav-cta.is-active {
+      box-shadow: 0 0 0 2px var(--brand-green);
+    }
+
     /* Hero / Capa */
     .hero {
+      scroll-margin-top: 76px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
@@ -389,6 +490,7 @@
     /* Seções */
     .section {
       margin-bottom: 24px;
+      scroll-margin-top: 76px;
     }
 
     .section-head {
@@ -1656,8 +1758,22 @@
       </div>
     </div>
 
+    <!-- Navegação Rápida (Web) -->
+    <nav class="quick-nav no-print" aria-label="Navegação rápida pelas seções">
+      <div class="quick-nav-links" id="quickNavLinks">
+        <a class="quick-nav-link is-active" href="#topo" data-nav-target="topo" aria-current="location">Mídia Kit</a>
+        <a class="quick-nav-link" href="#sec-mesas" data-nav-target="sec-mesas">Mesas</a>
+        <a class="quick-nav-link" href="#sec-parceiros" data-nav-target="sec-parceiros">Parceiros</a>
+        <a class="quick-nav-link" href="#sec-videos" data-nav-target="sec-videos">Vídeos</a>
+        <a class="quick-nav-link" href="#sec-metricas" data-nav-target="sec-metricas">Números</a>
+        <a class="quick-nav-link" href="#sec-pilares" data-nav-target="sec-pilares">Pilares</a>
+        <a class="quick-nav-link" href="#sec-formatos" data-nav-target="sec-formatos">Formatos</a>
+        <a class="quick-nav-cta" href="#sec-contato" data-nav-target="sec-contato">Fale Conosco</a>
+      </div>
+    </nav>
+
     <!-- 1. Capa / Apresentação -->
-    <header class="hero">
+    <header class="hero" id="topo">
       <div class="avatar-wrap">
         <div class="avatar-inner" id="avatarSlot">
           <img

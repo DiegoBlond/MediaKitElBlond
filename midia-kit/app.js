@@ -1671,9 +1671,101 @@
     submitBtn.disabled = false;
   }
 
+  function initQuickNav() {
+    const linksWrap = document.getElementById("quickNavLinks");
+    const navItems = Array.from(document.querySelectorAll("[data-nav-target]"));
+    if (!navItems.length) return;
+
+    const targetMap = new Map();
+    const sections = [];
+    navItems.forEach((item) => {
+      const id = item.getAttribute("data-nav-target");
+      const target = id ? document.getElementById(id) : null;
+      if (!target) return;
+      targetMap.set(id, item);
+      sections.push({ id, el: target });
+    });
+
+    if (!sections.length) return;
+
+    let currentActiveId = null;
+
+    const setActive = (id) => {
+      if (!id || id === currentActiveId) return;
+      currentActiveId = id;
+
+      navItems.forEach((item) => {
+        const isCurrent = item.getAttribute("data-nav-target") === id;
+        item.classList.toggle("is-active", isCurrent);
+        if (isCurrent) {
+          item.setAttribute("aria-current", "location");
+        } else {
+          item.removeAttribute("aria-current");
+        }
+      });
+
+      const activeLink = targetMap.get(id);
+      if (linksWrap && activeLink && linksWrap.contains(activeLink)) {
+        const wrapRect = linksWrap.getBoundingClientRect();
+        const linkRect = activeLink.getBoundingClientRect();
+        if (linkRect.left < wrapRect.left || linkRect.right > wrapRect.right) {
+          const reduced = document.documentElement.classList.contains("reduce-motion");
+          linksWrap.scrollTo({
+            left: activeLink.offsetLeft - linksWrap.clientWidth / 2 + activeLink.clientWidth / 2,
+            behavior: reduced ? "auto" : "smooth"
+          });
+        }
+      }
+    };
+
+    const computeActiveByScroll = () => {
+      const scrollBottom = window.scrollY + window.innerHeight;
+      const docHeight = document.documentElement.scrollHeight;
+      if (scrollBottom >= docHeight - 40) {
+        setActive(sections[sections.length - 1].id);
+        return;
+      }
+
+      // Linha de referência logo abaixo da barra sticky
+      const probeY = Math.min(180, Math.round(window.innerHeight * 0.28));
+      let activeId = sections[0].id;
+      for (const section of sections) {
+        const rect = section.el.getBoundingClientRect();
+        if (rect.top <= probeY) {
+          activeId = section.id;
+        } else {
+          break;
+        }
+      }
+      setActive(activeId);
+    };
+
+    let ticking = false;
+    const onScrollOrResize = () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        ticking = false;
+        computeActiveByScroll();
+      });
+    };
+
+    navItems.forEach((item) => {
+      item.addEventListener("click", () => {
+        const id = item.getAttribute("data-nav-target");
+        if (id) setActive(id);
+      });
+    });
+
+    window.addEventListener("scroll", onScrollOrResize, { passive: true });
+    window.addEventListener("resize", onScrollOrResize, { passive: true });
+    computeActiveByScroll();
+  }
+
   async function bootstrap() {
     initHeroAvatarFallback();
     initControls();
+    initQuickNav();
     renderPartners();
     initRpgPortfolio();
     renderFeaturedVideos();
